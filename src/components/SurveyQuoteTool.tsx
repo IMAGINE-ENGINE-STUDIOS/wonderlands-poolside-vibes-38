@@ -168,16 +168,6 @@ const SurveyQuoteTool = ({
   const pool = restored ? restored.pool : poolProp;
   const customProduct = restored ? restored.customProduct : customProductProp;
   const baseExtras = restored ? restored.extras : extrasProp;
-  // Identity of the quote context this tool was opened with. The
-  // work-in-progress draft (see quoteGallery) is stored under this
-  // signature, so reopening the same product restores the in-progress
-  // edits while a different product still starts fresh.
-  const wipSignature = [
-    poolProp?.model || customProductProp?.name || '',
-    poolProp?.category || customProductProp?.type || '',
-    (extrasProp as any)?.productType || '',
-  ].join('|');
-
   // Every product in the shopping list must appear in the quote, whatever its category
   const cart = useOptionalShoppingCart();
   const extras = React.useMemo(
@@ -187,6 +177,29 @@ const SurveyQuoteTool = ({
         : mergeCartIntoExtras(baseExtras, cart?.cartItems, pool?.model || customProduct?.name || null),
     [restored, baseExtras, cart?.cartItems, pool?.model, customProduct?.name]
   );
+
+  // Identity of the quote context this tool was opened with. The
+  // work-in-progress draft (see quoteGallery) is stored under this
+  // signature, so reopening the same product restores the in-progress
+  // edits while a different product still starts fresh. The signature
+  // also fingerprints the source line items themselves (the merged
+  // extras breakdown, which already includes the shopping-list lines):
+  // taking a feature OUT of the configurator or the order desk changes
+  // the fingerprint, so a draft saved against the old order can never
+  // be restored over the new one — the quote always rebuilds from the
+  // current configuration. (Founder defect, 2026-11-30: removing a
+  // sink in the Order Desk and regenerating restored the old quote,
+  // sink included, because the signature named only the anchor
+  // product.)
+  const wipSignature = [
+    poolProp?.model || customProductProp?.name || '',
+    poolProp?.category || customProductProp?.type || '',
+    (extrasProp as any)?.productType || '',
+    String((extras as any)?.extrasTotal ?? ''),
+    ...((extras?.extrasBreakdown || []) as any[]).map(
+      (x: any) => `${x?.name ?? ''}:${Number(x?.price) || 0}`
+    ),
+  ].join('|');
 
   // Category registry: title, inclusions and warranties for this product only
   const baseDiscipline = resolveDiscipline({ pool, customProduct, extras });
@@ -281,6 +294,13 @@ const SurveyQuoteTool = ({
   // anchor's catalogue base is never added on top of the saved total.
   const restoredBaselineRef = useRef<{ calc: number; total: number } | null>(null);
   const [hiddenSections, setHiddenSections] = useState<Set<string>>(new Set());
+  // Individual quote lines erased in Edit Mode, one at a time (founder,
+  // 2026-11-30: "quotes aren't allowing to erase one element at a time").
+  // Keyed exactly like editablePrices: `option-${i}` for selected options,
+  // `extra-${i}` for added-feature lines. An erased line leaves the
+  // document, the totals and every built line-item list; it stays visible
+  // (dimmed, with a restore control) only inside Edit Mode.
+  const [hiddenLines, setHiddenLines] = useState<Set<string>>(new Set());
   const [editableTexts, setEditableTexts] = useState<Record<string, string>>({});
   const [editablePrices, setEditablePrices] = useState<Record<string, number>>({});
   const [isGeneratingInvoice, setIsGeneratingInvoice] = useState(false);
@@ -421,6 +441,7 @@ const SurveyQuoteTool = ({
           setEditableQuoteAmount(0);
           // Reset custom items when dialog opens
           setCustomItems([]);
+          setHiddenLines(new Set());
           setMainImage("");
           setSolarLines([]);
           // Fresh session: drop any previously restored snapshot
@@ -483,14 +504,15 @@ const SurveyQuoteTool = ({
       add(pool ? `${pool.model} Pool Installation` : (customProduct?.name || 'Product'), base);
     }
     if (!hiddenSections.has('selected-features')) {
-      selectedOptions.forEach((o: any, i: number) => add(o.name, ep[`option-${i}`] ?? o.price ?? 0));
+      selectedOptions.forEach((o: any, i: number) => {
+        if (hiddenLines.has(`option-${i}`)) return;
+        add(o.name, ep[`option-${i}`] ?? o.price ?? 0);
+      });
     }
     if (!hiddenSections.has('added-features')) {
       (extras?.extrasBreakdown || []).forEach((x: any, i: number) => {
-        let price = ep[`extra-${i}`] ?? x.price;
-        if (String(x.name).includes('Screen Enclosure') && ep['enclosure-price'] != null) price = ep['enclosure-price'];
-        else if (String(x.name).includes('sq ft') && ep['paver-price'] != null) price = ep['paver-price'];
-        add(et[`extra-name-${i}`] ?? x.name, price);
+        if (hiddenLines.has(`extra-${i}`)) return;
+        add(et[`extra-name-${i}`] ?? x.name, extraLinePrice(x, i));
       });
       customItems.forEach((ci: any) => add(ci.name || 'Custom Item', Number(ci.price) || 0, ci.image || null));
     }
@@ -701,6 +723,7 @@ const SurveyQuoteTool = ({
       editablePrices,
       editableQuoteAmount: total,
       hiddenSections: Array.from(hiddenSections),
+      hiddenLines: Array.from(hiddenLines),
       customItems,
       imageOverrides,
       imageCropSettings,
@@ -764,6 +787,7 @@ const SurveyQuoteTool = ({
     setEditablePrices(snap.editablePrices || {});
     setEditableQuoteAmount(snap.editableQuoteAmount || snap.total || 0);
     setHiddenSections(new Set(snap.hiddenSections || []));
+    setHiddenLines(new Set(snap.hiddenLines || []));
     setCustomItems(snap.customItems || []);
     setImageOverrides(snap.imageOverrides || {});
     setImageCropSettings(snap.imageCropSettings || {});
@@ -794,7 +818,7 @@ const SurveyQuoteTool = ({
     }, 2000);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, currentStep, editableQuoteAmount, selectedOptions, customItems, editablePrices, editableTexts, hiddenSections, imageOverrides, imageCropSettings, mainImage, surveyData]);
+  }, [isOpen, currentStep, editableQuoteAmount, selectedOptions, customItems, editablePrices, editableTexts, hiddenSections, hiddenLines, imageOverrides, imageCropSettings, mainImage, surveyData]);
 
 
 
@@ -809,6 +833,44 @@ const SurveyQuoteTool = ({
       }
       return newSet;
     });
+  };
+
+  // Effective price of one added-feature line, with the same overrides
+  // the line-item builders apply (edit-mode price, enclosure/paver
+  // section overrides). One definition so the document, the totals and
+  // the built line items can never disagree about a line's price.
+  const extraLinePrice = (x: any, i: number): number => {
+    const ep = editablePrices as Record<string, number>;
+    let price = ep[`extra-${i}`] ?? x?.price;
+    if (String(x?.name).includes('Screen Enclosure') && ep['enclosure-price'] != null) price = ep['enclosure-price'];
+    else if (String(x?.name).includes('sq ft') && ep['paver-price'] != null) price = ep['paver-price'];
+    return Number(price) || 0;
+  };
+
+  // Sum of the added-feature lines currently erased in Edit Mode.
+  const hiddenExtrasSum = (): number =>
+    ((extras?.extrasBreakdown || []) as any[]).reduce(
+      (s, x, i) => (hiddenLines.has(`extra-${i}`) ? s + extraLinePrice(x, i) : s),
+      0
+    );
+
+  // Erase or restore ONE quote line (founder, 2026-11-30). The displayed
+  // total moves by the line's price at once; the total is then treated
+  // as editor-set (like a hand-typed total) so the live-calculation sync
+  // cannot silently add the line back. calculateQuote() also excludes
+  // erased lines, so re-entering Edit Mode seeds the same total.
+  const handleToggleLine = (key: string, price: number) => {
+    const erasing = !hiddenLines.has(key);
+    setHiddenLines(prev => {
+      const next = new Set(prev);
+      if (erasing) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+    if (isEditMode) {
+      quoteTotalTouchedRef.current = true;
+      setEditableQuoteAmount(a => Math.max(0, (a || calculateQuote()) + (erasing ? -price : price)));
+    }
   };
 
   const calculateQuote = () => {
@@ -839,7 +901,7 @@ const SurveyQuoteTool = ({
     // This avoids double-counting extras
     if (extras?.totalPrice && !isLanaiProduct) {
       console.log('💰 Using pre-calculated totalPrice:', extras.totalPrice);
-      return Math.round(extras.totalPrice);
+      return Math.round(extras.totalPrice - hiddenExtrasSum());
     }
 
     // Apply Concrete Patio discount if applicable (matching product cards) - NOT for lanai
@@ -849,7 +911,8 @@ const SurveyQuoteTool = ({
     }
 
     // Add selected options (including screen enclosures with area-based pricing)
-    const optionsPrice = selectedOptions.reduce((total, option) => {
+    const optionsPrice = selectedOptions.reduce((total, option, i) => {
+      if (hiddenLines.has(`option-${i}`)) return total;
       if (option.category === 'screen-enclosure') {
         const enclosureArea = getEnclosureArea();
         // Determine rate based on option type
@@ -861,8 +924,9 @@ const SurveyQuoteTool = ({
     }, 0);
     basePrice += optionsPrice;
 
-    // Add extras from WonderlandsStudio breakdown (now passed synchronously via ref)
-    const extrasTotal = extras?.extrasTotal ? Number(extras.extrasTotal) : 0;
+    // Add extras from WonderlandsStudio breakdown (now passed synchronously via ref),
+    // minus any added-feature lines erased in Edit Mode
+    const extrasTotal = (extras?.extrasTotal ? Number(extras.extrasTotal) : 0) - hiddenExtrasSum();
     basePrice += extrasTotal;
 
     // Add custom items added by admin in Edit Mode
@@ -982,6 +1046,7 @@ const SurveyQuoteTool = ({
       };
       if (!hiddenSections.has('selected-features')) {
         selectedOptions.forEach((option: any, i: number) => {
+          if (hiddenLines.has(`option-${i}`)) return;
           let displayPrice = option.price;
           if (option.category === 'screen-enclosure') {
             const enclosureArea = getEnclosureArea();
@@ -995,9 +1060,8 @@ const SurveyQuoteTool = ({
       }
       if (!hiddenSections.has('added-features')) {
         (extras?.extrasBreakdown || []).forEach((x: any, i: number) => {
-          let price = ep[`extra-${i}`] ?? x.price;
-          if (String(x.name).includes('Screen Enclosure') && ep['enclosure-price'] != null) price = ep['enclosure-price'];
-          else if (String(x.name).includes('sq ft') && ep['paver-price'] != null) price = ep['paver-price'];
+          if (hiddenLines.has(`extra-${i}`)) return;
+          let price = extraLinePrice(x, i);
           let displayName = et[`extra-name-${i}`] ?? x.name;
           if (!et[`extra-name-${i}`] && String(displayName).toLowerCase().includes('premium screen enclosure') && !String(displayName).includes('2 Story')) {
             displayName = String(displayName).replace(/premium screen enclosure/i, 'Premium Screen Enclosure - 2 Story');
@@ -2134,7 +2198,8 @@ const SurveyQuoteTool = ({
                               {/* Paver Deck Section */}
                               {extras?.extrasBreakdown && (() => {
                                 console.log('🔍 ALL EXTRAS BREAKDOWN:', extras.extrasBreakdown);
-                                const paverItem = extras.extrasBreakdown.find((item: any) => item.name.includes('sq ft') && !item.name.includes('Screen Enclosure'));
+                                const paverItemIdx = extras.extrasBreakdown.findIndex((item: any, i: number) => !hiddenLines.has(`extra-${i}`) && item.name.includes('sq ft') && !item.name.includes('Screen Enclosure'));
+                                const paverItem = paverItemIdx >= 0 ? extras.extrasBreakdown[paverItemIdx] : undefined;
                                 console.log('🟢 PAVER ITEM:', paverItem);
                                 if (paverItem) {
                                   const selectedPaverName = (paverItem.name.split(' (')[0] || '').trim() || 'Concrete Deck';
@@ -2210,7 +2275,8 @@ const SurveyQuoteTool = ({
                               
                               {/* Screen Enclosure Section */}
                               {extras?.extrasBreakdown && (() => {
-                                const enclosureItem = extras.extrasBreakdown.find((item: any) => item.name.includes('Screen Enclosure'));
+                                const enclosureItemIdx = extras.extrasBreakdown.findIndex((item: any, i: number) => !hiddenLines.has(`extra-${i}`) && item.name.includes('Screen Enclosure'));
+                                const enclosureItem = enclosureItemIdx >= 0 ? extras.extrasBreakdown[enclosureItemIdx] : undefined;
                                 console.log('🔵 SCREEN ENCLOSURE ITEM:', enclosureItem);
                                 if (enclosureItem) {
                                   const areaMatch = enclosureItem.name.match(/(\d+(?:\.\d+)?)\s*sq\s*ft/i);
@@ -2325,7 +2391,7 @@ const SurveyQuoteTool = ({
                 })()}
 
                 {/* Selected Options with Images */}
-                {!hiddenSections.has('selected-features') && selectedOptions.length > 0 && (
+                {!hiddenSections.has('selected-features') && selectedOptions.some((_: any, i: number) => isEditMode || !hiddenLines.has(`option-${i}`)) && (
                 <div className="mb-6 relative">
                     {isEditMode && (
                       <button
@@ -2365,7 +2431,26 @@ const SurveyQuoteTool = ({
                       displayPrice = enclosureArea * 26;
                     }
                   }
-                  return <div key={index} className="border border-orange-200 dark:border-gray-600 rounded-lg p-3 bg-gradient-to-br from-orange-50 to-teal-50 dark:from-gray-800 dark:to-gray-700">
+                  if (hiddenLines.has(`option-${index}`) && !isEditMode) return null;
+                  return <div key={index} className={`relative border border-orange-200 dark:border-gray-600 rounded-lg p-3 bg-gradient-to-br from-orange-50 to-teal-50 dark:from-gray-800 dark:to-gray-700 ${hiddenLines.has(`option-${index}`) ? 'opacity-50' : ''}`}>
+                            {isEditMode && (
+                              <button
+                                onClick={() => handleToggleLine(`option-${index}`, editablePrices[`option-${index}`] ?? displayPrice)}
+                                className={`absolute top-1 right-1 p-1 ${hiddenLines.has(`option-${index}`) ? 'bg-green-500 hover:bg-green-600' : 'bg-red-500 hover:bg-red-600'} text-white rounded-full transition-colors no-print print:hidden z-10`}
+                                title={hiddenLines.has(`option-${index}`) ? "Restore line" : "Erase line"}
+                                type="button"
+                              >
+                                {hiddenLines.has(`option-${index}`) ? (
+                                  <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                                  </svg>
+                                ) : (
+                                  <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                  </svg>
+                                )}
+                              </button>
+                            )}
                             {/* Add image for screen enclosures */}
                             {option.category === 'screen-enclosure' && <div className="mb-3">
                                 <ImageUploadOverlay imageKey={`option-img-${index}`} isEditMode={isEditMode} imageOverrides={imageOverrides} onImageOverride={handleImageOverride} cropSettings={imageCropSettings} onCropChange={handleCropChange}>
@@ -2404,7 +2489,7 @@ const SurveyQuoteTool = ({
                 )}
 
                 {/* Product Card Selected Items */}
-                {!hiddenSections.has('added-features') && ((extras?.extrasBreakdown && extras.extrasBreakdown.length > 0) || customItems.length > 0 || isEditMode) && (
+                {!hiddenSections.has('added-features') && (((extras?.extrasBreakdown || []).some((_: any, i: number) => isEditMode || !hiddenLines.has(`extra-${i}`))) || customItems.length > 0 || isEditMode) && (
                 <div className="mb-6 relative">
                     {isEditMode && (
                       <button
@@ -2441,7 +2526,26 @@ const SurveyQuoteTool = ({
                         const paverInfo = isPaverLine ? getPaverDisplayInfoByName((item.name.split(' (')[0] || '').trim()) : null;
                         const paverSummary = paverDisplaySummary(paverInfo);
                         
-                        return <div key={index} className="border border-coral-200 dark:border-gray-600 rounded-lg p-3 bg-gradient-to-br from-coral-50 to-orange-50 dark:from-gray-800 dark:to-gray-700 avoid-break">
+                        if (hiddenLines.has(`extra-${index}`) && !isEditMode) return null;
+                        return <div key={index} className={`relative border border-coral-200 dark:border-gray-600 rounded-lg p-3 bg-gradient-to-br from-coral-50 to-orange-50 dark:from-gray-800 dark:to-gray-700 avoid-break ${hiddenLines.has(`extra-${index}`) ? 'opacity-50' : ''}`}>
+                          {isEditMode && (
+                            <button
+                              onClick={() => handleToggleLine(`extra-${index}`, extraLinePrice(item, index))}
+                              className={`absolute top-1 right-1 p-1 ${hiddenLines.has(`extra-${index}`) ? 'bg-green-500 hover:bg-green-600' : 'bg-red-500 hover:bg-red-600'} text-white rounded-full transition-colors no-print print:hidden z-10`}
+                              title={hiddenLines.has(`extra-${index}`) ? "Restore line" : "Erase line"}
+                              type="button"
+                            >
+                              {hiddenLines.has(`extra-${index}`) ? (
+                                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                                </svg>
+                              ) : (
+                                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                              )}
+                            </button>
+                          )}
                           {/* Display item image - use actual image if available or fallback based on type */}
                           {(() => {
                     // Enclosure line items are technical scope rows — no product photo
@@ -2679,9 +2783,9 @@ const SurveyQuoteTool = ({
                         <div className="flex justify-between items-center">
                           <span className="font-semibold">Total Added Features:</span>
                           {isEditMode ? (
-                            <span className="font-bold text-coral-600 text-lg">+$<PriceInput value={editablePrices['extras-total'] ?? ((Number(extras?.extrasTotal) || 0) + customItems.reduce((s, i) => s + (Number(i.price) || 0), 0))} onCommit={(n) => setEditablePrices(prev => ({...prev, 'extras-total': n}))} className="w-28 px-1 py-0.5 border rounded text-right inline-block" /></span>
+                            <span className="font-bold text-coral-600 text-lg">+$<PriceInput value={editablePrices['extras-total'] ?? ((Number(extras?.extrasTotal) || 0) - hiddenExtrasSum() + customItems.reduce((s, i) => s + (Number(i.price) || 0), 0))} onCommit={(n) => setEditablePrices(prev => ({...prev, 'extras-total': n}))} className="w-28 px-1 py-0.5 border rounded text-right inline-block" /></span>
                           ) : (
-                            <span className="font-bold text-coral-600 text-lg">+${(editablePrices['extras-total'] ?? ((Number(extras?.extrasTotal) || 0) + customItems.reduce((s, i) => s + (Number(i.price) || 0), 0))).toLocaleString()}</span>
+                            <span className="font-bold text-coral-600 text-lg">+${(editablePrices['extras-total'] ?? ((Number(extras?.extrasTotal) || 0) - hiddenExtrasSum() + customItems.reduce((s, i) => s + (Number(i.price) || 0), 0))).toLocaleString()}</span>
                           )}
                         </div>
                       </div>

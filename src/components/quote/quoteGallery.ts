@@ -13,6 +13,9 @@ export interface SavedQuoteSnapshot {
   editablePrices: Record<string, number>;
   editableQuoteAmount: number;
   hiddenSections: string[];
+  // Individual quote lines erased in Edit Mode, keyed like editablePrices
+  // (`option-${i}` / `extra-${i}`). Optional: older snapshots have none.
+  hiddenLines?: string[];
   customItems: any[];
   imageOverrides: Record<string, string>;
   imageCropSettings: Record<string, any>;
