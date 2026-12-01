@@ -52,6 +52,9 @@ const SubcontractorPaywall: React.FC<{ membership: SubcontractorMembership | nul
       <p className="text-sm text-muted-foreground mb-4">
         Setting up your profile costs 50 dollars once. Membership is then 150 dollars per month to keep getting jobs. Your first payment is 200 dollars, and then 150 dollars per month.
       </p>
+      <p className="text-sm text-muted-foreground mb-4">
+        If you were invited to bid on the Port Richey project, enter the code PORT-RICHEY on the checkout page. The code makes your first month of membership free, so your first payment is 50 dollars for the profile setup and the 150 dollar monthly membership starts with the second month.
+      </p>
       <Button onClick={join} disabled={busy}>{busy ? 'Opening checkout…' : lapsed ? 'Rejoin the Subcontractor Network' : 'Set up my profile and pay'}</Button>
     </Panel>
   );

@@ -4,6 +4,11 @@
 // on return from Checkout, and `status` re-reads the Stripe subscription
 // at most once an hour so cancellations/renewals follow.
 // Modeled on socialite-billing.
+//
+// Port Richey bidding push: promotion code PORT-RICHEY takes the first
+// month of membership off (see ensurePortRicheyPromo). Checkout allows
+// promotion codes, so a subcontractor redeems it by typing the code on
+// the Stripe checkout page.
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import Stripe from "npm:stripe@14.21.0";
 import { z } from "npm:zod@3";
@@ -20,6 +25,36 @@ const Body = z.object({
 
 const SETUP_CENTS = 5000;
 const MONTHLY_CENTS = 15000;
+
+const PROMO_COUPON_ID = "port-richey-first-month";
+const PROMO_CODE = "PORT-RICHEY";
+
+// One month free for the Port Richey project: a fixed $150 coupon with
+// duration "once" comes off the first invoice only, which is exactly the
+// first month of membership. The $50 profile setup is not discounted, so
+// the first payment with the code is $50 instead of $200, and $150/month
+// starts with the second month. The coupon and code are created lazily
+// by this function with the same STRIPE_SECRET_KEY the checkout charges
+// through, so they always live in the account that takes the payment.
+async function ensurePortRicheyPromo() {
+  const s = stripe();
+  let coupon: Stripe.Coupon;
+  try {
+    coupon = await s.coupons.retrieve(PROMO_COUPON_ID);
+  } catch {
+    coupon = await s.coupons.create({
+      id: PROMO_COUPON_ID,
+      amount_off: MONTHLY_CENTS,
+      currency: "usd",
+      duration: "once",
+      name: "Port Richey project: first month free",
+    });
+  }
+  const existing = await s.promotionCodes.list({ code: PROMO_CODE, limit: 1 });
+  if (!existing.data.length) {
+    await s.promotionCodes.create({ coupon: coupon.id, code: PROMO_CODE });
+  }
+}
 
 const normalizeStatus = (s: string) =>
   s === "active" ? "active" : s === "trialing" ? "trialing" : s === "past_due" ? "past_due" : "canceled";
@@ -74,9 +109,10 @@ Deno.serve(async (req) => {
     if (b.action === "checkout") {
       const returnBase = (b.return_url ?? `${req.headers.get("origin") ?? "https://wonderlandsworld.com"}/workspace`).split("?")[0];
       const customer = await customerFor(auth.userId, auth.email);
+      await ensurePortRicheyPromo().catch(() => undefined);
       const meta = { user_id: auth.userId, kind: "subcontractor_network" };
       const session = await stripe().checkout.sessions.create({
-        mode: "subscription", customer, metadata: meta, subscription_data: { metadata: meta },
+        mode: "subscription", customer, allow_promotion_codes: true, metadata: meta, subscription_data: { metadata: meta },
         line_items: [
           { quantity: 1, price_data: { currency: "usd", unit_amount: MONTHLY_CENTS, recurring: { interval: "month" }, product_data: { name: "Wonderlands Subcontractor Network Membership" } } },
           { quantity: 1, price_data: { currency: "usd", unit_amount: SETUP_CENTS, product_data: { name: "Subcontractor Profile Setup" } } },
