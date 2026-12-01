@@ -38,6 +38,29 @@ type Contact = {
   created_at: string;
 };
 
+type Quote = {
+  id: string;
+  contact_id: string;
+  project_id: string | null;
+  project_name: string | null;
+  area: string | null;
+  amount: number | null;
+  received_at: string;
+  channel: string;
+  notes: string | null;
+};
+
+const CHANNELS: { value: string; label: string }[] = [
+  { value: 'email', label: 'Email' },
+  { value: 'text', label: 'Text' },
+  { value: 'platform', label: 'Platform' },
+  { value: 'yelp', label: 'Yelp' },
+  { value: 'facebook', label: 'Facebook' },
+  { value: 'other', label: 'Other' },
+];
+const channelLabel = (s: string) => CHANNELS.find(x => x.value === s)?.label ?? s;
+const money = (n: number) => `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
 const STATUSES: { value: string; label: string }[] = [
   { value: 'to_contact', label: 'To contact' },
   { value: 'emailed', label: 'Emailed' },
@@ -65,6 +88,8 @@ const emptyForm = { company_name: '', trade: '', city: '', county: '', state: 'F
 const SubcontractorContactsPanel: React.FC = () => {
   const { toast } = useToast();
   const [contacts, setContacts] = useState<Contact[] | null>(null);
+  const [quotes, setQuotes] = useState<Quote[]>([]);
+  const [quoteForm, setQuoteForm] = useState({ area: '', amount: '', received_at: '', channel: 'email', notes: '' });
   const [search, setSearch] = useState('');
   const [tradeFilter, setTradeFilter] = useState('');
   const [projectFilter, setProjectFilter] = useState('');
@@ -80,12 +105,19 @@ const SubcontractorContactsPanel: React.FC = () => {
   const markersRef = useRef<L.LayerGroup | null>(null);
 
   const load = useCallback(async () => {
-    const { data, error } = await (supabase as any)
-      .from('subcontractor_contacts')
-      .select('id,company_name,trade,city,county,state,phone,email,website,license_note,source,source_url,project_id,project_name,contact_status,contacted_at,notes,latitude,longitude,created_at')
-      .order('company_name');
+    const [{ data, error }, { data: q }] = await Promise.all([
+      (supabase as any)
+        .from('subcontractor_contacts')
+        .select('id,company_name,trade,city,county,state,phone,email,website,license_note,source,source_url,project_id,project_name,contact_status,contacted_at,notes,latitude,longitude,created_at')
+        .order('company_name'),
+      (supabase as any)
+        .from('subcontractor_quotes')
+        .select('id,contact_id,project_id,project_name,area,amount,received_at,channel,notes')
+        .order('received_at', { ascending: false }),
+    ]);
     if (error) { toast({ title: 'Registry did not load', description: error.message, variant: 'destructive' }); setContacts([]); return; }
     setContacts((data ?? []) as Contact[]);
+    setQuotes((q ?? []) as Quote[]);
   }, [toast]);
   useEffect(() => { load(); }, [load]);
 
@@ -145,6 +177,31 @@ const SubcontractorContactsPanel: React.FC = () => {
     const { error } = await (supabase as any).from('subcontractor_contacts').update(patch).eq('id', c.id);
     if (error) { toast({ title: 'Status not saved', description: error.message, variant: 'destructive' }); return; }
     setContacts(cs => (cs ?? []).map(x => x.id === c.id ? { ...x, ...patch } as Contact : x));
+  };
+
+  const quotesByContact = useMemo(() => {
+    const m = new Map<string, Quote[]>();
+    quotes.forEach(q => { const arr = m.get(q.contact_id) ?? []; arr.push(q); m.set(q.contact_id, arr); });
+    return m;
+  }, [quotes]);
+
+  const addQuote = async (c: Contact) => {
+    const amount = quoteForm.amount.trim() ? Number(quoteForm.amount) : null;
+    if (amount !== null && (Number.isNaN(amount) || amount < 0)) { toast({ title: 'Amount is not a number', variant: 'destructive' }); return; }
+    const { error } = await (supabase as any).from('subcontractor_quotes').insert({
+      contact_id: c.id,
+      project_id: c.project_id,
+      project_name: c.project_name,
+      area: quoteForm.area.trim() || c.trade,
+      amount,
+      received_at: quoteForm.received_at || new Date().toISOString().slice(0, 10),
+      channel: quoteForm.channel,
+      notes: quoteForm.notes.trim() || null,
+    });
+    if (error) { toast({ title: 'Quote not saved', description: error.message, variant: 'destructive' }); return; }
+    setQuoteForm({ area: '', amount: '', received_at: '', channel: 'email', notes: '' });
+    toast({ title: 'Quote recorded on the profile' });
+    load();
   };
 
   const saveNotes = async (c: Contact) => {
@@ -272,7 +329,8 @@ const SubcontractorContactsPanel: React.FC = () => {
               <React.Fragment key={c.id}>
                 <tr className="border-b border-neutral-100 hover:bg-neutral-50">
                   <td className="px-4 py-2.5">
-                    <button className="font-medium text-black text-left" onClick={() => { setExpandedId(expandedId === c.id ? null : c.id); setNotesDraft(c.notes ?? ''); }}>{c.company_name}</button>
+                    <button className="font-medium text-black text-left" onClick={() => { const open = expandedId !== c.id; setExpandedId(open ? c.id : null); setNotesDraft(c.notes ?? ''); setQuoteForm({ area: '', amount: '', received_at: '', channel: 'email', notes: '' }); }}>{c.company_name}</button>
+                    {(quotesByContact.get(c.id)?.length ?? 0) > 0 && <span className="block text-[11px] text-neutral-500">{quotesByContact.get(c.id)!.length} quote(s) on file · {money(quotesByContact.get(c.id)!.reduce((t, q) => t + Number(q.amount || 0), 0))}</span>}
                     {c.latitude == null && <span className="block text-[11px] text-amber-700">no map pin (city not placed)</span>}
                   </td>
                   <td className="px-4 py-2.5 text-neutral-700">{c.trade ?? ''}</td>
@@ -298,6 +356,30 @@ const SubcontractorContactsPanel: React.FC = () => {
                       <div className="flex flex-wrap gap-2 items-start mt-2">
                         <textarea className={`${inputCls} flex-1 min-w-[240px]`} rows={2} value={notesDraft} onChange={e => setNotesDraft(e.target.value)} placeholder="Notes on this contact" />
                         <button onClick={() => saveNotes(c)} className="text-xs font-medium text-black border border-neutral-300 rounded-md px-3 py-1.5 bg-white">Save notes</button>
+                      </div>
+                      <div className="mt-4 border-t border-neutral-200 pt-3">
+                        <div className="text-xs font-semibold text-black uppercase tracking-wide">Quotes from this subcontractor</div>
+                        {(quotesByContact.get(c.id) ?? []).length === 0 && <div className="text-xs text-neutral-500 mt-1.5">No quotes recorded yet. When this subcontractor sends a quote for a project area, by email, text, the platform, Yelp or Facebook, record it here.</div>}
+                        {(quotesByContact.get(c.id) ?? []).map(q => (
+                          <div key={q.id} className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-neutral-700 mt-1.5">
+                            <span className="font-semibold text-black">{q.amount != null ? money(q.amount) : 'No amount'}</span>
+                            <span>{q.area ?? ''}</span>
+                            {q.project_name && <span>· {q.project_name}</span>}
+                            <span>· received {q.received_at}</span>
+                            <span>· by {channelLabel(q.channel)}</span>
+                            {q.notes && <span className="w-full text-neutral-500">{q.notes}</span>}
+                          </div>
+                        ))}
+                        <div className="flex flex-wrap gap-2 mt-3">
+                          <input className={`${inputCls} flex-1 min-w-[160px]`} placeholder="Area (defaults to their trade)" value={quoteForm.area} onChange={e => setQuoteForm(f => ({ ...f, area: e.target.value }))} />
+                          <input className={`${inputCls} w-32`} type="number" min={0} step="0.01" placeholder="Amount $" value={quoteForm.amount} onChange={e => setQuoteForm(f => ({ ...f, amount: e.target.value }))} />
+                          <input className={`${inputCls} w-40`} type="date" value={quoteForm.received_at} onChange={e => setQuoteForm(f => ({ ...f, received_at: e.target.value }))} />
+                          <select className={inputCls} value={quoteForm.channel} onChange={e => setQuoteForm(f => ({ ...f, channel: e.target.value }))}>
+                            {CHANNELS.map(ch => <option key={ch.value} value={ch.value}>{ch.label}</option>)}
+                          </select>
+                          <input className={`${inputCls} flex-1 min-w-[160px]`} placeholder="Quote notes" value={quoteForm.notes} onChange={e => setQuoteForm(f => ({ ...f, notes: e.target.value }))} />
+                          <button onClick={() => addQuote(c)} className="text-xs font-medium text-white bg-black rounded-md px-3 py-1.5">Record quote</button>
+                        </div>
                       </div>
                     </td>
                   </tr>
