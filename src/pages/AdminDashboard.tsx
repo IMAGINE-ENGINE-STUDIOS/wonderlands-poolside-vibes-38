@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import { BarChart3, Package, ShoppingCart, Users, TrendingUp, Star, DollarSign, Edit, Plus, Search, RefreshCw, Database, Globe, Smartphone, LogOut, Gift, Building2, Key, FileText, Activity, ChevronRight, Home, Zap, Mail, MessageSquare, Tag, Crown, HardHat, FolderOpen, ClipboardList, Briefcase, Menu, X, BookOpen, Video } from 'lucide-react';
+import { BarChart3, Package, ShoppingCart, Users, TrendingUp, Star, DollarSign, Edit, Plus, Search, RefreshCw, Database, Globe, Smartphone, LogOut, Gift, Building2, Key, FileText, Activity, ChevronRight, Home, Zap, Mail, MessageSquare, Tag, Crown, HardHat, FolderOpen, ClipboardList, Briefcase, Menu, X, BookOpen, Video, MapPin } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -30,6 +30,7 @@ import AdminInvoicesManager from '@/components/AdminInvoicesManager';
 import { PoolCalculator } from '@/components/PoolCalculator';
 import { PerformanceMonitoring } from '@/components/admin/PerformanceMonitoring';
 import AdminContractorManagement from '@/components/admin/AdminContractorManagement';
+import SubcontractorContactsPanel from '@/components/admin/SubcontractorContactsPanel';
 import ContractorWorkspace, { type Section as WorkspaceSection } from '@/components/contractor/ContractorWorkspace';
 import AdminCommandSearch from '@/components/admin/AdminCommandSearch';
 import SalesRepManager from '@/components/admin/SalesRepManager';
@@ -93,6 +94,7 @@ const CHAPTER_NOTES: Record<string, string> = {
   'unified-products': 'Catalogue products, pools and inventory.', catalog: 'The full product catalog and its Marketplace status.',
   'tech-hub': 'Every Wonderlands tool, opened right here.',
   companies: 'Every licensed company using the platform.', contractors: 'Trade partners, approvals and licenses.',
+  subcontractors: 'Every subcontractor we contact, by project, trade and location.',
   projects: 'Builds in progress, phases and milestones.', procurement: 'Jobs, bids and trade partners.',
 };
 const ChapterBanner = ({ label, section }: { label: string; section: string }) => (
@@ -209,7 +211,7 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
       'unified-products': 'Products', catalog: 'Catalog', quotes: 'Quotes', 'quote-tool': 'Quote Tool', invoices: 'Invoices',
       'invoice-tool': 'Invoice Tool', orders: 'Orders', users: 'Users', promotions: 'Promotions',
       'sales-reps': 'Sales Reps', 'sales-categories': 'Sales Categories', 'head-of-sales': 'Head of Sales',
-      clients: 'Clients', 'customer-cache': 'Customer DB', contractors: 'Contractors', projects: 'Projects', 'my-projects': 'My Projects', compliance: 'Compliance', payouts: 'Payouts & Work Orders', messages: 'Messages',
+      clients: 'Clients', 'customer-cache': 'Customer DB', contractors: 'Contractors', subcontractors: 'Subcontractors', projects: 'Projects', 'my-projects': 'My Projects', compliance: 'Compliance', payouts: 'Payouts & Work Orders', messages: 'Messages',
       applications: 'Applications', 'job-board': 'Job Board', referrals: 'Referrals',
       'api-manager': 'API Management', 'delivery-logistics': 'Delivery', 'content-editor': 'Content Editor',
       procurement: 'Procurement', analytics: 'Analytics', setup: 'Setup', calculator: 'Pool Calculator',
@@ -300,6 +302,7 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
                 <NavItem icon={Users} label="Clients" active={activeSection === "clients"} onClick={() => { setActiveSection("clients"); setMobileNavOpen(false); }} />
                 <NavItem icon={Database} label="Customer DB" active={activeSection === "customer-cache"} onClick={() => { setActiveSection("customer-cache"); setMobileNavOpen(false); }} />
                 <NavItem icon={Building2} label="Contractors" active={activeSection === "contractors"} onClick={() => { setActiveSection("contractors"); setMobileNavOpen(false); }} />
+                <NavItem icon={MapPin} label="Subcontractors" active={activeSection === "subcontractors"} onClick={() => { setActiveSection("subcontractors"); setMobileNavOpen(false); }} />
                 <NavItem icon={HardHat} label="Projects" active={activeSection === "projects"} onClick={() => { setActiveSection("projects"); setMobileNavOpen(false); }} />
                 <NavItem icon={ClipboardList} label="Applications" active={activeSection === "applications"} onClick={() => { setActiveSection("applications"); setMobileNavOpen(false); }} />
                 <NavItem icon={Briefcase} label="Job Board" active={activeSection === "job-board"} onClick={() => { setActiveSection("job-board"); setMobileNavOpen(false); }} />
@@ -607,6 +610,10 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
           {/* Contractors Tab */}
           {activeSection === "contractors" && <div className="space-y-6 animate-fade-in">
             <AdminContractorManagement />
+          </div>}
+          {/* Subcontractors Tab */}
+          {isMainAdmin && activeSection === "subcontractors" && <div className="space-y-6 animate-fade-in">
+            <SubcontractorContactsPanel />
           </div>}
 
           {/* Projects Tab */}
