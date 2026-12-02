@@ -181,10 +181,10 @@ const Index = () => {
           <HansoPergolaSection />
         </Suspense>
 
-        <Suspense fallback={<SectionFallback />}>
-          <SectionBanner id="kitchens" image={kitchenBanner} alt="Outdoor Kitchens" title="Outdoor Kitchens" subtitle="Stone and steel kitchens with granite tops, brand grills and every chain priced in the open" />
-          <KitchenSection />
-        </Suspense>
+        {/* Outdoor Kitchens — hidden on the home page (founder order,
+            2026-12-01). KitchenSection, its banner and every kitchen
+            page/route are untouched and keep working at their own
+            URLs; only this homepage render is removed. */}
 
         <Suspense fallback={<SectionFallback />}>
           <SectionBanner id="pavers" image={paversBanner} alt="Pool Pavers" title="Premium Pavers" subtitle="Elevate your outdoor space with stunning paver designs around your pool" />
