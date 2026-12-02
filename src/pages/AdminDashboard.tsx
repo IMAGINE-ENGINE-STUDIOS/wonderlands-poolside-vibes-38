@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import { BarChart3, Package, ShoppingCart, Users, TrendingUp, Star, DollarSign, Edit, Plus, Search, RefreshCw, Database, Globe, Smartphone, LogOut, Gift, Building2, Key, FileText, Activity, ChevronRight, Home, Zap, Mail, MessageSquare, Tag, Crown, HardHat, FolderOpen, ClipboardList, Briefcase, Menu, X, BookOpen, Video, MapPin } from 'lucide-react';
+import { BarChart3, Package, ShoppingCart, Users, TrendingUp, Star, DollarSign, Edit, Plus, Search, RefreshCw, Database, Globe, Smartphone, LogOut, Gift, Building2, Key, FileText, FilePlus2, Activity, ChevronRight, Home, Zap, Mail, MessageSquare, Tag, Crown, HardHat, FolderOpen, ClipboardList, Briefcase, Menu, X, BookOpen, Video, MapPin } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -52,6 +52,7 @@ import AdminTechnologyHub from '@/components/admin/AdminTechnologyHub';
 import AdminCompanies from '@/components/admin/AdminCompanies';
 import AdminDataRoom from '@/components/admin/AdminDataRoom';
 import AdminSignedContracts from '@/components/admin/AdminSignedContracts';
+import AdminContractBuilder from '@/components/admin/AdminContractBuilder';
 import AdminCatalog from '@/components/admin/AdminCatalog';
 
 // Navigation Item Component — Noir & Gold
@@ -276,6 +277,7 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
                 <NavItem icon={Building2} label="Licensed companies" active={activeSection === "companies"} onClick={() => { setActiveSection("companies"); setMobileNavOpen(false); }} />
                 <NavItem icon={FolderOpen} label="Data Room" active={activeSection === "data-room"} onClick={() => { setActiveSection("data-room"); setMobileNavOpen(false); }} />
                 <NavItem icon={FileText} label="Sign Contracts" active={activeSection === "sign-contracts"} onClick={() => { setActiveSection("sign-contracts"); setMobileNavOpen(false); }} />
+                <NavItem icon={FilePlus2} label="Contract Builder" active={activeSection === "contract-builder"} onClick={() => { setActiveSection("contract-builder"); setMobileNavOpen(false); }} />
                 <NavItem icon={Briefcase} label="Company workspace (view as)" active={false} onClick={() => navigate('/admin/preview/workspace')} />
                 <NavItem icon={Users} label="Customer account (view as)" active={false} onClick={() => navigate('/admin/preview/account')} />
                 <NavItem icon={Users} label="Sales rep dashboard (view as)" active={false} onClick={() => navigate('/admin/preview/sales-rep')} />
@@ -446,6 +448,7 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
           {isMainAdmin && activeSection === 'meetings' && <AdminMeetingsView />}
           {isMainAdmin && activeSection === 'data-room' && <AdminDataRoom />}
           {isMainAdmin && activeSection === 'sign-contracts' && <AdminSignedContracts />}
+          {isMainAdmin && activeSection === 'contract-builder' && <AdminContractBuilder />}
 
           {/* Products Tab - Only for main admins */}
           {isMainAdmin && activeSection === "unified-products" && <div className="space-y-6 animate-fade-in">
