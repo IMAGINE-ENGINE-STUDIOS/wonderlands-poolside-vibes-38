@@ -368,7 +368,7 @@
 <div class="panel" id="signPanel">
   <h2>Sign this agreement</h2>
   <p style="margin:0;font-size:14px;color:#445">All three parties sign below: the Contractor, the Client, and a Witness. Choose who is signing, enter their name, and draw their signature. Each signature is placed in that party’s own section of the document. The document locks when all three have signed.</p>
-  <label for="signerRole">Signing as</label> <select id="signerRole"> <option value="client" selected>Client</option> <option value="contractor">Contractor</option> <option value="witness">Witness</option> </select> <label for="signerName">Full legal name of the person signing</label>
+  <label for="signerRole">Who is signing?</label> <select id="signerRole"> <option value="" selected>Choose who is signing…</option> <option value="contractor">Contractor</option> <option value="client">Client</option> <option value="witness">Witness</option> </select> <label for="signerName">Full legal name of the person signing</label>
   <input type="text" id="signerName" autocomplete="name" placeholder="e.g. Jane A. Smith">
   <label>Draw your signature</label>
   <canvas id="pad" width="760" height="170"></canvas>
@@ -533,13 +533,13 @@
   ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#12312a';
   var drawing = false, hasInk = false, useTyped = false, last = null;
   function pos(e){ var r = pad.getBoundingClientRect(); return { x:(e.clientX-r.left)*(pad.width/r.width), y:(e.clientY-r.top)*(pad.height/r.height) }; }
-  pad.addEventListener('pointerdown', function(e){ if(signed) return; drawing = true; last = pos(e); pad.setPointerCapture(e.pointerId); });
+  pad.addEventListener('pointerdown', function(e){ if(signed || !chosenRole()) return; drawing = true; last = pos(e); pad.setPointerCapture(e.pointerId); });
   pad.addEventListener('pointermove', function(e){ if(!drawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last = p; hasInk = true; });
   ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ pad.addEventListener(ev, function(){ drawing = false; }); });
   document.getElementById('clearPad').addEventListener('click', function(){ ctx.clearRect(0,0,pad.width,pad.height); hasInk = false; useTyped = false; });
   document.getElementById('typedBtn').addEventListener('click', function(){
     var n = document.getElementById('signerName').value.trim();
-    if(!n){ msg('Type the client name first, then choose the typed signature.'); return; }
+    if(!n){ msg('Type the name of the person signing first, then choose the typed signature.'); return; }
     useTyped = true; msg('Typed signature ready: “'+n+'”. Check the consent box and apply.');
   });
 
@@ -600,6 +600,36 @@
     witness: { slot:'witnessSigSlot', name:'witnessSigName', date:'witnessSigDate', label:'Witness' }
   };
 
+  // ---- Who is signing? The role picker gates the signature pad ----
+  // No role chosen, no signing: the pad and the sign controls stay
+  // disabled until the signer picks Contractor, Client or Witness, and
+  // a signature is recorded only under the role they picked. A role
+  // that has already signed is shown as signed in the picker with its
+  // option disabled, so it cannot be picked again. (The picker used to
+  // open on Client and, on shared links, was hidden with the role
+  // forced to Client — which signed Wonderlands' own people as the
+  // Client on 2026-12-02.)
+  function chosenRole(){
+    var roleEl = document.getElementById('signerRole');
+    var role = roleEl ? roleEl.value : '';
+    return roleSlots[role] ? role : '';
+  }
+  function markRoleSigned(role){
+    var roleEl = document.getElementById('signerRole');
+    if(!roleEl || !roleSlots[role]) return;
+    var opt = roleEl.querySelector('option[value="' + role + '"]');
+    if(opt){ opt.disabled = true; opt.textContent = roleSlots[role].label + ' \u2014 already signed'; }
+  }
+  function refreshRoleGate(){
+    var ready = !!chosenRole() && !signed && !draftIsFinal;
+    var applyBtn = document.getElementById('applySig');
+    if(applyBtn) applyBtn.disabled = !ready;
+    var typedBtn = document.getElementById('typedBtn');
+    if(typedBtn) typedBtn.disabled = !ready;
+    pad.style.pointerEvents = ready ? '' : 'none';
+    pad.style.opacity = ready ? '' : '0.45';
+  }
+
   // ---- Signing progress persistence (this device) ----
   // After each signature is applied, the current document and the set of
   // roles that have signed are saved to localStorage, keyed to this
@@ -650,14 +680,10 @@
     sigData = clientSigData;
     stripBlankUnderscores();
     fillOwnerLine((document.getElementById('clientSigDate') || {}).textContent || '');
+    Object.keys(signedRoles).forEach(function(r){ markRoleSigned(r); });
     var roleEl = document.getElementById('signerRole');
-    if(roleEl){
-      Object.keys(signedRoles).forEach(function(r){
-        var opt = roleEl.querySelector('option[value="' + r + '"]'); if(opt) opt.disabled = true;
-      });
-      var order = ['contractor','client','witness'];
-      for(var i=0;i<order.length;i++){ if(!signedRoles[order[i]]){ roleEl.value = order[i]; break; } }
-    }
+    if(roleEl) roleEl.value = '';
+    refreshRoleGate();
     var doneCount = Object.keys(signedRoles).length;
     pill.textContent = 'SIGNING \u2014 ' + doneCount + ' OF 3';
     msg('Signing resumed \u2014 ' + doneCount + ' of 3 parties already signed on this device.');
@@ -749,8 +775,9 @@
   function applySignature(){
     if(signed) return;
     var roleEl = document.getElementById('signerRole');
-    var role = roleEl ? roleEl.value : 'client';
+    var role = roleEl ? roleEl.value : '';
     var R = roleSlots[role];
+    if(!R){ msg('Choose who is signing first \u2014 Contractor, Client or Witness.'); return; }
     if(signedRoles[role]){ msg(R.label + ' has already signed.'); return; }
     var name = document.getElementById('signerName').value.trim();
     if(!name){ msg('Enter the ' + R.label.toLowerCase() + '\u2019s full legal name.'); return; }
@@ -778,11 +805,9 @@
     ctx.clearRect(0, 0, pad.width, pad.height); hasInk = false; useTyped = false;
     document.getElementById('signerName').value = '';
     document.getElementById('consent').checked = false;
-    if(roleEl){
-      var opt = roleEl.querySelector('option[value="' + role + '"]'); if(opt) opt.disabled = true;
-      var order = ['contractor','client','witness'];
-      for(var i=0;i<order.length;i++){ if(!signedRoles[order[i]]){ roleEl.value = order[i]; break; } }
-    }
+    markRoleSigned(role);
+    if(roleEl) roleEl.value = '';
+    refreshRoleGate();
     if(customerView && role === 'client'){
       // The customer's whole job was: name, signature, done. When
       // Wonderlands has already signed, their signature completes the
@@ -937,15 +962,19 @@
   });
 
   // ---- Customer view on shared links ----
-  // A customer who opens a shared link does exactly two things: add their
-  // name and sign below. The customer view therefore presents only that —
-  // no Edit mode, no Share / Send Email, no role picker (they sign as the
-  // Client), no consent checkbox step (the line above the Sign button
-  // states the agreement, and signing is the agreement), no Finish button.
-  // Wonderlands keeps the full view: a small Admin link at the bottom of
-  // the sign panel opens the passcode bar, and a correct passcode restores
-  // every control. When the Client signs here and the Contractor has
-  // already signed, the contract finalizes on the spot — sign, done.
+  // A customer who opens a shared link adds their name and signs below.
+  // The customer view therefore strips the working controls — no Edit
+  // mode, no Share / Send Email, no consent checkbox step (the line
+  // above the Sign button states the agreement, and signing is the
+  // agreement), no Finish button — but it keeps the "Who is signing?"
+  // picker: whichever party opens the link says who is signing, and the
+  // signature lands under that party's own role. (The picker used to be
+  // hidden here with the role forced to Client, which is how the
+  // founder was signed as the Client.) Wonderlands keeps the full view:
+  // a small Admin link at the bottom of the sign panel opens the
+  // passcode bar, and a correct passcode restores every control. When
+  // the Client signs here and the Contractor has already signed, the
+  // contract finalizes on the spot — sign, done.
   var customerView = false;
   var panelIntroOrig = null;
   var applySigTextOrig = null;
@@ -957,14 +986,14 @@
     });
     var panel = document.getElementById('signPanel');
     var intro = panel.querySelector('p');
-    if(intro){ panelIntroOrig = intro.textContent; intro.textContent = 'Enter your name and sign below. By signing, you agree to sign this contract electronically.'; }
+    if(intro){ panelIntroOrig = intro.textContent; intro.textContent = 'Choose who is signing, enter their name, and sign below. By signing, you agree to sign this contract electronically.'; }
     panel.querySelectorAll('p').forEach(function(p){
       if(p.textContent.indexOf('No witness present') === 0) p.hidden = true;
     });
-    var roleLabel = panel.querySelector('label[for="signerRole"]');
-    if(roleLabel) roleLabel.hidden = true;
-    var roleEl = document.getElementById('signerRole');
-    if(roleEl){ roleEl.hidden = true; roleEl.value = 'client'; }
+    // The role picker stays visible and un-chosen in the customer view:
+    // the pad and Sign button unlock only when the signer picks their
+    // own role — Contractor, Client or Witness.
+    refreshRoleGate();
     var consent = document.getElementById('consent');
     if(consent){
       consent.checked = true;
@@ -988,10 +1017,7 @@
     panel.querySelectorAll('p').forEach(function(p){
       if(p.textContent.indexOf('No witness present') === 0) p.hidden = false;
     });
-    var roleLabel = panel.querySelector('label[for="signerRole"]');
-    if(roleLabel) roleLabel.hidden = false;
-    var roleEl = document.getElementById('signerRole');
-    if(roleEl) roleEl.hidden = false;
+    refreshRoleGate();
     var consent = document.getElementById('consent');
     if(consent){
       consent.checked = false;
@@ -1013,7 +1039,6 @@
   }
   function applyCustomerState(){
     if(!customerView) return;
-    var roleEl = document.getElementById('signerRole');
     if(draftIsFinal){
       // A finished contract belongs to its customer too: they may print /
       // download their copy, and share their own contract link from the
@@ -1024,11 +1049,13 @@
       if(navigator.share){ var sb = document.getElementById('shareBtn'); if(sb) sb.hidden = false; }
       return;
     }
-    if(signedRoles.client){
-      showCustomerDone('Thank you — you have already signed this contract.');
-    } else if(roleEl){
-      roleEl.value = 'client';
+    if(signedRoles.client && !signed){
+      // The Client's part is done. The picker stays live for any party
+      // still to sign (Contractor or Witness), with the Client's option
+      // already disabled as signed.
+      msg('The Client has already signed this contract.');
     }
+    refreshRoleGate();
   }
   var adminLinkEl = document.getElementById('adminLink');
   if(adminLinkEl) adminLinkEl.addEventListener('click', function(e){
@@ -1090,14 +1117,9 @@
     sigData = clientSigData;
     stripBlankUnderscores();
     fillOwnerLine((document.getElementById('clientSigDate') || {}).textContent || '');
+    Object.keys(signedRoles).forEach(function(r){ markRoleSigned(r); });
     var roleEl = document.getElementById('signerRole');
-    if(roleEl){
-      Object.keys(signedRoles).forEach(function(r){
-        var opt = roleEl.querySelector('option[value="' + r + '"]'); if(opt) opt.disabled = true;
-      });
-      var order = ['contractor','client','witness'];
-      for(var i=0;i<order.length;i++){ if(!signedRoles[order[i]]){ roleEl.value = order[i]; break; } }
-    }
+    if(roleEl) roleEl.value = '';
     var doneCount = Object.keys(signedRoles).length;
     if(draftIsFinal || doneCount >= 3){
       signed = true;
@@ -1114,6 +1136,7 @@
       refreshFinish();
     }
     applyCustomerState();
+    refreshRoleGate();
     if(draftIsFinal || doneCount >= 3){
       var aBtn = document.getElementById('accessBtn');
       var aText = document.getElementById('accessText');
@@ -1278,6 +1301,9 @@
     }
   }
 
+  var signerRoleEl = document.getElementById('signerRole');
+  if(signerRoleEl) signerRoleEl.addEventListener('change', refreshRoleGate);
+  refreshRoleGate();
   stripBlankUnderscores();
   setupCustomerView();
   if(draftId){ loadDraft(); } else { restoreProgress(); }
