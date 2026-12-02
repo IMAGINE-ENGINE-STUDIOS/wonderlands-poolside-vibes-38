@@ -26,7 +26,7 @@ import SampleDataSetup from '@/components/SampleDataSetup';
 import SetupDemoUsers from '@/components/SetupDemoUsers';
 import AdminQuoteTool from '@/components/AdminQuoteTool';
 import AdminQuoteBuilder from '@/components/AdminQuoteBuilder';
-import AdminInvoiceTool from '@/components/AdminInvoiceTool';
+import AdminInvoiceBuilder from '@/components/admin/AdminInvoiceBuilder';
 import AdminInvoicesManager from '@/components/AdminInvoicesManager';
 import { PoolCalculator } from '@/components/PoolCalculator';
 import { PerformanceMonitoring } from '@/components/admin/PerformanceMonitoring';
@@ -548,22 +548,9 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
             </Card>
             </div>}
 
-          {/* Invoice Tool Tab */}
+          {/* Invoice Tool Tab — Filing 31: the from-zero Invoice Builder page */}
           {activeSection === "invoice-tool" && <div className="space-y-6 animate-fade-in">
-            <Card className="border border-neutral-200 bg-white shadow-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-black">
-                  <FileText className="h-5 w-5 text-black" />
-                  Invoice Generator
-                </CardTitle>
-                <CardDescription className="text-neutral-600">
-                  Create and send professional invoices to customers
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <AdminInvoiceTool />
-              </CardContent>
-            </Card>
+            <AdminInvoiceBuilder />
             </div>}
 
           {/* Sales Reps Tab */}

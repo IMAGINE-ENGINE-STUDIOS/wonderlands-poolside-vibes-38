@@ -607,7 +607,7 @@ const InvoiceDetailPage = () => {
               <div>
                 <h3 className="text-sm font-semibold text-muted-foreground uppercase mb-2">From</h3>
                 <p className="font-semibold text-lg">Wonderlands World Experience LLC </p>
-                <p className="text-sm text-muted-foreground">Florida's Premier Pool Installation</p>
+                <p className="text-sm text-muted-foreground">Florida Premier Outdoor Entertainment Company</p>
                 <p className="text-sm text-muted-foreground">sales@wonderlandsworld.com</p>
                 <p className="text-sm text-muted-foreground">(239) 257-0637</p>
               </div>
