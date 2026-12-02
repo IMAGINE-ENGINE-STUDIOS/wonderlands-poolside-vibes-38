@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import { BarChart3, Package, ShoppingCart, Users, TrendingUp, Star, DollarSign, Edit, Plus, Search, RefreshCw, Database, Globe, Smartphone, LogOut, Gift, Building2, Key, FileText, FilePlus2, Activity, ChevronRight, Home, Zap, Mail, MessageSquare, Tag, Crown, HardHat, FolderOpen, ClipboardList, Briefcase, Menu, X, BookOpen, Video, MapPin } from 'lucide-react';
+import { BarChart3, Package, ShoppingCart, Users, TrendingUp, Star, DollarSign, Edit, Plus, Search, RefreshCw, Database, Globe, Smartphone, LogOut, Gift, Building2, Key, FileText, FilePlus2, Activity, ChevronRight, Home, Zap, Mail, MessageSquare, Tag, Crown, HardHat, FolderOpen, ClipboardList, Briefcase, Menu, X, BookOpen, Video, MapPin, Hammer } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -25,6 +25,7 @@ import ApiKeyManager from '@/components/ApiKeyManager';
 import SampleDataSetup from '@/components/SampleDataSetup';
 import SetupDemoUsers from '@/components/SetupDemoUsers';
 import AdminQuoteTool from '@/components/AdminQuoteTool';
+import AdminQuoteBuilder from '@/components/AdminQuoteBuilder';
 import AdminInvoiceTool from '@/components/AdminInvoiceTool';
 import AdminInvoicesManager from '@/components/AdminInvoicesManager';
 import { PoolCalculator } from '@/components/PoolCalculator';
@@ -285,6 +286,7 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
                 <NavItem icon={BookOpen} label="Catalog" active={activeSection === "catalog"} onClick={() => { setActiveSection("catalog"); setMobileNavOpen(false); }} />
                 <NavItem icon={Star} label="Quotes" active={activeSection === "quotes"} onClick={() => { setActiveSection("quotes"); setMobileNavOpen(false); }} />
                 <NavItem icon={DollarSign} label="Quote Tool" active={activeSection === "quote-tool"} onClick={() => { setActiveSection("quote-tool"); setMobileNavOpen(false); }} />
+                <NavItem icon={Hammer} label="Quote Builder" active={activeSection === "quote-builder"} onClick={() => { setActiveSection("quote-builder"); setMobileNavOpen(false); }} />
                 <NavItem icon={FileText} label="Invoices" active={activeSection === "invoices"} onClick={() => { setActiveSection("invoices"); setMobileNavOpen(false); }} />
                 <NavItem icon={FileText} label="Invoice Tool" active={activeSection === "invoice-tool"} onClick={() => { setActiveSection("invoice-tool"); setMobileNavOpen(false); }} />
                 <NavItem icon={ShoppingCart} label="Orders" active={activeSection === "orders"} onClick={() => { setActiveSection("orders"); setMobileNavOpen(false); }} />
@@ -526,6 +528,24 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
           {/* Invoices Tab */}
           {activeSection === "invoices" && <div className="space-y-6 animate-fade-in">
             <AdminInvoicesManager />
+            </div>}
+
+          {/* Quote Builder Tab — build a quote from zero; it generates its invoice and contract */}
+          {activeSection === "quote-builder" && <div className="space-y-6 animate-fade-in">
+            <Card className="border border-neutral-200 bg-white shadow-sm">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-black">
+                  <Hammer className="h-5 w-5 text-black" />
+                  Quote Builder
+                </CardTitle>
+                <CardDescription className="text-neutral-600">
+                  Build a quote from zero — load any catalogue product or create products and features from zero with image and price. The saved quote opens in the Quote Studio as the exact instant-quote document, and generates its invoice and its contract.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <AdminQuoteBuilder />
+              </CardContent>
+            </Card>
             </div>}
 
           {/* Invoice Tool Tab */}
