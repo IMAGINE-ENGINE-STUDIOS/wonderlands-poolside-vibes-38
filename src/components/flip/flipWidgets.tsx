@@ -22,9 +22,6 @@ const GrassConfigurator = lazy(() => import("@/components/grass/GrassConfigurato
 const HeaterSizeCalculator = lazy(() => import("@/components/HeaterSizeCalculator"));
 const AdvancedSearch = lazy(() => import("@/components/AdvancedSearch"));
 const FlipToolWidget = lazy(() => import("./FlipToolWidget"));
-const PoolCalculatorLazy = lazy(() =>
-  import("@/components/PoolCalculator").then((m) => ({ default: m.PoolCalculator })),
-);
 const InlineCalculatorLazy = lazy(() =>
   import("@/components/search/InlineCalculator").then((m) => ({ default: m.InlineCalculator })),
 );
@@ -131,7 +128,6 @@ export type FlipWidgetId =
   | "enclosure-config"
   | "fence-config"
   | "grass-config"
-  | "pool-calculator"
   | "heater-calculator"
   | "inline-screen"
   | "inline-fence"
@@ -219,14 +215,6 @@ export const FLIP_WIDGETS: FlipWidgetMeta[] = [
     note: "Turf product, base preparation and infill, costed by area.",
     scroll: true,
     render: () => <GrassConfigurator />,
-  },
-  {
-    id: "pool-calculator",
-    label: "Pool calculator",
-    group: "Calculators",
-    note: "Volume, surface area and chemistry for any pool geometry.",
-    scroll: true,
-    render: () => <PoolCalculatorLazy />,
   },
   {
     id: "heater-calculator",

@@ -210,13 +210,6 @@ export const LIVE_WIDGETS: LiveWidget[] = [
     route: "/live-flip",
   },
   {
-    id: "pool-calculator",
-    title: "Pool Calculator",
-    blurb: "Live project calculator, loaded natively for every guest.",
-    kind: "route",
-    route: "/pool-calculator",
-  },
-  {
     id: "quote",
     title: "Quote Tool",
     blurb: "The itemized quotation tool, ready to fill in together.",

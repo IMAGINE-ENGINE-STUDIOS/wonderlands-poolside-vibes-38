@@ -15,7 +15,6 @@ import shotGrass from "@/assets/tools/grass-ui.webp";
 import shotStudio from "@/assets/tools/studio-ui.webp";
 import shotShowroom from "@/assets/tools/showroom-ui.webp";
 import shotQuote from "@/assets/tools/quote-ui.webp";
-import shotCalculator from "@/assets/tools/calculator-ui.webp";
 import shotCheckout from "@/assets/tools/checkout-ui.webp";
 import shotFiles from "@/assets/tools/files-ui.webp";
 import shotLandscaping from "@/assets/tools/landscaping-ui.webp";
@@ -229,26 +228,6 @@ const TOOLS: ToolSample[] = [
     to: "/quote",
     cta: "Build a Quote",
     stage: "console",
-  },
-  {
-    id: "calculator",
-    index: "10",
-    name: "Pool Calculator",
-    family: "Commerce",
-    image: shotCalculator,
-    eyebrow: "Volume. Heat. Chemistry.",
-    headline: "The numbers behind the water.",
-    description:
-      "Shape-aware volume calculation with depth profiles, heater sizing by target temperature rise and chemical dosing — numbers that feed directly into configurations.",
-    highlights: ["Volume by shape", "Heater sizing", "Dosing"],
-    specs: [
-      { label: "Volume", value: "By shape" },
-      { label: "Heater", value: "BTU sizing" },
-      { label: "Chemistry", value: "Dosing" },
-    ],
-    to: "/pool-calculator",
-    cta: "Run the Numbers",
-    stage: "duo",
   },
   {
     id: "checkout",

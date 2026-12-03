@@ -9,7 +9,6 @@ import { cn } from '@/lib/utils';
 
 import AdvancedSearch from '@/components/AdvancedSearch';
 import StudioCartWidget from '@/components/StudioCartWidget';
-import { PoolCalculator } from '@/components/PoolCalculator';
 import HeaterSizeCalculator from '@/components/HeaterSizeCalculator';
 import FinancingOptions from '@/components/FinancingOptions';
 import ProductMediaGallery from '@/components/ProductMediaGallery';
@@ -486,11 +485,6 @@ const StudioShowroom = () => {
           <div className="max-w-2xl">
             <ProductMediaGallery media={media} productName="Wonderlands Aurora" />
           </div>
-      </>
-    ),
-    'pool-calc': (
-      <>
-          <PoolCalculator />
       </>
     ),
     'heater-calc': (

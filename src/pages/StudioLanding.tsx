@@ -10,7 +10,6 @@ import {
   LayoutGrid,
   Ruler,
   Sparkles,
-  Waves,
 } from 'lucide-react';
 
 import wonderlandsLogo from '@/assets/brand/wonderlands-logo.webp';
@@ -113,12 +112,6 @@ const TOOLS = [
     icon: Sparkles,
     title: 'Widget Showroom',
     text: 'Every studio tool, live, in one reference page.',
-  },
-  {
-    to: '/pool-calculator',
-    icon: Waves,
-    title: 'Pool Calculator',
-    text: 'Volume, heating and chemistry in seconds.',
   },
 ];
 

@@ -23,7 +23,6 @@ export const PLATFORM_TOOLS: PlatformTool[] = [
   { id: 'sauna-suite', label: 'Sauna Suite', description: 'Almost Heaven saunas and options', route: '/suites/saunas', keywords: ['sauna', 'steam', 'heat'] },
   { id: 'enclosure-suite', label: 'Screen Enclosure Suite', description: 'Pool cages and patio screens', route: '/suites/enclosures', keywords: ['cage', 'screen', 'enclosure', 'lanai'] },
   { id: 'fencing-suite', label: 'Fencing Suite', description: 'Pool-code aluminum fencing', route: '/suites/fencing', keywords: ['fence', 'fencing', 'gate'] },
-  { id: 'calculator', label: 'Pool Calculator', description: 'Estimate your full pool project', route: '/pool-calculator', keywords: ['calculator', 'cost', 'estimate', 'how much', 'budget', 'price'] },
   { id: 'quote', label: 'Request a Quote', description: 'Get a detailed written quote', route: '/quote', keywords: ['quote', 'proposal', 'pricing'] },
   { id: 'blueprint', label: 'Blueprint Builder', description: 'Permit-ready plan sets', route: '/blueprint-builder', keywords: ['blueprint', 'permit', 'plans', 'drawing set'] },
   { id: 'flip', label: 'FLIP Catalog Book', description: 'Turn the pages of the full collection', route: '/flip', keywords: ['flip', 'book', 'magazine', 'catalog'] },

@@ -152,7 +152,6 @@ const GROUPS: LinkGroup[] = [
     title: "Quotes, Projects and Live",
     entries: [
       { path: "/quote", label: "Quote Tool" },
-      { path: "/pool-calculator", label: "Pool Calculator" },
       { path: "/checkout", label: "Checkout" },
       { path: "/invoice/:invoiceId", label: "Invoice" },
       { path: "/project/:token", label: "Shared Project" },

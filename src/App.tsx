@@ -56,7 +56,6 @@ const ReferralPortal = lazy(() => import("./pages/ReferralPortal"));
 const QuoteDetailPage = lazy(() => import("./pages/QuoteDetailPage"));
 const InvoiceDetailPage = lazy(() => import("./pages/InvoiceDetailPage"));
 const QuotationTool = lazy(() => import("./pages/QuotationTool"));
-const PoolCalculatorPage = lazy(() => import("./pages/PoolCalculatorPage"));
 const SalesRepRegister = lazy(() => import("./pages/SalesRepRegister"));
 const SalesRepDashboard = lazy(() => import("./pages/SalesRepDashboard"));
 const ContractorProfile = lazy(() => import("./pages/ContractorProfile"));
@@ -212,7 +211,6 @@ const App = () => {
               } 
             />
             <Route path="/quote" element={<QuotationTool />} />
-            <Route path="/pool-calculator" element={<PoolCalculatorPage />} />
             <Route path="/wonderlands-studio" element={<WonderlandsStudio />} />
             <Route path="/belgard-products" element={<BelgardProductsFolder />} />
             <Route path="/belgard-studio" element={<BelgardStudio />} />

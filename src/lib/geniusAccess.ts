@@ -20,7 +20,6 @@ export const GENIUS_DESTINATIONS: { path: string; label: string; purpose: string
   { path: '/tools', label: 'Tools', purpose: 'the tool gallery' },
   { path: '/tools2', label: 'Tools II', purpose: 'the extended tool gallery' },
   { path: '/blueprint-builder', label: 'Blueprint Builder', purpose: 'permit-ready plan sets' },
-  { path: '/pool-calculator', label: 'Pool Calculator', purpose: 'quick pool pricing' },
   { path: '/quote', label: 'Quote', purpose: 'build a quote' },
   { path: '/checkout', label: 'Checkout', purpose: 'review the selection and financing' },
   { path: '/landscaping', label: 'Landscaping', purpose: 'landscaping and artificial grass' },

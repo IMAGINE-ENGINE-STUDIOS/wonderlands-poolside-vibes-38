@@ -24,11 +24,9 @@ import { AdminMeetingsView } from '@/components/live/MeetingsPanel';
 import ApiKeyManager from '@/components/ApiKeyManager';
 import SampleDataSetup from '@/components/SampleDataSetup';
 import SetupDemoUsers from '@/components/SetupDemoUsers';
-import AdminQuoteTool from '@/components/AdminQuoteTool';
 import AdminQuoteBuilder from '@/components/AdminQuoteBuilder';
 import AdminInvoiceBuilder from '@/components/admin/AdminInvoiceBuilder';
 import AdminInvoicesManager from '@/components/AdminInvoicesManager';
-import { PoolCalculator } from '@/components/PoolCalculator';
 import { PerformanceMonitoring } from '@/components/admin/PerformanceMonitoring';
 import AdminContractorManagement from '@/components/admin/AdminContractorManagement';
 import SubcontractorContactsPanel from '@/components/admin/SubcontractorContactsPanel';
@@ -210,14 +208,13 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
 
   const sectionLabel = (() => {
     const map: Record<string, string> = {
-      'unified-products': 'Products', catalog: 'Catalog', quotes: 'Quotes', 'quote-tool': 'Quote Tool', invoices: 'Invoices',
+      'unified-products': 'Products', catalog: 'Catalog', quotes: 'Quotes', invoices: 'Invoices',
       'invoice-tool': 'Invoice Tool', orders: 'Orders', users: 'Users', promotions: 'Promotions',
       'sales-reps': 'Sales Reps', 'sales-categories': 'Sales Categories', 'head-of-sales': 'Head of Sales',
       clients: 'Clients', 'customer-cache': 'Customer DB', contractors: 'Contractors', subcontractors: 'Subcontractors', projects: 'Projects', 'my-projects': 'My Projects', compliance: 'Compliance', payouts: 'Payouts & Work Orders', messages: 'Messages',
       applications: 'Applications', 'job-board': 'Job Board', referrals: 'Referrals',
       'api-manager': 'API Management', 'delivery-logistics': 'Delivery', 'content-editor': 'Content Editor',
-      procurement: 'Procurement', analytics: 'Analytics', setup: 'Setup', calculator: 'Pool Calculator',
-      performance: 'Performance', 'automation-templates': 'Message Templates',
+      procurement: 'Procurement', analytics: 'Analytics', setup: 'Setup',      performance: 'Performance', 'automation-templates': 'Message Templates',
       'automation-sequences': 'Sequences', 'automation-status': 'Status Monitor', 'api-keys': 'API Keys', 'tech-hub': 'Technology Hub', today: 'Today', companies: 'Licensed companies', meetings: 'Meetings',
     };
     return map[activeSection] ?? 'Dashboard';
@@ -285,7 +282,6 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
                 <NavItem icon={Database} label="Products" active={activeSection === "unified-products"} onClick={() => { setActiveSection("unified-products"); setMobileNavOpen(false); }} />
                 <NavItem icon={BookOpen} label="Catalog" active={activeSection === "catalog"} onClick={() => { setActiveSection("catalog"); setMobileNavOpen(false); }} />
                 <NavItem icon={Star} label="Quotes" active={activeSection === "quotes"} onClick={() => { setActiveSection("quotes"); setMobileNavOpen(false); }} />
-                <NavItem icon={DollarSign} label="Quote Tool" active={activeSection === "quote-tool"} onClick={() => { setActiveSection("quote-tool"); setMobileNavOpen(false); }} />
                 <NavItem icon={Hammer} label="Quote Builder" active={activeSection === "quote-builder"} onClick={() => { setActiveSection("quote-builder"); setMobileNavOpen(false); }} />
                 <NavItem icon={FileText} label="Invoices" active={activeSection === "invoices"} onClick={() => { setActiveSection("invoices"); setMobileNavOpen(false); }} />
                 <NavItem icon={FileText} label="Invoice Tool" active={activeSection === "invoice-tool"} onClick={() => { setActiveSection("invoice-tool"); setMobileNavOpen(false); }} />
@@ -327,7 +323,6 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
                 <NavItem icon={Building2} label="Procurement" active={activeSection === "procurement"} onClick={() => { setActiveSection("procurement"); setMobileNavOpen(false); }} />
                 <NavItem icon={BarChart3} label="Analytics" active={activeSection === "analytics"} onClick={() => { setActiveSection("analytics"); setMobileNavOpen(false); }} />
                 <NavItem icon={Database} label="Setup" active={activeSection === "setup"} onClick={() => { setActiveSection("setup"); setMobileNavOpen(false); }} />
-                <NavItem icon={BarChart3} label="Pool Calculator" active={activeSection === "calculator"} onClick={() => { setActiveSection("calculator"); setMobileNavOpen(false); }} />
                 <NavItem icon={Activity} label="Performance" active={activeSection === "performance"} onClick={() => { setActiveSection("performance"); setMobileNavOpen(false); }} />
               </div>
             </div>
@@ -505,24 +500,6 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
           {activeSection === "quotes" && <div className="space-y-6 animate-fade-in">
             <AdminQuotesManager />
             <AdminGeneratedQuotes />
-            </div>}
-
-          {/* Quote Tool Tab */}
-          {activeSection === "quote-tool" && <div className="space-y-6 animate-fade-in">
-            <Card className="border border-neutral-200 bg-white shadow-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-black">
-                  <DollarSign className="h-5 w-5 text-black" />
-                  Quote Tool
-                </CardTitle>
-                <CardDescription className="text-neutral-600">
-                  Generate pool installation quotes for customers
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <AdminQuoteTool />
-              </CardContent>
-            </Card>
             </div>}
 
           {/* Invoices Tab */}
@@ -892,11 +869,6 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
               <SampleDataSetup />
             </div>}
           
-          {/* Pool Calculator Tab */}
-          {isMainAdmin && activeSection === "calculator" && <div className="space-y-6 animate-fade-in">
-              <PoolCalculator />
-            </div>}
-
           {/* Performance Monitoring Tab */}
           {isMainAdmin && activeSection === "performance" && <div className="space-y-6 animate-fade-in">
               <PerformanceMonitoring />

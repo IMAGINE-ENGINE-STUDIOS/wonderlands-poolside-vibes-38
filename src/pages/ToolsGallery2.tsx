@@ -12,7 +12,6 @@ import logo from "@/assets/brand/wonderlands-logo.webp";
 
 /* Light widgets — loaded with the page */
 import AdvancedSearch from "@/components/AdvancedSearch";
-import { PoolCalculator } from "@/components/PoolCalculator";
 import HeaterSizeCalculator from "@/components/HeaterSizeCalculator";
 import { DynamicFeatureRenderer } from "@/components/DynamicFeatureRenderer";
 import { InlineCalculator } from "@/components/search/InlineCalculator";
@@ -466,19 +465,18 @@ const SECTIONS: SectionMeta[] = [
     index: "12",
     name: "Engineering Calculators",
     tag: "Calculator",
-    eyebrow: "Volume. Heat. Area.",
+    eyebrow: "Heat. Area.",
     headline: "The numbers behind the water.",
     description:
-      "The calculation suite: water volume by shape and depth profile, heater capacity sized from surface area and target temperature rise, and the inline square-foot and linear-foot estimators used for screen, fence, paver and lanai takeoffs. Every result can be pushed back into a configuration rather than copied by hand.",
+      "The calculation suite: heater capacity sized from surface area and target temperature rise, and the inline square-foot and linear-foot estimators used for screen, fence, paver and lanai takeoffs. Every result can be pushed back into a configuration rather than copied by hand.",
     capabilities: [
-      "Volume and turnover by shape and depth profile",
       "Heater sizing by temperature rise and surface area",
       "Inline square-foot and linear-foot estimators",
       "Results write back into the active configuration",
       "Unit handling and rounding rules built in",
     ],
     license: { module: "WL-CALC", tier: "Standard", delivery: "Embedded React module" },
-    route: "/pool-calculator",
+    route: "/tools2#calculators",
     cta: "Run the Numbers",
   },
   {
@@ -918,8 +916,6 @@ const ToolsGallery2 = () => {
       {/* 12 — calculators */}
       <Stage meta={meta("calculators")}>
         <div className="space-y-8">
-          <PoolCalculator />
-          <Separator />
           <div>
             <p className="mb-3 text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Heater sizing</p>
             <HeaterSizeCalculator currentSelection={heater} onSelectHeater={setHeater} />
