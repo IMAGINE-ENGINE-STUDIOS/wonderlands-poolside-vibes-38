@@ -321,12 +321,52 @@ const applyWarranty = (docEl: HTMLElement, years: number) => {
 };
 
 /**
+ * The page's own empty-section rule, shared by the build and by the
+ * document-form save: a scope summary that still holds only its blank
+ * underscores is hidden with its paragraph, and an item list whose
+ * items are all blanks is hidden with its label. (Filing 41: the save
+ * path re-applies this to a document edited in place, so a stored
+ * document matches what the page itself would have stored.)
+ */
+const applyEmptySectionHiding = (docEl: HTMLElement) => {
+  const field = (key: string) => docEl.querySelector<HTMLElement>(`[data-field="${key}"]`);
+  const ss = field('scopeSummary');
+  if (ss && /^_+$/.test((ss.textContent || '').trim()) && ss.parentElement) {
+    (ss.parentElement as HTMLElement).style.display = 'none';
+  }
+  (['equipmentList', 'featuresList'] as const).forEach(key => {
+    const ul = field(key);
+    if (!ul) return;
+    const lis = ul.querySelectorAll('li');
+    const empty =
+      lis.length > 0 && Array.from(lis).every(li => /^_*$/.test((li.textContent || '').trim()));
+    if (empty) {
+      const p = ul.previousElementSibling as HTMLElement | null;
+      if (p && /^(Equipment|Features|The sauna|The kitchen|Added features):$/.test((p.textContent || '').trim())) {
+        p.style.display = 'none';
+      }
+      ul.style.display = 'none';
+    }
+  });
+};
+
+/**
  * Build the contract document HTML for a build input: the contract
  * page's own #doc with the sample transform, the field fills and the
  * schedule/warranty the builder collected — the same shape the page
  * itself stores in a draft.
+ *
+ * With `forEditing` (Filing 41's document-form builder), the empty
+ * sections stay visible instead of being hidden: the item lists are
+ * normalised to a single empty item each, so the document on screen
+ * is the final file, empty, with somewhere to type. The save path
+ * re-applies the page's hiding rule (applyEmptySectionHiding) before
+ * storing, so the stored document is unchanged in shape.
  */
-export const buildContractDocumentHtml = async (input: ContractBuildInput): Promise<string> => {
+export const buildContractDocumentHtml = async (
+  input: ContractBuildInput,
+  opts?: { forEditing?: boolean },
+): Promise<string> => {
   const pageHtml = await fetchContractTemplate();
   const parsed = new DOMParser().parseFromString(pageHtml, 'text/html');
   const docEl = parsed.getElementById('doc');
@@ -383,25 +423,24 @@ export const buildContractDocumentHtml = async (input: ContractBuildInput): Prom
   fillList('equipmentList', input.equipLine ? [input.equipLine] : []);
   fillList('featuresList', input.featureLines);
 
-  // Scope sections that carry no items are hidden, as the page does.
-  const ss = field('scopeSummary');
-  if (ss && /^_+$/.test((ss.textContent || '').trim()) && ss.parentElement) {
-    (ss.parentElement as HTMLElement).style.display = 'none';
-  }
-  (['equipmentList', 'featuresList'] as const).forEach(key => {
-    const ul = field(key);
-    if (!ul) return;
-    const lis = ul.querySelectorAll('li');
-    const empty =
-      lis.length > 0 && Array.from(lis).every(li => /^_*$/.test((li.textContent || '').trim()));
-    if (empty) {
-      const p = ul.previousElementSibling as HTMLElement | null;
-      if (p && /^(Equipment|Features|The sauna|The kitchen|Added features):$/.test((p.textContent || '').trim())) {
-        p.style.display = 'none';
+  if (opts?.forEditing) {
+    // Keep the item lists visible with one empty item to type into;
+    // the save path hides them again if they are still empty.
+    (['equipmentList', 'featuresList'] as const).forEach(key => {
+      const ul = field(key);
+      if (!ul) return;
+      const lis = Array.from(ul.querySelectorAll('li'));
+      const empty =
+        lis.length === 0 || lis.every(li => /^_*$/.test((li.textContent || '').trim()));
+      if (empty) {
+        ul.innerHTML = '';
+        ul.appendChild(parsed.createElement('li'));
       }
-      ul.style.display = 'none';
-    }
-  });
+    });
+  } else {
+    // Scope sections that carry no items are hidden, as the page does.
+    applyEmptySectionHiding(docEl);
+  }
 
   applyPaymentSchedule(docEl, input.sample, input.payments);
   applyWarranty(docEl, input.warrantyYears);
@@ -436,6 +475,252 @@ export const createBuiltContract = async (input: ContractBuildInput): Promise<Cr
     throw new Error(error?.message || 'Could not create the contract record');
   }
   return { id: data, link: `${window.location.origin}/contract.html?c=${data}` };
+};
+
+/* ------------------------------------------------------------------ */
+/* Filing 41 — the document IS the form                                */
+/*                                                                     */
+/* The builder page shows the contract page's own document (its #doc,  */
+/* dressed in the page's own stylesheet) and edits it in place. These  */
+/* helpers move between the live document HTML and the builder's       */
+/* structured state: read the parties/Exhibit A/items back out of the  */
+/* document, rewrite Section 3.2 / the warranty line inside it, load   */
+/* an existing contract's document as a sample, and save the edited    */
+/* document as a new draft through the same RPC.                       */
+/* ------------------------------------------------------------------ */
+
+/** The contract page's own stylesheet text (for the builder's frame). */
+export const getContractStyles = async (): Promise<string> => {
+  const pageHtml = await fetchContractTemplate();
+  const parsed = new DOMParser().parseFromString(pageHtml, 'text/html');
+  return Array.from(parsed.querySelectorAll('style'))
+    .map(s => s.textContent || '')
+    .join('\n');
+};
+
+/** Parse a stored #doc innerHTML into a detached element we can work on. */
+const wrapDocumentHtml = (docHtml: string): { doc: Document; el: HTMLElement } => {
+  const doc = new DOMParser().parseFromString(
+    `<!DOCTYPE html><html><body><div class="page" id="doc">${docHtml}</div></body></html>`,
+    'text/html',
+  );
+  return { doc, el: doc.getElementById('doc') as HTMLElement };
+};
+
+export interface ContractDocumentMeta {
+  clientName: string;
+  clientEmail: string;
+  clientAddress: string;
+  projectAddress: string;
+  proposalNo: string;
+  proposalDate: string;
+  contractPrice: string;
+  scopeSummary: string;
+  equipLine: string;
+  featureLines: string[];
+}
+
+const isBlankText = (s: string) => /^_*$/.test(s.trim());
+
+/** Read the parties, Exhibit A reference, price and items back out of
+ *  a document — the values the draft record and the device memory
+ *  carry, taken from the document itself (the form is the document). */
+export const parseContractDocumentMeta = (docHtml: string): ContractDocumentMeta => {
+  const { el } = wrapDocumentHtml(docHtml);
+  const fieldText = (key: string) => {
+    const f = el.querySelector<HTMLElement>(`[data-field="${key}"]`);
+    const t = (f?.textContent || '').trim();
+    return isBlankText(t) ? '' : t;
+  };
+  const listItems = (key: string) => {
+    const ul = el.querySelector<HTMLElement>(`[data-field="${key}"]`);
+    if (!ul) return [];
+    return Array.from(ul.querySelectorAll('li'))
+      .map(li => (li.textContent || '').trim())
+      .filter(t => t && !isBlankText(t));
+  };
+  const features = listItems('featuresList');
+  const equipment = listItems('equipmentList');
+  return {
+    clientName: fieldText('clientName'),
+    clientEmail: fieldText('clientEmail'),
+    clientAddress: fieldText('clientAddress'),
+    projectAddress: fieldText('projectAddress'),
+    proposalNo: fieldText('proposalNo'),
+    proposalDate: fieldText('proposalDate'),
+    contractPrice: fieldText('contractPrice'),
+    scopeSummary: fieldText('scopeSummary'),
+    equipLine: equipment[0] || '',
+    featureLines: [...equipment.slice(1), ...features],
+  };
+};
+
+/** Which agreement shape a document is (its own heading decides). */
+export const detectContractKind = (docHtml: string): ContractSample => {
+  const { el } = wrapDocumentHtml(docHtml);
+  const h1 = (el.querySelector('h1')?.textContent || '').toUpperCase();
+  if (h1.includes('KITCHEN')) return 'kitchen';
+  if (h1.includes('SAUNA')) return 'sauna';
+  return 'standard';
+};
+
+/**
+ * Read the payment schedule back out of a document's Section 3.2 —
+ * the inverse of the schedule writers above, matching the template's
+ * own sentence patterns (the shapes this system generates). Returns
+ * null when no generated-pattern schedule is found (the document's
+ * schedule then stands as written).
+ */
+export const parseScheduleFromDocumentHtml = (
+  docHtml: string,
+  kind: ContractSample,
+): PaymentInstallment[] | null => {
+  const { el } = wrapDocumentHtml(docHtml);
+  const out: PaymentInstallment[] = [];
+  if (kind === 'standard') {
+    const lead = Array.from(el.querySelectorAll('p')).find(p =>
+      (p.textContent || '').includes('3.2 Payment Schedule.'),
+    );
+    const ul = lead?.nextElementSibling;
+    if (!ul || ul.tagName !== 'UL') return null;
+    for (const li of Array.from(ul.querySelectorAll('li'))) {
+      const m = (li.textContent || '').match(
+        /(\d+(?:\.\d+)?) percent \(\d+(?:\.\d+)?%\) of the total contract price, due (.+)\./,
+      );
+      if (!m) return null;
+      out.push({ percent: Number(m[1]), trigger: m[2].trim() });
+    }
+  } else {
+    const p = Array.from(el.querySelectorAll('p')).find(n =>
+      (n.textContent || '').trimStart().startsWith('3.2'),
+    );
+    if (!p) return null;
+    const re = /payment is (\d+(?:\.\d+)?) percent of the total contract price and is due ([^.]+)\./g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(p.textContent || '')) !== null) {
+      out.push({ percent: Number(m[1]), trigger: m[2].trim() });
+    }
+  }
+  return out.length ? out : null;
+};
+
+/** Rewrite Section 3.2 inside a live document (the schedule editor
+ *  writes through to the document the admin is looking at). */
+export const applyScheduleToDocumentHtml = (
+  docHtml: string,
+  kind: ContractSample,
+  payments: PaymentInstallment[],
+): string => {
+  const { el } = wrapDocumentHtml(docHtml);
+  applyPaymentSchedule(el, kind, payments);
+  return el.innerHTML;
+};
+
+/** The warranty period a document currently carries (1 when unset). */
+export const parseWarrantyYears = (docHtml: string): number => {
+  const { el } = wrapDocumentHtml(docHtml);
+  const li = Array.from(el.querySelectorAll('li')).find(n => {
+    const t = n.textContent || '';
+    return t.includes('Workmanship Warranty:') || t.includes('Installation Warranty:');
+  });
+  const m = (li?.textContent || '').match(/\((\d+)\) year/);
+  return m ? Math.max(1, parseInt(m[1], 10) || 1) : 1;
+};
+
+/** Rewrite the warranty period inside a live document, in either
+ *  direction (the build-time writer only ever lengthens from the
+ *  template's one year; the editor can also shorten back). */
+export const applyWarrantyToDocumentHtml = (docHtml: string, years: number): string => {
+  const { el } = wrapDocumentHtml(docHtml);
+  const li = Array.from(el.querySelectorAll('li')).find(n => {
+    const t = n.textContent || '';
+    return t.includes('Workmanship Warranty:') || t.includes('Installation Warranty:');
+  });
+  if (li) li.innerHTML = li.innerHTML.replace(/[a-z]+ \(\d+\) years?/, warrantyPhrase(years));
+  return el.innerHTML;
+};
+
+/**
+ * Prepare a document for in-place editing: sections the build hid
+ * because they were empty (the scope line, an item list) are shown
+ * again, with a single empty item to type into — the save path hides
+ * them again if they are still empty, so the stored document keeps
+ * the page's own shape.
+ */
+export const prepareDocumentForEditing = (docHtml: string): string => {
+  const { doc, el } = wrapDocumentHtml(docHtml);
+  const ss = el.querySelector<HTMLElement>('[data-field="scopeSummary"]');
+  if (ss && ss.parentElement && (ss.parentElement as HTMLElement).style.display === 'none') {
+    (ss.parentElement as HTMLElement).style.display = '';
+  }
+  (['equipmentList', 'featuresList'] as const).forEach(key => {
+    const ul = el.querySelector<HTMLElement>(`[data-field="${key}"]`);
+    if (!ul) return;
+    if (ul.style.display === 'none') {
+      ul.style.display = '';
+      const p = ul.previousElementSibling as HTMLElement | null;
+      if (p && p.style.display === 'none') p.style.display = '';
+    }
+    const lis = Array.from(ul.querySelectorAll('li'));
+    if (lis.length === 0 || lis.every(li => isBlankText(li.textContent || ''))) {
+      ul.innerHTML = '';
+      ul.appendChild(doc.createElement('li'));
+    }
+  });
+  return el.innerHTML;
+};
+
+/**
+ * Finalise a document edited in place for storage: strip the editing
+ * attributes the builder's frame added, and re-apply the page's own
+ * empty-section hiding, so the stored draft is exactly the shape the
+ * contract page itself stores.
+ */
+export const finalizeDocumentForSaving = (docHtml: string): string => {
+  const { el } = wrapDocumentHtml(docHtml);
+  el.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+  applyEmptySectionHiding(el);
+  return el.innerHTML;
+};
+
+/** Create a draft from a finished document HTML — the same RPC and
+ *  record shape as createBuiltContract, with the metadata read from
+ *  the document itself. The draft is unsigned: signed_roles is {}. */
+export const createContractFromDocumentHtml = async (
+  docHtml: string,
+  meta: ContractDocumentMeta,
+): Promise<CreatedContract> => {
+  const documentHtml = finalizeDocumentForSaving(docHtml);
+  const { data, error } = await (supabase as any).rpc('create_contract_draft', {
+    p_document_html: documentHtml,
+    p_signed_roles: {},
+    p_client_sig_data: '',
+    p_client_name: meta.clientName.trim(),
+    p_client_email: meta.clientEmail.trim(),
+    p_project_address: meta.projectAddress.trim(),
+    p_proposal_no: meta.proposalNo.trim(),
+    p_proposal_date: meta.proposalDate.trim(),
+    p_contract_price: meta.contractPrice.trim(),
+  });
+  if (error || typeof data !== 'string' || !data) {
+    throw new Error(error?.message || 'Could not create the contract record');
+  }
+  return { id: data, link: `${window.location.origin}/contract.html?c=${data}` };
+};
+
+/**
+ * Load an existing contract's document to use as a sample — through
+ * the same get_contract_draft RPC the contract page itself uses.
+ * Returns the stored document HTML (the new build stays a separate,
+ * unsigned draft; the sample record is never modified).
+ */
+export const loadContractDocumentHtml = async (draftId: string): Promise<string> => {
+  const { data, error } = await (supabase as any).rpc('get_contract_draft', { p_id: draftId });
+  const row = Array.isArray(data) ? data[0] : data;
+  if (error || !row || typeof row.document_html !== 'string' || !row.document_html) {
+    throw new Error(error?.message || 'That contract’s document could not be loaded');
+  }
+  return row.document_html as string;
 };
 
 /* ------------------------------------------------------------------ */
@@ -541,7 +826,7 @@ export interface BuiltContractRecord {
   clientName: string;
   contractPrice: string;
   sample: ContractSample;
-  sourceKind: 'quote' | 'invoice' | 'blank';
+  sourceKind: 'quote' | 'invoice' | 'blank' | 'sample';
   sourceLabel: string;
   createdAt: string;
 }

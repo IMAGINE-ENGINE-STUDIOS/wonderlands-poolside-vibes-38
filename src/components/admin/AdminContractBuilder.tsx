@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { FilePlus2, RefreshCw, Copy, ExternalLink, Plus, Trash2, Link2 } from 'lucide-react';
+import { FilePlus2, RefreshCw, Copy, ExternalLink, Plus, Trash2, Link2, BookOpen, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import {
   ContractSample,
@@ -14,7 +13,17 @@ import {
   SAMPLE_LABELS,
   paymentSum,
   paymentsValid,
-  createBuiltContract,
+  buildContractDocumentHtml,
+  getContractStyles,
+  prepareDocumentForEditing,
+  parseContractDocumentMeta,
+  detectContractKind,
+  parseScheduleFromDocumentHtml,
+  applyScheduleToDocumentHtml,
+  parseWarrantyYears,
+  applyWarrantyToDocumentHtml,
+  createContractFromDocumentHtml,
+  loadContractDocumentHtml,
   prefillFromQuote,
   prefillFromInvoice,
   readBuiltContracts,
@@ -25,16 +34,33 @@ import {
 } from '@/lib/contractBuilder';
 
 /**
- * Contract Builder (Filing 30) — build a contract from a sample and
- * save it as a real contract record (a contract_drafts row, created
- * through the same RPC the contract page's Share flow uses). The
- * customer link is contract.html?c=<id>; signing and finalizing work
- * exactly as for quote-generated contracts, and the signed copy lands
- * in the Sign Contracts tab when it is finalized.
+ * Contract Builder (Filing 41 rework) — the document IS the form.
  *
- * A build can start blank, or from an existing quote / invoice — the
- * customer, lines and total are carried from the source record and
- * the source is named in the contract's Exhibit A reference.
+ * The page opens on the actual contract document — the contract
+ * page's own #doc, in the page's own stylesheet — EMPTY, and the
+ * contract is filled in on the document itself: the parties, the
+ * Exhibit A reference, the price, the scope and the item lists are
+ * typed straight into the document's own fields (they are the
+ * template's data-field spans and lists, made editable in the
+ * frame). What is on screen is exactly the finished contract file.
+ *
+ * Starting points:
+ * - Blank, in any of the three sample agreements (Standard / Sauna /
+ *   Kitchen) — switching samples keeps what is already typed.
+ * - An existing quote or invoice — customer, items and total are
+ *   carried into the document, the source named in Exhibit A.
+ * - LOAD A SAMPLE CONTRACT: any existing unsigned contract record
+ *   can be loaded as the starting document and edited in place;
+ *   saving always creates a NEW unsigned draft (the sample record
+ *   is never modified, and a contract that is already being signed
+ *   cannot be loaded — its signatures are not the builder's to copy).
+ *
+ * The payment schedule is edited in the panel under the document
+ * and written through into Section 3.2 of the document itself;
+ * saving stays BLOCKED unless the schedule sums to exactly 100%.
+ * Saving stores the document through the same create_contract_draft
+ * RPC the contract page uses, with signed_roles empty — the record
+ * is unsigned, and the signing page asks who is signing.
  */
 
 interface DraftRow {
@@ -43,6 +69,7 @@ interface DraftRow {
   contract_price: string | null;
   proposal_no: string | null;
   is_final: boolean | null;
+  signed_roles: Record<string, unknown> | null;
 }
 
 const PRESETS: { label: string; payments: PaymentInstallment[] }[] = [
@@ -72,8 +99,12 @@ const PRESETS: { label: string; payments: PaymentInstallment[] }[] = [
   },
 ];
 
-const emptyForm = () => ({
-  sample: 'standard' as ContractSample,
+const DEFAULT_PAYMENTS: PaymentInstallment[] = PRESETS[0].payments.map(p => ({ ...p }));
+
+type StartKind = 'blank' | 'quote' | 'invoice' | 'sample';
+
+const blankInput = (sample: ContractSample): ContractBuildInput => ({
+  sample,
   clientName: '',
   clientEmail: '',
   clientAddress: '',
@@ -83,50 +114,101 @@ const emptyForm = () => ({
   contractPrice: '',
   scopeSummary: '',
   equipLine: '',
-  featuresText: '',
-  payments: [
-    { percent: 70, trigger: 'on signing' },
-    { percent: 30, trigger: 'when the permits are approved' },
-  ] as PaymentInstallment[],
+  featureLines: [],
+  payments: DEFAULT_PAYMENTS.map(p => ({ ...p })),
   warrantyYears: 1,
 });
 
 const AdminContractBuilder = () => {
   const { toast } = useToast();
-  const [form, setForm] = useState(emptyForm);
-  const [saving, setSaving] = useState(false);
-  const [createdLink, setCreatedLink] = useState<string | null>(null);
 
-  const [sourceKind, setSourceKind] = useState<'blank' | 'quote' | 'invoice'>('blank');
+  /* The document on screen */
+  const [styles, setStyles] = useState<string | null>(null);
+  const [docHtml, setDocHtml] = useState<string | null>(null);
+  const [docKind, setDocKind] = useState<ContractSample>('standard');
+  const [docLoading, setDocLoading] = useState(true);
+  const frameRef = useRef<HTMLIFrameElement | null>(null);
+  const liveHtmlRef = useRef<string | null>(null);
+  const docKindRef = useRef<ContractSample>('standard');
+  const docWarrantyRef = useRef(1);
+
+  /* Schedule + warranty (written through into the document) */
+  const [schedule, setSchedule] = useState<PaymentInstallment[] | null>(DEFAULT_PAYMENTS.map(p => ({ ...p })));
+  const [warrantyYears, setWarrantyYears] = useState(1);
+  const scheduleTimer = useRef<number | null>(null);
+
+  /* Start point + records */
+  const [startKind, setStartKind] = useState<StartKind>('blank');
   const [sourceLabel, setSourceLabel] = useState('');
   const [quotes, setQuotes] = useState<QuoteSource[]>([]);
   const [invoices, setInvoices] = useState<InvoiceSource[]>([]);
   const [sourcesLoading, setSourcesLoading] = useState(false);
-
+  const [saving, setSaving] = useState(false);
+  const [createdLink, setCreatedLink] = useState<string | null>(null);
   const [builtHere, setBuiltHere] = useState<BuiltContractRecord[]>(() => readBuiltContracts());
   const [drafts, setDrafts] = useState<DraftRow[]>([]);
   const [draftsLoading, setDraftsLoading] = useState(true);
+  const [sampleLoadingId, setSampleLoadingId] = useState<string | null>(null);
 
-  const set = <K extends keyof ReturnType<typeof emptyForm>>(key: K, val: ReturnType<typeof emptyForm>[K]) =>
-    setForm(f => ({ ...f, [key]: val }));
+  const sum = useMemo(() => (schedule ? paymentSum(schedule) : 0), [schedule]);
+  const scheduleOk = schedule === null || paymentsValid(schedule);
+  const canSave = !saving && docHtml !== null && scheduleOk;
 
-  const sum = useMemo(() => paymentSum(form.payments), [form.payments]);
-  const scheduleOk = paymentsValid(form.payments);
-  const canSave = !saving && form.clientName.trim().length > 0 && scheduleOk;
+  useEffect(() => { liveHtmlRef.current = docHtml; }, [docHtml]);
+  useEffect(() => { docKindRef.current = docKind; }, [docKind]);
+
+  const openDocument = useCallback((html: string, kind: ContractSample, sched: PaymentInstallment[] | null, warranty: number) => {
+    setDocHtml(html);
+    setDocKind(kind);
+    docKindRef.current = kind;
+    setSchedule(sched);
+    setWarrantyYears(warranty);
+    docWarrantyRef.current = warranty;
+    setCreatedLink(null);
+  }, []);
+
+  const buildAndOpen = useCallback(
+    async (input: ContractBuildInput) => {
+      setDocLoading(true);
+      try {
+        const html = await buildContractDocumentHtml(input, { forEditing: true });
+        openDocument(html, input.sample, input.payments.map(p => ({ ...p })), input.warrantyYears);
+      } catch (err) {
+        toast({ title: 'Could not open the document', description: err instanceof Error ? err.message : 'Unknown error', variant: 'destructive' });
+      } finally {
+        setDocLoading(false);
+      }
+    },
+    [openDocument, toast],
+  );
+
+  /* Open on the empty standard document, in the page's own styles. */
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const s = await getContractStyles();
+        if (!cancelled) setStyles(s);
+      } catch {
+        if (!cancelled) setStyles('');
+      }
+      if (!cancelled) await buildAndOpen(blankInput('standard'));
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const loadDrafts = useCallback(async () => {
     setDraftsLoading(true);
     const { data, error } = await (supabase as any)
       .from('contract_drafts')
-      .select('id, client_name, contract_price, proposal_no, is_final')
+      .select('id, client_name, contract_price, proposal_no, is_final, signed_roles')
       .limit(50);
     if (!error && data) setDrafts(data as DraftRow[]);
     setDraftsLoading(false);
   }, []);
 
-  useEffect(() => {
-    loadDrafts();
-  }, [loadDrafts]);
+  useEffect(() => { loadDrafts(); }, [loadDrafts]);
 
   const loadSources = useCallback(
     async (kind: 'quote' | 'invoice') => {
@@ -153,54 +235,167 @@ const AdminContractBuilder = () => {
     [toast],
   );
 
-  const chooseSourceKind = (kind: 'blank' | 'quote' | 'invoice') => {
-    setSourceKind(kind);
+  /** The values currently typed into the document, as a build input —
+   *  so switching samples or restarting from the document keeps them. */
+  const currentInput = useCallback(
+    (sample: ContractSample): ContractBuildInput => {
+      const base = blankInput(sample);
+      const html = liveHtmlRef.current;
+      if (!html) return base;
+      const meta = parseContractDocumentMeta(html);
+      return {
+        ...base,
+        clientName: meta.clientName,
+        clientEmail: meta.clientEmail,
+        clientAddress: meta.clientAddress,
+        projectAddress: meta.projectAddress,
+        proposalNo: meta.proposalNo,
+        proposalDate: meta.proposalDate,
+        contractPrice: meta.contractPrice,
+        scopeSummary: meta.scopeSummary,
+        equipLine: meta.equipLine,
+        featureLines: meta.featureLines,
+        payments: schedule ? schedule.map(p => ({ ...p })) : base.payments,
+        warrantyYears,
+      };
+    },
+    [schedule, warrantyYears],
+  );
+
+  const chooseStartKind = (kind: StartKind) => {
+    setStartKind(kind);
     setSourceLabel('');
-    setCreatedLink(null);
-    if (kind === 'blank') setForm(emptyForm());
-    else loadSources(kind);
+    if (kind === 'blank') void buildAndOpen(blankInput(docKindRef.current));
+    else if (kind === 'quote' || kind === 'invoice') void loadSources(kind);
+    // 'sample' is chosen per record, in the Contract records list below.
   };
 
-  const applyPrefill = (partial: Partial<ContractBuildInput>, label: string) => {
-    const { featureLines, ...rest } = partial;
-    setForm(f => ({
-      ...f,
-      ...Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined)),
-      ...(featureLines ? { featuresText: featureLines.join('\n') } : {}),
-    }));
+  const switchSample = (sample: ContractSample) => {
+    setStartKind('blank');
+    setSourceLabel('');
+    void buildAndOpen(currentInput(sample));
+  };
+
+  const applyPrefill = (partial: Partial<ContractBuildInput>, label: string, kind: 'quote' | 'invoice') => {
+    const input: ContractBuildInput = {
+      ...blankInput((partial.sample as ContractSample) || 'standard'),
+      ...Object.fromEntries(Object.entries(partial).filter(([, v]) => v !== undefined)),
+    };
+    setStartKind(kind);
     setSourceLabel(label);
-    setCreatedLink(null);
-    toast({ title: 'Carried from the source record', description: label });
+    void buildAndOpen(input);
+    toast({ title: 'Carried into the document', description: label });
   };
 
+  /* Load an existing contract's document as the sample to start from. */
+  const loadSample = async (row: DraftRow) => {
+    setSampleLoadingId(row.id);
+    try {
+      const raw = await loadContractDocumentHtml(row.id);
+      const kind = detectContractKind(raw);
+      const html = prepareDocumentForEditing(raw);
+      openDocument(html, kind, parseScheduleFromDocumentHtml(raw, kind), parseWarrantyYears(raw));
+      setStartKind('sample');
+      setSourceLabel(`Sample contract — ${row.client_name || 'unnamed'}${row.contract_price ? ` · ${row.contract_price}` : ''}`);
+      toast({ title: 'Sample loaded', description: 'Edit it on the document — saving creates a new, unsigned contract.' });
+    } catch (err) {
+      toast({ title: 'Could not load that sample', description: err instanceof Error ? err.message : 'Unknown error', variant: 'destructive' });
+    } finally {
+      setSampleLoadingId(null);
+    }
+  };
+
+  /* ---------------- schedule / warranty write-through ---------------- */
+  const queueScheduleApply = (payments: PaymentInstallment[]) => {
+    if (scheduleTimer.current) window.clearTimeout(scheduleTimer.current);
+    scheduleTimer.current = window.setTimeout(() => {
+      const base = liveHtmlRef.current;
+      if (base) setDocHtml(applyScheduleToDocumentHtml(base, docKindRef.current, payments));
+    }, 350);
+  };
+
+  const updatePayments = (next: PaymentInstallment[] | null) => {
+    setSchedule(next);
+    if (next) queueScheduleApply(next);
+  };
+
+  const updatePayment = (i: number, patch: Partial<PaymentInstallment>) => {
+    if (!schedule) return;
+    updatePayments(schedule.map((p, idx) => (idx === i ? { ...p, ...patch } : p)));
+  };
+
+  const applyWarranty = (years: number) => {
+    const base = liveHtmlRef.current;
+    if (base && years !== docWarrantyRef.current) {
+      setDocHtml(applyWarrantyToDocumentHtml(base, years));
+      docWarrantyRef.current = years;
+    }
+  };
+
+  /* ---------------- the document frame ---------------- */
+  const srcDoc = useMemo(() => {
+    if (docHtml === null || styles === null) return undefined;
+    return (
+      '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+      `<style>${styles}</style>` +
+      '<style>body{background:#e9edf1}.page{margin:14px auto}' +
+      '[contenteditable="true"]{outline:1px dashed rgba(14,122,95,.45);outline-offset:1px;cursor:text;border-radius:2px}' +
+      '[contenteditable="true"]:focus{outline:2px solid rgba(14,122,95,.7)}</style>' +
+      `</head><body><div class="page" id="doc">${docHtml}</div></body></html>`
+    );
+  }, [docHtml, styles]);
+
+  const handleFrameLoad = () => {
+    const frame = frameRef.current;
+    const frameDoc = frame?.contentDocument;
+    if (!frame || !frameDoc) return;
+    const doc = frameDoc.getElementById('doc');
+    if (!doc) return;
+    // The document is the form: its own fields and item lists are
+    // editable in place. Nothing else in the document is touched —
+    // the signature blocks stay exactly as the template has them.
+    doc.querySelectorAll('[data-field]').forEach(el => {
+      (el as HTMLElement).setAttribute('contenteditable', 'true');
+    });
+    frameDoc.addEventListener('input', () => {
+      liveHtmlRef.current = doc.innerHTML;
+    });
+    const h = Math.max(700, (doc as HTMLElement).offsetHeight + 48);
+    frame.style.height = `${h}px`;
+  };
+
+  /* ---------------- save ---------------- */
   const handleSave = async () => {
-    if (!canSave) return;
+    if (!canSave || docHtml === null) return;
+    if (schedule !== null && !paymentsValid(schedule)) {
+      toast({ title: 'Schedule incomplete', description: 'The payment schedule must add up to exactly 100% before saving.', variant: 'destructive' });
+      return;
+    }
     setSaving(true);
     try {
-      const input = {
-        sample: form.sample,
-        clientName: form.clientName,
-        clientEmail: form.clientEmail,
-        clientAddress: form.clientAddress,
-        projectAddress: form.projectAddress,
-        proposalNo: form.proposalNo,
-        proposalDate: form.proposalDate,
-        contractPrice: form.contractPrice,
-        scopeSummary: form.scopeSummary,
-        equipLine: form.equipLine,
-        featureLines: form.featuresText.split('\n').map(s => s.trim()).filter(Boolean),
-        payments: form.payments,
-        warrantyYears: form.warrantyYears,
-      };
-      const created = await createBuiltContract(input);
+      // Start from the document exactly as it stands on screen, then
+      // make sure Section 3.2 and the warranty line carry the panel's
+      // final values even if a write-through is still debounce-pending.
+      let html = liveHtmlRef.current ?? docHtml;
+      if (schedule) html = applyScheduleToDocumentHtml(html, docKind, schedule);
+      if (warrantyYears !== docWarrantyRef.current) {
+        html = applyWarrantyToDocumentHtml(html, warrantyYears);
+        docWarrantyRef.current = warrantyYears;
+      }
+      const meta = parseContractDocumentMeta(html);
+      if (!meta.clientName) {
+        toast({ title: 'Client name needed', description: 'Type the client’s name into the document first.', variant: 'destructive' });
+        return;
+      }
+      const created = await createContractFromDocumentHtml(html, meta);
       setCreatedLink(created.link);
       rememberBuiltContract({
         draftId: created.id,
         link: created.link,
-        clientName: form.clientName,
-        contractPrice: form.contractPrice,
-        sample: form.sample,
-        sourceKind: sourceKind === 'blank' ? 'blank' : sourceKind,
+        clientName: meta.clientName,
+        contractPrice: meta.contractPrice,
+        sample: docKind,
+        sourceKind: startKind,
         sourceLabel,
         createdAt: new Date().toISOString(),
       });
@@ -227,8 +422,8 @@ const AdminContractBuilder = () => {
     }
   };
 
-  const updatePayment = (i: number, patch: Partial<PaymentInstallment>) =>
-    set('payments', form.payments.map((p, idx) => (idx === i ? { ...p, ...patch } : p)));
+  const isUnsigned = (row: DraftRow) =>
+    !row.is_final && (!row.signed_roles || Object.keys(row.signed_roles).length === 0);
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -239,39 +434,38 @@ const AdminContractBuilder = () => {
             Contract Builder
           </CardTitle>
           <p className="text-sm text-neutral-600">
-            Build a contract from a sample and save it as a real contract record with its own customer
-            link — no quote needed. Start blank, or start from an existing quote or invoice and the
-            customer, items and total are carried over, with the source named in Exhibit A. Signing
-            works exactly as on any contract; the signed copy appears under Sign Contracts.
+            The document below is the contract — the finished agreement, empty and ready. Type straight
+            into it: the parties, Exhibit A, the price, the scope and the items are edited on the document
+            itself, and what you see is exactly the file the customer gets. Start blank, start from a
+            quote or an invoice, or load an existing contract as a sample from the records list below.
+            Signing works exactly as on any contract; the signed copy appears under Sign Contracts.
           </p>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* Source */}
+          {/* Start from */}
           <div className="space-y-2">
             <Label className="text-black">Start from</Label>
             <div className="flex flex-wrap gap-2">
-              <Button variant={sourceKind === 'blank' ? 'default' : 'outline'} size="sm" onClick={() => chooseSourceKind('blank')}>
+              <Button variant={startKind === 'blank' ? 'default' : 'outline'} size="sm" onClick={() => chooseStartKind('blank')}>
                 Blank contract
               </Button>
-              <Button variant={sourceKind === 'quote' ? 'default' : 'outline'} size="sm" onClick={() => chooseSourceKind('quote')}>
+              <Button variant={startKind === 'quote' ? 'default' : 'outline'} size="sm" onClick={() => chooseStartKind('quote')}>
                 A quote
               </Button>
-              <Button variant={sourceKind === 'invoice' ? 'default' : 'outline'} size="sm" onClick={() => chooseSourceKind('invoice')}>
+              <Button variant={startKind === 'invoice' ? 'default' : 'outline'} size="sm" onClick={() => chooseStartKind('invoice')}>
                 An invoice
               </Button>
+              <Button variant={startKind === 'sample' ? 'default' : 'outline'} size="sm" onClick={() => setStartKind('sample')}>
+                <BookOpen className="mr-1 h-4 w-4" /> A sample contract (pick below)
+              </Button>
             </div>
-            {sourceKind === 'quote' && (
+            {startKind === 'quote' && (
               <select
                 className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-black"
                 defaultValue=""
                 onChange={e => {
                   const q = quotes.find(x => x.id === e.target.value);
-                  if (q) {
-                    applyPrefill(
-                      prefillFromQuote(q),
-                      `Quote for ${q.name} — ${new Date(q.created_at).toLocaleDateString('en-US')}`,
-                    );
-                  }
+                  if (q) applyPrefill(prefillFromQuote(q), `Quote for ${q.name} — ${new Date(q.created_at).toLocaleDateString('en-US')}`, 'quote');
                 }}
               >
                 <option value="" disabled>
@@ -285,15 +479,13 @@ const AdminContractBuilder = () => {
                 ))}
               </select>
             )}
-            {sourceKind === 'invoice' && (
+            {startKind === 'invoice' && (
               <select
                 className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-black"
                 defaultValue=""
                 onChange={e => {
                   const inv = invoices.find(x => x.id === e.target.value);
-                  if (inv) {
-                    applyPrefill(prefillFromInvoice(inv), `Invoice ${inv.invoice_number} — ${inv.customer_name}`);
-                  }
+                  if (inv) applyPrefill(prefillFromInvoice(inv), `Invoice ${inv.invoice_number} — ${inv.customer_name}`, 'invoice');
                 }}
               >
                 <option value="" disabled>
@@ -306,140 +498,120 @@ const AdminContractBuilder = () => {
                 ))}
               </select>
             )}
+            {startKind === 'sample' && (
+              <p className="text-xs text-neutral-500">
+                Choose “Load as sample” on any unsigned contract in the Contract records list below — its
+                document opens here, ready to edit. Saving always creates a new contract; the sample is
+                never changed.
+              </p>
+            )}
             {sourceLabel && (
               <p className="flex items-center gap-1 text-xs text-neutral-500">
-                <Link2 className="h-3 w-3" /> Carried from: {sourceLabel}
+                <Link2 className="h-3 w-3" /> {sourceLabel}
               </p>
             )}
           </div>
 
-          {/* Sample */}
+          {/* Sample agreement */}
           <div className="space-y-2">
             <Label className="text-black">Sample agreement</Label>
             <div className="flex flex-wrap gap-2">
               {(Object.keys(SAMPLE_LABELS) as ContractSample[]).map(s => (
-                <Button
-                  key={s}
-                  variant={form.sample === s ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => set('sample', s)}
-                >
+                <Button key={s} variant={docKind === s ? 'default' : 'outline'} size="sm" onClick={() => switchSample(s)}>
                   {SAMPLE_LABELS[s]}
                 </Button>
               ))}
             </div>
+            <p className="text-xs text-neutral-500">Switching the agreement keeps everything already typed into the document.</p>
           </div>
 
-          {/* Parties */}
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="space-y-1">
-              <Label className="text-black">Client name *</Label>
-              <Input value={form.clientName} onChange={e => set('clientName', e.target.value)} placeholder="e.g. Juliana Pontes De Carvalho" />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-black">Client email</Label>
-              <Input value={form.clientEmail} onChange={e => set('clientEmail', e.target.value)} placeholder="client@example.com" />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-black">Client address</Label>
-              <Input value={form.clientAddress} onChange={e => set('clientAddress', e.target.value)} placeholder="Street, City FL ZIP" />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-black">Project address</Label>
-              <Input value={form.projectAddress} onChange={e => set('projectAddress', e.target.value)} placeholder="Where the work happens" />
-            </div>
-          </div>
-
-          {/* Exhibit A + price */}
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="space-y-1">
-              <Label className="text-black">Proposal / invoice no. (Exhibit A)</Label>
-              <Input value={form.proposalNo} onChange={e => set('proposalNo', e.target.value)} placeholder="e.g. INV-2026-00793" />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-black">Proposal date</Label>
-              <Input value={form.proposalDate} onChange={e => set('proposalDate', e.target.value)} placeholder="December 2, 2026" />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-black">Total contract price</Label>
-              <Input value={form.contractPrice} onChange={e => set('contractPrice', e.target.value)} placeholder="$22,021.11" />
-            </div>
-          </div>
-
-          {/* Items */}
-          <div className="space-y-4">
-            <div className="space-y-1">
-              <Label className="text-black">Scope summary (optional)</Label>
-              <Input value={form.scopeSummary} onChange={e => set('scopeSummary', e.target.value)} placeholder="One line summarizing the scope" />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-black">Main item</Label>
-              <Input value={form.equipLine} onChange={e => set('equipLine', e.target.value)} placeholder="e.g. Wonder Chef — NewAge Platinum 40 in Grill Island" />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-black">Added features / remaining items (one per line)</Label>
-              <Textarea
-                value={form.featuresText}
-                onChange={e => set('featuresText', e.target.value)}
-                rows={5}
-                placeholder={'Refrigerator module\nRange hood\nPlumbing & electric\nPermits\nInstallation'}
+          {/* THE DOCUMENT */}
+          <div className="space-y-2">
+            <Label className="text-black">The contract document — type into it</Label>
+            {docLoading || srcDoc === undefined ? (
+              <div className="flex h-[300px] items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 text-sm text-neutral-500">
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Opening the document…
+              </div>
+            ) : (
+              <iframe
+                ref={frameRef}
+                title="Contract document"
+                srcDoc={srcDoc}
+                onLoad={handleFrameLoad}
+                className="w-full rounded-md border border-neutral-300 bg-[#e9edf1]"
+                style={{ minHeight: 700 }}
               />
-            </div>
+            )}
+            <p className="text-xs text-neutral-500">
+              The outlined fields are the document’s own — click and type. Add items by pressing Enter
+              inside an item list. The signature blocks stay empty: the contract is created unsigned.
+            </p>
           </div>
 
-          {/* Payment schedule */}
+          {/* Payment schedule — written into Section 3.2 of the document */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <Label className="text-black">Payment schedule</Label>
-              <div className="flex flex-wrap gap-2">
-                {PRESETS.map(p => (
-                  <Button key={p.label} variant="outline" size="sm" onClick={() => set('payments', p.payments.map(x => ({ ...x })))}>
-                    {p.label}
-                  </Button>
-                ))}
-              </div>
+              <Label className="text-black">Payment schedule (Section 3.2 of the document)</Label>
+              {schedule && (
+                <div className="flex flex-wrap gap-2">
+                  {PRESETS.map(p => (
+                    <Button key={p.label} variant="outline" size="sm" onClick={() => updatePayments(p.payments.map(x => ({ ...x })))}>
+                      {p.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
             </div>
-            {form.payments.map((p, i) => (
-              <div key={i} className="flex flex-wrap items-center gap-2">
-                <Input
-                  type="number"
-                  min="0"
-                  max="100"
-                  step="0.01"
-                  className="w-24"
-                  value={Number.isNaN(p.percent) ? '' : p.percent}
-                  onChange={e => updatePayment(i, { percent: parseFloat(e.target.value) || 0 })}
-                />
-                <span className="text-sm text-neutral-600">% — due</span>
-                <Input
-                  className="min-w-[240px] flex-1"
-                  value={p.trigger}
-                  onChange={e => updatePayment(i, { trigger: e.target.value })}
-                  placeholder="e.g. on signing / when the permits are approved"
-                />
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={form.payments.length <= 1}
-                  onClick={() => set('payments', form.payments.filter((_, idx) => idx !== i))}
-                  title="Remove this payment"
-                >
-                  <Trash2 className="h-4 w-4" />
+            {schedule === null ? (
+              <div className="flex flex-wrap items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2">
+                <p className="text-sm text-neutral-600">
+                  This document carries its own schedule, as written in Section 3.2 above.
+                </p>
+                <Button variant="outline" size="sm" onClick={() => updatePayments([{ percent: 0, trigger: '' }])}>
+                  Replace the schedule
                 </Button>
               </div>
-            ))}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => set('payments', [...form.payments, { percent: 0, trigger: '' }])}
-              >
-                <Plus className="mr-1 h-4 w-4" /> Add payment
-              </Button>
-              <p className={`text-sm font-medium ${scheduleOk ? 'text-emerald-700' : 'text-red-600'}`}>
-                Total: {Math.round(sum * 100) / 100}% {scheduleOk ? '— schedule is complete' : '— must add up to 100% before saving'}
-              </p>
-            </div>
+            ) : (
+              <>
+                {schedule.map((p, i) => (
+                  <div key={i} className="flex flex-wrap items-center gap-2">
+                    <Input
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="0.01"
+                      className="w-24"
+                      value={Number.isNaN(p.percent) ? '' : p.percent}
+                      onChange={e => updatePayment(i, { percent: parseFloat(e.target.value) || 0 })}
+                    />
+                    <span className="text-sm text-neutral-600">% — due</span>
+                    <Input
+                      className="min-w-[240px] flex-1"
+                      value={p.trigger}
+                      onChange={e => updatePayment(i, { trigger: e.target.value })}
+                      placeholder="e.g. on signing / when the permits are approved"
+                    />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={schedule.length <= 1}
+                      onClick={() => updatePayments(schedule.filter((_, idx) => idx !== i))}
+                      title="Remove this payment"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Button variant="outline" size="sm" onClick={() => updatePayments([...schedule, { percent: 0, trigger: '' }])}>
+                    <Plus className="mr-1 h-4 w-4" /> Add payment
+                  </Button>
+                  <p className={`text-sm font-medium ${scheduleOk ? 'text-emerald-700' : 'text-red-600'}`}>
+                    Total: {Math.round(sum * 100) / 100}% {scheduleOk ? '— schedule is complete' : '— must add up to 100% before saving'}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Warranty + save */}
@@ -451,8 +623,10 @@ const AdminContractBuilder = () => {
                 min="1"
                 max="25"
                 className="w-24"
-                value={form.warrantyYears}
-                onChange={e => set('warrantyYears', Math.max(1, parseInt(e.target.value) || 1))}
+                value={warrantyYears}
+                onChange={e => setWarrantyYears(Math.max(1, parseInt(e.target.value) || 1))}
+                onBlur={() => applyWarranty(warrantyYears)}
+                onKeyDown={e => { if (e.key === 'Enter') applyWarranty(warrantyYears); }}
               />
             </div>
             <Button onClick={handleSave} disabled={!canSave} className="min-w-[220px]">
@@ -509,7 +683,7 @@ const AdminContractBuilder = () => {
         </Card>
       )}
 
-      {/* Recent drafts in the system */}
+      {/* Contract records — with Load as sample */}
       <Card className="border border-neutral-200 bg-white shadow-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
@@ -520,8 +694,9 @@ const AdminContractBuilder = () => {
             </Button>
           </div>
           <p className="text-sm text-neutral-600">
-            Every contract record in the system, open or final. Once a contract is signed and finalized,
-            its signed copy also appears under Sign Contracts.
+            Every contract record in the system, open or final. “Load as sample” opens an unsigned
+            contract’s document in the builder above as the starting point for a new one. Once a
+            contract is signed and finalized, its signed copy also appears under Sign Contracts.
           </p>
         </CardHeader>
         <CardContent>
@@ -538,12 +713,13 @@ const AdminContractBuilder = () => {
                     <th className="py-2 pr-4 font-medium">Contract price</th>
                     <th className="py-2 pr-4 font-medium">Proposal</th>
                     <th className="py-2 pr-4 font-medium">State</th>
-                    <th className="py-2 text-right font-medium">Link</th>
+                    <th className="py-2 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {drafts.map(d => {
                     const link = `${window.location.origin}/contract.html?c=${d.id}`;
+                    const loadable = isUnsigned(d);
                     return (
                       <tr key={d.id} className="border-b border-neutral-100 hover:bg-neutral-50">
                         <td className="py-3 pr-4 font-medium text-black">{d.client_name || '—'}</td>
@@ -551,6 +727,16 @@ const AdminContractBuilder = () => {
                         <td className="py-3 pr-4 whitespace-nowrap">{d.proposal_no || '—'}</td>
                         <td className="py-3 pr-4 whitespace-nowrap">{d.is_final ? 'Final' : 'Open'}</td>
                         <td className="py-3 text-right whitespace-nowrap">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            disabled={!loadable || sampleLoadingId === d.id}
+                            onClick={() => void loadSample(d)}
+                            title={loadable ? 'Open this contract’s document in the builder as a sample' : 'Already being signed — its document cannot be used as a sample'}
+                          >
+                            {sampleLoadingId === d.id ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : <BookOpen className="mr-1 h-4 w-4" />}
+                            Load as sample
+                          </Button>
                           <Button variant="ghost" size="sm" onClick={() => copyLink(link)}>
                             <Copy className="mr-1 h-4 w-4" /> Copy
                           </Button>
