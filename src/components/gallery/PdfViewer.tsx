@@ -94,6 +94,11 @@ const PdfViewer = ({ fileUrl, fileName, onSaveToGallery }: PdfViewerProps) => {
   const [signLineWidth] = useState(3);
   const [selectedFormat, setSelectedFormat] = useState<string>('auto');
   const [originalPageSizes, setOriginalPageSizes] = useState<{ width: number; height: number }[]>([]);
+  // Measured size of the canvas frame. Kept in state (not read from the ref
+  // during render) so the fit scale below recomputes when the frame first
+  // mounts and whenever it resizes — on phones the frame is far narrower
+  // than a PDF page at scale 1, and a stale scale left the page out of frame.
+  const [containerSize, setContainerSize] = useState<{ w: number; h: number } | null>(null);
   const renderTaskRef = useRef<any>(null);
   const renderSeqRef = useRef(0);
 
@@ -142,10 +147,12 @@ const PdfViewer = ({ fileUrl, fileName, onSaveToGallery }: PdfViewerProps) => {
 
   // Calculate the scale that fits the selected preview format into the container
   const getFitScale = useCallback(() => {
-    if (!containerRef.current || originalPageSizes.length === 0) return 1;
-    const container = containerRef.current;
-    const containerW = container.clientWidth - 32; // padding
-    const containerH = container.clientHeight - 32;
+    if (originalPageSizes.length === 0) return 1;
+    const frameW = containerSize?.w ?? containerRef.current?.clientWidth ?? 0;
+    const frameH = containerSize?.h ?? containerRef.current?.clientHeight ?? 0;
+    if (frameW <= 0 || frameH <= 0) return 1;
+    const containerW = frameW - 32; // padding
+    const containerH = frameH - 32;
 
     const original = originalPageSizes[currentPage - 1] || originalPageSizes[0];
     let previewW = original.width;
@@ -166,7 +173,7 @@ const PdfViewer = ({ fileUrl, fileName, onSaveToGallery }: PdfViewerProps) => {
     const scaleW = containerW / previewW;
     const scaleH = containerH / previewH;
     return Math.min(scaleW, scaleH, 2); // Cap at 2x for performance
-  }, [originalPageSizes, currentPage, selectedFormat]);
+  }, [originalPageSizes, currentPage, selectedFormat, containerSize]);
 
   // The actual render scale = fitScale * userZoom
   const renderScale = getFitScale() * userZoom;
@@ -249,13 +256,24 @@ const PdfViewer = ({ fileUrl, fileName, onSaveToGallery }: PdfViewerProps) => {
     }
   }, []);
 
-  // Re-fit when container resizes
+  // Track the frame size in state so the fit scale recomputes on mount and
+  // on resize; the render effect above then re-renders the page at the new
+  // scale. (Reading the ref during render could not do this: on first paint
+  // the frame is not attached yet, so the scale stuck at 1 and the page
+  // rendered at natural size — wider than a phone screen.)
   useEffect(() => {
-    if (!containerRef.current) return;
-    const observer = new ResizeObserver(() => { renderPage(); });
-    observer.observe(containerRef.current);
+    const el = containerRef.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      setContainerSize(prev => (prev && prev.w === w && prev.h === h) ? prev : { w, h });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
     return () => observer.disconnect();
-  }, [renderPage]);
+  }, [loading, error, pdfDoc]);
 
   // Drawing handlers
   const getCanvasPos = (e: React.MouseEvent | React.TouchEvent) => {
@@ -483,7 +501,7 @@ const PdfViewer = ({ fileUrl, fileName, onSaveToGallery }: PdfViewerProps) => {
 
   if (loading) {
     return (
-      <div className="flex-1 flex items-center justify-center">
+      <div className="flex-1 flex items-center justify-center min-w-0">
         <div className="flex flex-col items-center gap-3">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary" />
           <p className="text-sm text-muted-foreground">Loading PDF...</p>
@@ -494,7 +512,7 @@ const PdfViewer = ({ fileUrl, fileName, onSaveToGallery }: PdfViewerProps) => {
 
   if (error) {
     return (
-      <div className="flex-1 flex items-center justify-center">
+      <div className="flex-1 flex items-center justify-center min-w-0">
         <div className="text-center">
           <p className="text-sm text-destructive mb-2">{error}</p>
           <Button variant="outline" size="sm" onClick={() => window.open(fileUrl, '_blank')}>
@@ -506,7 +524,7 @@ const PdfViewer = ({ fileUrl, fileName, onSaveToGallery }: PdfViewerProps) => {
   }
 
   return (
-    <div className="flex-1 flex flex-col min-h-0">
+    <div className="flex-1 flex flex-col min-h-0 min-w-0">
       {/* PDF Toolbar */}
       <div className="flex items-center justify-center gap-2 px-3 py-1.5 bg-muted/40 border-b border-border shrink-0 flex-wrap">
         <Button variant="ghost" size="icon" className="h-7 w-7" disabled={currentPage <= 1} onClick={() => setCurrentPage(p => p - 1)}>

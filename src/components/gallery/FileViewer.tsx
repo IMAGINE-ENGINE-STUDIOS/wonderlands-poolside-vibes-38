@@ -199,9 +199,9 @@ const FileViewer = ({ files, initialIndex, open, onOpenChange, onFilesChanged, o
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[95vw] max-h-[95vh] w-[95vw] h-[95vh] p-0 gap-0 flex flex-col bg-background/95 backdrop-blur-xl border-border [&>button]:hidden">
         {/* Top bar */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 border-b border-border shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-sm font-medium text-foreground truncate max-w-[300px]">
+            <span className="text-sm font-medium text-foreground truncate max-w-[300px] min-w-0">
               {file.file_name}
             </span>
             <span className="text-xs text-muted-foreground shrink-0">

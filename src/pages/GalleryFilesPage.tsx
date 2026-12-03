@@ -403,22 +403,22 @@ const GalleryFilesPage = () => {
       onDragOver={(e) => e.preventDefault()}
     >
       {/* Header — main-page editorial style: white, serif display title, hairline rule */}
-      <div className="bg-white border-b border-zinc-200 px-4 py-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <div className="bg-white border-b border-zinc-200 px-4 py-6 sm:py-8">
+        <div className="max-w-7xl mx-auto flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 min-w-0">
             {selectedFolder && (
-              <Button variant="ghost" size="icon" className="text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100" onClick={goBack}>
+              <Button variant="ghost" size="icon" className="shrink-0 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100" onClick={goBack}>
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             )}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 min-w-0">
               {/* Logo moved to /public/logo to keep brand assets separate from general imagery. */}
-              <img loading="lazy" decoding="async" src="/logo/wonderlands-logo.webp" alt="Wonderlands" className="h-11 w-11" />
-              <div>
+              <img loading="lazy" decoding="async" src="/logo/wonderlands-logo.webp" alt="Wonderlands" className="h-11 w-11 shrink-0" />
+              <div className="min-w-0">
                 <p className="text-[10px] uppercase tracking-[0.3em] text-zinc-500">
                   {selectedFolder ? (folderPath.length > 1 ? rootFolder?.name : 'Gallery') : 'Wonderlands — Client Files'}
                 </p>
-                <h1 className="font-serif text-4xl font-light tracking-tight text-zinc-950 mt-1">
+                <h1 className="font-serif text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 mt-1 break-words">
                   {selectedFolder ? folderPath[folderPath.length - 1].name : 'File Gallery'}
                 </h1>
                 <p className="text-zinc-500 text-sm mt-1">
@@ -427,7 +427,7 @@ const GalleryFilesPage = () => {
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {selectedFolder && selectedFolderData && (
               <>
                 <div className="flex items-center">
