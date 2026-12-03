@@ -20,6 +20,8 @@ interface OptimizedImageProps {
   priority?: boolean;
   fetchpriority?: 'high' | 'low' | 'auto';
   sizeConfig?: 'poolCard' | 'logoLarge' | 'logoSmall' | 'thumbnail' | 'quoteImage' | 'hero';
+  /** Explicit srcSet override (e.g. pre-built density variants for the header logo). */
+  srcSet?: string;
 }
 
 export const OptimizedImage = ({ 
@@ -33,7 +35,8 @@ export const OptimizedImage = ({
   sizes,
   priority = false,
   fetchpriority = 'auto',
-  sizeConfig
+  sizeConfig,
+  srcSet
 }: OptimizedImageProps) => {
   const [supportsWebP, setSupportsWebP] = useState<boolean | null>(null);
   const [imgError, setImgError] = useState(false);
@@ -64,9 +67,9 @@ export const OptimizedImage = ({
     setImgError(true);
   };
 
-  // Generate responsive srcset for better sizing
+  // Generate responsive srcset for better sizing (explicit srcSet prop wins)
   const generateSrcSetForImage = (baseSrc: string) => {
-    return generateSrcSet(baseSrc, actualWidth || 1200);
+    return srcSet || generateSrcSet(baseSrc, actualWidth || 1200);
   };
 
   const getOptimizedSrc = () => {
@@ -104,14 +107,16 @@ export const OptimizedImage = ({
   if (supportsWebP === null) {
     // Loading state - show a placeholder with proper dimensions
     return (
-      <img 
-        src={src} 
-        alt={alt} 
-        className={className} 
+      <img
+        src={src}
+        alt={alt}
+        className={className}
         loading={actualLoading}
         fetchPriority={priority ? 'high' : fetchpriority}
         width={actualWidth}
         height={actualHeight}
+        sizes={srcSet ? actualSizes : undefined}
+        srcSet={srcSet}
         decoding={priority ? 'sync' : 'async'}
       />
     );
