@@ -46,17 +46,42 @@ export const useGallery = () => {
     if (error) {
       toast({ title: 'Error loading folders', description: error.message, variant: 'destructive' });
     } else {
-      const foldersWithCounts = await Promise.all(
-        (data || []).map(async (folder) => {
+      const allFolders = data || [];
+      const directCounts = await Promise.all(
+        allFolders.map(async (folder) => {
           const { count } = await supabase
             .from('gallery_files')
             .select('*', { count: 'exact', head: true })
             .eq('folder_id', folder.id)
             .is('deleted_at', null);
-          return { ...folder, file_count: count || 0 };
+          return count || 0;
         })
       );
-      setFolders(foldersWithCounts);
+      // A folder's count includes the files in its sub-folders, so a gallery
+      // card shows every file inside it, not just the main-area files.
+      // Galleries without sub-folders keep exactly their direct count.
+      const directById = new Map(allFolders.map((f, i) => [f.id, directCounts[i]]));
+      const childrenByParent = new Map<string, string[]>();
+      allFolders.forEach((f) => {
+        if (f.parent_folder_id) {
+          const siblings = childrenByParent.get(f.parent_folder_id) || [];
+          siblings.push(f.id);
+          childrenByParent.set(f.parent_folder_id, siblings);
+        }
+      });
+      const totalWithDescendants = (id: string, seen: Set<string>): number => {
+        if (seen.has(id)) return 0;
+        seen.add(id);
+        let total = directById.get(id) || 0;
+        for (const childId of childrenByParent.get(id) || []) {
+          total += totalWithDescendants(childId, seen);
+        }
+        return total;
+      };
+      setFolders(allFolders.map((folder) => ({
+        ...folder,
+        file_count: totalWithDescendants(folder.id, new Set()),
+      })));
     }
     setLoading(false);
   }, [toast]);

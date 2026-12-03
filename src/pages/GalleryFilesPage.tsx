@@ -17,7 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import {
   FolderPlus, ArrowLeft, Upload, Folder, Search,
   Link2, ExternalLink, Download, Trash2, Printer, CheckSquare, XSquare, BookOpen,
-  FileText, Loader2, Copy, Check,
+  FileText, Loader2, Copy, Check, FolderInput,
 } from 'lucide-react';
 import FileCard from '@/components/gallery/FileCard';
 import GalleryFlipBook from '@/components/gallery/GalleryFlipBook';
@@ -29,11 +29,18 @@ import UploadQueue, { UploadQueueItem } from '@/components/gallery/UploadQueue';
 
 const GalleryFilesPage = () => {
   const { folders, loading, createFolder, deleteFolder, renameFolder, moveFolder, refetch: refetchFolders } = useGallery();
-  const [selectedFolder, setSelectedFolder] = useState<string | null>(null);
-  const [selectedFolderData, setSelectedFolderData] = useState<{ name: string; share_token: string } | null>(null);
-  const { files, loading: filesLoading, uploadFile, replaceFile, checkDuplicate, deleteFile: rawDeleteFile, renameFile, moveFile, bulkDelete: rawBulkDelete, refetch: refetchFiles } = useGalleryFiles(selectedFolder);
+  // Navigation is a path: [gallery, sub-folder, ...]. selectedFolder is the
+  // folder currently open (last entry); folderPath[0] is the root gallery,
+  // which owns the contract link, the share token and the flip book.
+  const [folderPath, setFolderPath] = useState<GalleryFolder[]>([]);
+  const selectedFolder = folderPath.length ? folderPath[folderPath.length - 1].id : null;
+  const rootFolder = folderPath.length ? folderPath[0] : null;
+  const selectedFolderData = rootFolder ? { name: rootFolder.name, share_token: rootFolder.share_token } : null;
+  const { files, loading: filesLoading, uploadFile, replaceFile, checkDuplicate, deleteFile: rawDeleteFile, renameFile, moveFile, bulkDelete: rawBulkDelete, bulkMove: rawBulkMove, refetch: refetchFiles } = useGalleryFiles(selectedFolder);
   const deleteFile = async (id: string) => { await rawDeleteFile(id); refetchFolders(); };
   const wrappedBulkDelete = async (ids: string[]) => { await rawBulkDelete(ids); refetchFolders(); };
+  const wrappedBulkMove = async (ids: string[], targetFolderId: string) => { await rawBulkMove(ids, targetFolderId); refetchFolders(); };
+  const wrappedMoveFile = async (id: string, targetFolderId: string) => { await moveFile(id, targetFolderId); refetchFolders(); };
   const [duplicateQueue, setDuplicateQueue] = useState<{ file: File; existingId: string; queueItemId: string } | null>(null);
   const [skipAll, setSkipAll] = useState(false);
   const [replaceAll, setReplaceAll] = useState(false);
@@ -64,14 +71,14 @@ const GalleryFilesPage = () => {
   useEffect(() => {
     setContractLink(null);
     setContractCopied(false);
-  }, [selectedFolder]);
+  }, [rootFolder?.id]);
 
   const ensureContractLink = async (): Promise<string | null> => {
     if (contractLink) return contractLink;
-    if (!selectedFolder || !selectedFolderData) return null;
+    if (!rootFolder || !selectedFolderData) return null;
     setContractBusy(true);
     try {
-      const link = await resolveFolderContractLink(selectedFolder, selectedFolderData.name);
+      const link = await resolveFolderContractLink(rootFolder.id, selectedFolderData.name);
       setContractLink(link);
       return link;
     } catch {
@@ -243,8 +250,13 @@ const GalleryFilesPage = () => {
   };
 
   const openFolder = (folder: GalleryFolder) => {
-    setSelectedFolder(folder.id);
-    setSelectedFolderData({ name: folder.name, share_token: folder.share_token });
+    setFolderPath(prev => [...prev, folder]);
+    setSelectedFiles(new Set());
+    setSearchQuery('');
+  };
+
+  const goBack = () => {
+    setFolderPath(prev => prev.slice(0, -1));
     setSelectedFiles(new Set());
     setSearchQuery('');
   };
@@ -285,6 +297,41 @@ const GalleryFilesPage = () => {
     });
   };
 
+  // ---- Move files between the gallery's main area and its sub-folders ----
+  // A move only re-points gallery_files.folder_id; the stored file, its
+  // bytes and its URL are never touched.
+  const [moveDialogOpen, setMoveDialogOpen] = useState(false);
+  const [moveFileIds, setMoveFileIds] = useState<string[]>([]);
+
+  const moveTargets = useMemo(() => {
+    if (!rootFolder || !selectedFolder) return [];
+    const targets: { id: string; label: string }[] = [];
+    if (selectedFolder !== rootFolder.id) {
+      targets.push({ id: rootFolder.id, label: `${rootFolder.name} — main area` });
+    }
+    folders
+      .filter(f => f.parent_folder_id === rootFolder.id && f.id !== selectedFolder)
+      .forEach(f => targets.push({ id: f.id, label: f.name }));
+    return targets;
+  }, [folders, rootFolder, selectedFolder]);
+
+  const openMoveDialog = (fileIds: string[]) => {
+    if (fileIds.length === 0 || moveTargets.length === 0) return;
+    setMoveFileIds(fileIds);
+    setMoveDialogOpen(true);
+  };
+
+  const handleMoveTo = async (targetFolderId: string) => {
+    setMoveDialogOpen(false);
+    if (moveFileIds.length === 1) {
+      await wrappedMoveFile(moveFileIds[0], targetFolderId);
+    } else if (moveFileIds.length > 1) {
+      await wrappedBulkMove(moveFileIds, targetFolderId);
+    }
+    setMoveFileIds([]);
+    setSelectedFiles(new Set());
+  };
+
   // Drag & drop handlers
   const handleFileDragStart = (e: React.DragEvent, fileId: string) => {
     e.dataTransfer.setData('fileId', fileId);
@@ -301,7 +348,7 @@ const GalleryFilesPage = () => {
     const type = e.dataTransfer.getData('type');
     if (type === 'file') {
       const fileId = e.dataTransfer.getData('fileId');
-      if (fileId) moveFile(fileId, targetFolderId);
+      if (fileId) wrappedMoveFile(fileId, targetFolderId);
     } else if (type === 'folder') {
       const folderId = e.dataTransfer.getData('folderId');
       if (folderId && folderId !== targetFolderId) moveFolder(folderId, targetFolderId);
@@ -360,7 +407,7 @@ const GalleryFilesPage = () => {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             {selectedFolder && (
-              <Button variant="ghost" size="icon" className="text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100" onClick={() => { setSelectedFolder(null); setSelectedFolderData(null); setSelectedFiles(new Set()); }}>
+              <Button variant="ghost" size="icon" className="text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100" onClick={goBack}>
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             )}
@@ -369,10 +416,10 @@ const GalleryFilesPage = () => {
               <img loading="lazy" decoding="async" src="/logo/wonderlands-logo.webp" alt="Wonderlands" className="h-11 w-11" />
               <div>
                 <p className="text-[10px] uppercase tracking-[0.3em] text-zinc-500">
-                  {selectedFolder ? 'Gallery' : 'Wonderlands — Client Files'}
+                  {selectedFolder ? (folderPath.length > 1 ? rootFolder?.name : 'Gallery') : 'Wonderlands — Client Files'}
                 </p>
                 <h1 className="font-serif text-4xl font-light tracking-tight text-zinc-950 mt-1">
-                  {selectedFolder ? selectedFolderData?.name : 'File Gallery'}
+                  {selectedFolder ? folderPath[folderPath.length - 1].name : 'File Gallery'}
                 </h1>
                 <p className="text-zinc-500 text-sm mt-1">
                   {selectedFolder ? 'Manage files in this gallery' : 'Renders, manuals & documents repository'}
@@ -446,7 +493,7 @@ const GalleryFilesPage = () => {
       <div className="max-w-7xl mx-auto px-4 py-10">
         {/* Bulk actions bar */}
         {hasSelection && (
-          <div className="flex items-center gap-2 mb-6 p-3 bg-white border border-zinc-300">
+          <div className="flex flex-wrap items-center gap-2 mb-6 p-3 bg-white border border-zinc-300">
             <span className="text-[11px] uppercase tracking-[0.18em] text-zinc-700 mr-2">{selectedFiles.size} selected</span>
             <Button variant="outline" size="sm" className="rounded-none uppercase tracking-[0.15em] text-[11px]" onClick={selectAll}>
               <CheckSquare className="h-4 w-4 mr-1" /> Select All
@@ -455,6 +502,11 @@ const GalleryFilesPage = () => {
               <XSquare className="h-4 w-4 mr-1" /> Clear
             </Button>
             <div className="h-4 w-px bg-zinc-300 mx-1" />
+            {moveTargets.length > 0 && (
+              <Button variant="outline" size="sm" className="rounded-none uppercase tracking-[0.15em] text-[11px]" onClick={() => openMoveDialog(Array.from(selectedFiles))}>
+                <FolderInput className="h-4 w-4 mr-1" /> Move to…
+              </Button>
+            )}
             <Button variant="outline" size="sm" className="rounded-none uppercase tracking-[0.15em] text-[11px]" onClick={handleBulkDownload}>
               <Download className="h-4 w-4 mr-1" /> Download
             </Button>
@@ -477,6 +529,22 @@ const GalleryFilesPage = () => {
             className="pl-8 rounded-none border-0 border-b border-zinc-300 shadow-none focus-visible:ring-0 focus-visible:border-zinc-950 placeholder:uppercase placeholder:tracking-[0.2em] placeholder:text-[11px]"
           />
         </div>
+
+        {/* In-gallery toolbar: create a sub-folder + show where you are.
+            This is the touch-reachable entry point for folders inside a
+            gallery (the header and right-click menu are not). */}
+        {selectedFolder && (
+          <div className="flex flex-wrap items-center gap-2 mb-8">
+            <Button variant="outline" size="sm" className="rounded-none border-zinc-950 bg-white text-zinc-950 hover:bg-zinc-950 hover:text-white uppercase tracking-[0.18em] text-[11px] h-10 px-4" onClick={() => setCreateDialogOpen(true)}>
+              <FolderPlus className="h-4 w-4 mr-1" /> New Folder
+            </Button>
+            {folderPath.length > 1 && (
+              <span className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 ml-1">
+                {folderPath.map(f => f.name).join('  /  ')}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Right-click on background context menu */}
         <ContextMenu>
@@ -559,6 +627,7 @@ const GalleryFilesPage = () => {
                           onSelect={handleFileSelect}
                           onDelete={deleteFile}
                           onRename={renameFile}
+                          onMove={moveTargets.length > 0 ? (id) => openMoveDialog([id]) : undefined}
                           onDragStart={handleFileDragStart}
                           onOpen={() => { setViewerIndex(index); setViewerOpen(true); }}
                         />
@@ -581,6 +650,11 @@ const GalleryFilesPage = () => {
             {hasSelection && (
               <>
                 <ContextMenuSeparator />
+                {moveTargets.length > 0 && (
+                  <ContextMenuItem onClick={() => openMoveDialog(Array.from(selectedFiles))}>
+                    <FolderInput className="h-4 w-4 mr-2" /> Move Selected to… ({selectedFiles.size})
+                  </ContextMenuItem>
+                )}
                 <ContextMenuItem onClick={handleBulkDownload}>
                   <Download className="h-4 w-4 mr-2" /> Download Selected ({selectedFiles.size})
                 </ContextMenuItem>
@@ -611,6 +685,28 @@ const GalleryFilesPage = () => {
             <Button onClick={() => handleCreateFolder(selectedFolder || undefined)} className="w-full" disabled={!newFolderName.trim()}>
               Create
             </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Move dialog — full-width tap targets, works at phone width */}
+      <Dialog open={moveDialogOpen} onOpenChange={setMoveDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Move {moveFileIds.length} file{moveFileIds.length !== 1 ? 's' : ''} to…</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-2 mt-2">
+            {moveTargets.map(target => (
+              <Button
+                key={target.id}
+                variant="outline"
+                className="w-full justify-start rounded-none h-11 text-sm"
+                onClick={() => handleMoveTo(target.id)}
+              >
+                <Folder className="h-4 w-4 mr-2 shrink-0" /> {target.label}
+              </Button>
+            ))}
+            <p className="text-xs text-zinc-500 pt-1">Moving only changes which folder a file sits in. The file itself is never copied or deleted.</p>
           </div>
         </DialogContent>
       </Dialog>

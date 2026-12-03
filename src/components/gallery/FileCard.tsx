@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   ExternalLink, Trash2, Download, Printer, Send,
-  Pencil, Check, X
+  Pencil, Check, X, FolderInput
 } from 'lucide-react';
 import { GalleryFile } from '@/hooks/useGallery';
 import { getFileIcon, formatSize, downloadFile, printFile, forwardFile } from './galleryUtils';
@@ -21,11 +21,12 @@ interface FileCardProps {
   onSelect: (id: string, multi: boolean) => void;
   onDelete: (id: string) => void;
   onRename: (id: string, name: string) => void;
+  onMove?: (id: string) => void;
   onDragStart: (e: React.DragEvent, fileId: string) => void;
   onOpen: () => void;
 }
 
-const FileCard = ({ file, isSelected, onSelect, onDelete, onRename, onDragStart, onOpen }: FileCardProps) => {
+const FileCard = ({ file, isSelected, onSelect, onDelete, onRename, onMove, onDragStart, onOpen }: FileCardProps) => {
   const [isRenaming, setIsRenaming] = useState(false);
   const [newName, setNewName] = useState(file.file_name);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -78,8 +79,9 @@ const FileCard = ({ file, isSelected, onSelect, onDelete, onRename, onDragStart,
             ) : (
               getFileIcon(file.file_type, "h-12 w-12")
             )}
-            {/* Selection checkbox */}
-            <div className={`absolute top-2 left-2 transition-opacity ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+            {/* Selection checkbox — always visible on touch widths so files
+                can be selected for bulk actions (incl. Move) without hover */}
+            <div className={`absolute top-2 left-2 transition-opacity ${isSelected ? 'opacity-100' : 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100'}`}>
               <Checkbox
                 checked={isSelected}
                 onCheckedChange={() => onSelect(file.id, true)}
@@ -139,6 +141,11 @@ const FileCard = ({ file, isSelected, onSelect, onDelete, onRename, onDragStart,
         <ContextMenuItem onClick={startRename}>
           <Pencil className="h-4 w-4 mr-2" /> Rename
         </ContextMenuItem>
+        {onMove && (
+          <ContextMenuItem onClick={() => onMove(file.id)}>
+            <FolderInput className="h-4 w-4 mr-2" /> Move to…
+          </ContextMenuItem>
+        )}
         <ContextMenuSeparator />
         <ContextMenuItem onClick={() => printFile(file.file_url)}>
           <Printer className="h-4 w-4 mr-2" /> Print
