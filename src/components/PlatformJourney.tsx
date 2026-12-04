@@ -50,11 +50,11 @@ const PlatformJourney: React.FC = () => {
               The Company
             </p>
             <h3 className="mt-6 max-w-2xl font-serif text-3xl font-light leading-tight text-foreground md:text-4xl">
-              We are building the future of home services
+              We are shaping the future of home design
             </h3>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
               Wonderlands is creating a new model for home improvement — combining
-              technology, design, construction and energy solutions into one connected
+              technology, design, products and energy solutions into one connected
               platform. Our goal is simple: make it easier to imagine, plan, build and
               improve your home.
             </p>

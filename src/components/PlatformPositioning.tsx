@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 /**
  * PlatformPositioning — the homepage's first statement after the hero film.
  *
- * Presentation only. It carries the platform positioning (technology-powered
- * home services) so the page no longer reads as a single-trade pool company.
+ * Presentation only. It carries the platform positioning (a design software
+ * platform) so the page no longer reads as a single-trade pool company.
  * Editorial language matches About.tsx: uppercase eyebrows, serif display
  * headlines, thin rules, no icons.
  */
@@ -41,17 +41,16 @@ const PlatformPositioning: React.FC = () => {
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base lg:col-span-7">
-            Wonderlands is a technology-powered home services company bringing together
-            home transformation, outdoor living, solar and energy solutions through one
-            seamless platform. From designing your dream backyard to building a pool,
-            transforming your patio, installing solar or upgrading your home's
-            environment — the design, products, professionals and technology live in one
-            place.
+            Wonderlands is a design software platform bringing together
+            home design, outdoor living, solar and energy solutions through one
+            seamless platform. From designing your dream backyard to planning a pool,
+            a patio, solar or your home's environment — the design, products,
+            professionals and technology live in one place.
           </p>
 
           <div className="lg:col-span-5">
             <p className="font-serif text-2xl font-light leading-snug text-foreground md:text-3xl">
-              More than a contractor. A better way to build.
+              More than a contractor. A better way to design.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Home projects shouldn't require homeowners to coordinate multiple

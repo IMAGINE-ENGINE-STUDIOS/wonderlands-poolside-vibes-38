@@ -16,7 +16,7 @@ const Footer = () => {
               sizeConfig="logoSmall"
             />
             <p className="text-sm leading-relaxed text-muted-foreground">
-              A technology-powered home services platform — helping homeowners design, build, transform and power their homes, from outdoor living and pools to solar and energy solutions.
+              A design software platform — helping homeowners design their outdoor living, pools, solar and energy, all in one connected experience.
             </p>
           </div>
 

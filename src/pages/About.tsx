@@ -97,7 +97,7 @@ const About = () => {
         <title>About Wonderlands | Design Software Platform</title>
         <meta
           name="description"
-          content="Wonderlands is a design software platform helping homeowners design, transform and power their homes — outdoor living, pools, solar and energy — in one connected experience."
+          content="Wonderlands is a design software platform helping homeowners design their outdoor living, pools, solar and energy — in one connected experience."
         />
         <link rel="canonical" href="https://www.wonderlandsworld.com/about" />
         <meta property="og:title" content="About Wonderlands | One Platform for Everything Your Home Needs" />
@@ -378,7 +378,7 @@ const About = () => {
         <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12">
           <Eyebrow>The Company</Eyebrow>
           <h2 className="mt-6 max-w-3xl font-serif text-3xl leading-tight tracking-tight text-foreground md:text-5xl">
-            We Are Designing the Future of Home Services
+            We Are Shaping the Future of Home Design
           </h2>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Wonderlands is creating a new model for home improvement — combining technology, design and
