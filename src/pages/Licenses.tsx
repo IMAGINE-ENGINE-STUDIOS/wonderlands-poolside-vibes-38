@@ -120,13 +120,6 @@ const ModelCard = ({ model }: { model: PoolModelLicense }) => (
       </p>
     </CardHeader>
     <CardContent className="flex flex-1 flex-col gap-4">
-      <div className="flex items-baseline justify-between border-y border-border py-3">
-        <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-          Catalog price (installed)
-        </span>
-        <span className="font-serif text-xl">{model.catalogPrice}</span>
-      </div>
-
       <div className="bg-muted/40 p-4">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Usage License</p>
         <p className="mt-2 font-serif text-2xl leading-snug">
@@ -204,21 +197,6 @@ const BermudaImageCard = () => (
       </p>
     </CardHeader>
     <CardContent className="flex flex-1 flex-col gap-4">
-      <div className="border-y border-border py-3">
-        <div className="flex items-baseline justify-between">
-          <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            Catalog price — Bermuda 12
-          </span>
-          <span className="font-serif text-xl">$56,525</span>
-        </div>
-        <div className="mt-2 flex items-baseline justify-between">
-          <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            Catalog price — Bermuda 12 Deluxe
-          </span>
-          <span className="font-serif text-xl">$70,000</span>
-        </div>
-      </div>
-
       <div className="bg-muted/40 p-4">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Usage License</p>
         <p className="mt-2 font-serif text-2xl leading-snug">

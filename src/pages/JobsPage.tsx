@@ -45,7 +45,7 @@ const jobCategories = [
   {
     id: 'construction_worker',
     title: 'Construction Worker',
-    description: 'Build amazing outdoor spaces. We are hiring skilled construction workers for pool and patio installations.',
+    description: 'Build amazing outdoor spaces. The Wonderlands installer network is hiring skilled construction workers for pool and patio projects.',
     icon: HardHat,
     gradient: 'from-[hsl(173,58%,39%)] to-primary',
     bgGlow: 'bg-[hsl(173,58%,39%)]/10',

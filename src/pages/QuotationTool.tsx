@@ -402,10 +402,10 @@ const QuotationTool = () => {
               </p>
               <ul className="mt-3 space-y-2">
                 {[
-                  "Turnkey — permits, engineering, land work, logistics",
-                  "Florida licensed and insured",
-                  "Delivery and installation included",
+                  "Approximate investment — confirmed for your address",
                   "Complimentary design consultation",
+                  "Design and planning on the Wonderlands platform",
+                  "Projects carried out through the Wonderlands installer network",
                 ].map((line) => (
                   <li
                     key={line}
@@ -433,7 +433,7 @@ const QuotationTool = () => {
         )}
 
         <p className="mt-10 text-center text-[8px] uppercase tracking-[0.35em] text-muted-foreground">
-          All prices include delivery, installation and the product as described.
+          Every figure shown is an approximate investment for your address.
         </p>
       </AutoShell>
 
