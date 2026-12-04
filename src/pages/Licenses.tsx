@@ -122,12 +122,7 @@ const ModelCard = ({ model }: { model: PoolModelLicense }) => (
     <CardContent className="flex flex-1 flex-col gap-4">
       <div className="bg-muted/40 p-4">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Usage License</p>
-        <p className="mt-2 font-serif text-2xl leading-snug">
-          $10,000 <span className="text-base text-muted-foreground">/ year per model</span>
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          + 5% royalty on each pool sold under this model
-        </p>
+        <p className="mt-2 font-serif text-2xl leading-snug">Licence terms on request</p>
       </div>
 
       <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -157,7 +152,7 @@ const ModelCard = ({ model }: { model: PoolModelLicense }) => (
         <p>
           <strong className="text-foreground">Unauthorized use.</strong> Any use without a signed
           license is an infringement. The infringer is liable for the license fee for the entire
-          period of use, plus the 5% royalty on sales made with the model, plus the damages and
+          period of use, plus the royalty on sales made with the model, plus the damages and
           remedies provided by U.S. copyright law (17 U.S.C.), and must remove the material
           immediately when Wonderlands demands it.
         </p>
@@ -199,12 +194,7 @@ const BermudaImageCard = () => (
     <CardContent className="flex flex-1 flex-col gap-4">
       <div className="bg-muted/40 p-4">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Usage License</p>
-        <p className="mt-2 font-serif text-2xl leading-snug">
-          $10,000 <span className="text-base text-muted-foreground">/ year for this image</span>
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          + 5% royalty on each pool sold using this image
-        </p>
+        <p className="mt-2 font-serif text-2xl leading-snug">Licence terms on request</p>
       </div>
 
       <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -236,7 +226,7 @@ const BermudaImageCard = () => (
         <p>
           <strong className="text-foreground">Unauthorized use.</strong> Any use without a signed
           license is an infringement. The infringer is liable for the license fee for the entire
-          period of use, plus the 5% royalty on sales made with the image, plus the damages and
+          period of use, plus the royalty on sales made with the image, plus the damages and
           remedies provided by U.S. copyright law (17 U.S.C. §§ 502–505), and must remove the
           material immediately when Wonderlands demands it.
         </p>
@@ -277,19 +267,14 @@ const NaturalPoolCard = () => (
     <CardContent className="flex flex-1 flex-col gap-4">
       <div className="flex items-baseline justify-between border-y border-border py-3">
         <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-          Catalog price
+          Consultation
         </span>
         <span className="font-serif text-xl">Consultation only</span>
       </div>
 
       <div className="bg-muted/40 p-4">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Usage License</p>
-        <p className="mt-2 font-serif text-2xl leading-snug">
-          $10,000 <span className="text-base text-muted-foreground">/ year for this product</span>
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          + 5% royalty on each Natural Pool project sold
-        </p>
+        <p className="mt-2 font-serif text-2xl leading-snug">Licence terms on request</p>
       </div>
 
       <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -319,7 +304,7 @@ const NaturalPoolCard = () => (
         <p>
           <strong className="text-foreground">Unauthorized use.</strong> Any use without a signed
           license is an infringement. The infringer is liable for the license fee for the entire
-          period of use, plus the 5% royalty on projects sold with the product, plus the damages
+          period of use, plus the royalty on projects sold with the product, plus the damages
           and remedies provided by U.S. copyright law (17 U.S.C. §§ 502–505), and must remove the
           material immediately when Wonderlands demands it.
         </p>
@@ -396,11 +381,8 @@ const Licenses = () => {
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground">
             These five models are original creations of Wonderlands World Experience LLC — not
             third-party manufacturer models. Each one is licensed as a product: the name, the
-            design, the photographs and the catalog presentation, for{" "}
-            <strong className="text-foreground">
-              $10,000 per year per model, plus a 5% royalty
-            </strong>{" "}
-            on the sale price of each pool sold under that model.
+            design, the photographs and the catalog presentation. Licence terms are available
+            on request.
           </p>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -417,11 +399,8 @@ const Licenses = () => {
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
               Bermuda is not a Wonderlands-designed model — the shell is a Latham manufacturer
               model. Wonderlands licenses here only what it owns: the proprietary image of the
-              model and its presentation in the Wonderlands catalog, for{" "}
-              <strong className="text-foreground">
-                $10,000 per year, plus a 5% royalty
-              </strong>{" "}
-              on the sale price of each pool sold using that image.
+              model and its presentation in the Wonderlands catalog. Licence terms are available
+              on request.
             </p>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -437,11 +416,8 @@ const Licenses = () => {
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
               The Natural Pool is an original Wonderlands product: a fully custom freeform concrete
               sanctuary shaped around the terrain, with integrated water features. Wonderlands
-              licenses the product — its name, design, photographs and catalog presentation — for{" "}
-              <strong className="text-foreground">
-                $10,000 per year, plus a 5% royalty
-              </strong>{" "}
-              on the price of each Natural Pool project sold.
+              licenses the product — its name, design, photographs and catalog presentation.
+              Licence terms are available on request.
             </p>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -479,13 +455,13 @@ const Licenses = () => {
             <CardContent className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                  Published license pricing
+                  License terms
                 </p>
                 <ul className="mt-4 divide-y divide-border border-y border-border">
                   {SOFTWARE_TIERS.map((tier) => (
                     <li key={tier.name} className="flex items-baseline justify-between py-3">
                       <span className="text-sm">{tier.name}</span>
-                      <span className="font-serif text-lg">{tier.price}</span>
+                      <span className="font-serif text-lg">On request</span>
                     </li>
                   ))}
                 </ul>
@@ -529,12 +505,11 @@ const Licenses = () => {
                   <ul className="mt-2 list-disc space-y-1 pl-5">
                     <li>
                       The license fee for the entire period the material was used or displayed, at
-                      the published monthly rate — $1,500 per month for the Full Suite, or the
-                      product's own published monthly price;
+                      the licence rate for the Full Suite, or the product's own licence rate;
                     </li>
                     <li>
-                      The applicable royalties (on the proprietary models: 5% on sales made under
-                      the model);
+                      The applicable royalties (on the proprietary models: a royalty on sales
+                      made under the model);
                     </li>
                     <li>
                       The profits obtained from the use, and the damages and remedies provided by
