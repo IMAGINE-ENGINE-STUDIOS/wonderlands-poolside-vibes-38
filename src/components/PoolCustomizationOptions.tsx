@@ -174,7 +174,7 @@ const poolOptions: PoolOption[] = [
   { 
     id: 'screen-standard-1-story', 
     name: 'Standard Screen Enclosure - 1 Story', 
-    description: 'Premium aluminum frame with standard screen mesh - $22/sq ft',
+    description: 'Premium aluminum frame with standard screen mesh',
     price: 0,
     category: 'screen-enclosure',
     image: '/media/c86467c2-f57b-407c-a9f8-9ad2143552c2.webp'
@@ -182,7 +182,7 @@ const poolOptions: PoolOption[] = [
   { 
     id: 'screen-standard-2-story', 
     name: 'Standard Screen Enclosure - 2 Story', 
-    description: 'Reinforced aluminum frame for two-story applications - $26/sq ft',
+    description: 'Reinforced aluminum frame for two-story applications',
     price: 0,
     category: 'screen-enclosure',
     image: '/media/c86467c2-f57b-407c-a9f8-9ad2143552c2.webp'
@@ -190,7 +190,7 @@ const poolOptions: PoolOption[] = [
   { 
     id: 'screen-deluxe-1-story', 
     name: 'Deluxe Screen Enclosure - 1 Story', 
-    description: 'Enhanced aluminum frame with upgraded mesh - $24/sq ft',
+    description: 'Enhanced aluminum frame with upgraded mesh',
     price: 0,
     category: 'screen-enclosure',
     image: '/media/c86467c2-f57b-407c-a9f8-9ad2143552c2.webp'
@@ -198,7 +198,7 @@ const poolOptions: PoolOption[] = [
   { 
     id: 'screen-premium-1-story', 
     name: 'Premium Screen Enclosure - 1 Story', 
-    description: 'High-end aluminum frame with superior screen mesh - $26/sq ft',
+    description: 'High-end aluminum frame with superior screen mesh',
     price: 0,
     category: 'screen-enclosure',
     image: '/media/c86467c2-f57b-407c-a9f8-9ad2143552c2.webp'
@@ -206,7 +206,7 @@ const poolOptions: PoolOption[] = [
   { 
     id: 'screen-premium-2-story', 
     name: 'Premium Screen Enclosure - 2 Story', 
-    description: 'Premium two-story screen enclosure with enhanced features - $26/sq ft',
+    description: 'Premium two-story screen enclosure with enhanced features',
     price: 0,
     category: 'screen-enclosure',
     image: '/media/c86467c2-f57b-407c-a9f8-9ad2143552c2.webp'
@@ -400,12 +400,8 @@ const PoolCustomizationOptions = ({ onSelectionChange }: PoolCustomizationOption
                 
                 <div className="flex items-center justify-between">
                   <span className="text-xl font-bold text-primary">
-                    {option.price === 0 
-                      ? (option.category === 'screen-enclosure' 
-                          ? (option.id.includes('2-story') ? '$26/sq ft' 
-                            : option.id.includes('deluxe') ? '$24/sq ft' 
-                            : '$22/sq ft')
-                          : '$25/sq ft')
+                    {option.price === 0
+                      ? ''
                       : `+$${option.price.toLocaleString()}`
                     }
                   </span>

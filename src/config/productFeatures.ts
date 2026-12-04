@@ -874,9 +874,9 @@ export const PRODUCT_FEATURES: Record<ProductType, FeatureConfig[]> = {
       type: 'selection',
       icon: 'Star',
       options: [
-        { name: 'Standard ($22/sq ft)', price: 22 },
-        { name: 'Deluxe ($24/sq ft)', price: 24 },
-        { name: 'Premium 2 Story ($26/sq ft)', price: 26 }
+        { name: 'Standard', price: 22 },
+        { name: 'Deluxe', price: 24 },
+        { name: 'Premium 2 Story', price: 26 }
       ]
     },
     {

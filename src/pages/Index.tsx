@@ -192,7 +192,7 @@ const Index = () => {
         </Suspense>
 
         <Suspense fallback={<SectionFallback />}>
-          <SectionBanner id="artificial-grass" image={grassBanner} alt="Artificial Grass" title="Artificial Grass" subtitle="Premium low-maintenance turf — get an instant quote at $25/sq ft" />
+          <SectionBanner id="artificial-grass" image={grassBanner} alt="Artificial Grass" title="Artificial Grass" subtitle="Premium low-maintenance turf — get an instant quote" />
           <ArtificialGrassSection />
         </Suspense>
 
