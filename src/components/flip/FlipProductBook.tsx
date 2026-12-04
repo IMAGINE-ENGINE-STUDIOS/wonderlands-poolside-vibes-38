@@ -78,20 +78,20 @@ const BRAND_NOTES: Record<string, string> = {
   Belgard: "Belgard hardscape is manufactured to tight dimensional tolerance, laid on a compacted limerock base with polymeric joints for a surface that stays true for decades.",
   Harvia: "Harvia has built sauna heat in Finland since 1950 — steel-cased heaters, stone baskets and cabins designed around convection rather than blast heat.",
   "Almost Heaven": "Almost Heaven builds barrel and cabin saunas in North American cedar and thermally treated spruce, pre-cut and pre-fitted for delivery-day assembly.",
-  Wonderlands: "Wonderlands World builds, sets and warranties the installation in-house — one contract from field measurement through final handover.",
+  Wonderlands: "Wonderlands World designs, coordinates and warranties the project through the installer network — one platform from field measurement through final handover.",
 };
 
 const CATEGORY_MAKER_NOTES: Record<string, string> = {
   pavers:
-    "Wonderlands World treats hardscape as construction, not decoration: the deck is measured from the drawing board, corrected for every pool, spa, planter, turf island and non-paved zone, then built with the base, slope, joints and edge restraints required for the selected material.",
+    "Wonderlands World treats hardscape as design, not decoration: the deck is measured from the drawing board, corrected for every pool, spa, planter, turf island and non-paved zone, then drawn with the base, slope, joints and edge restraints required for the selected material.",
   "artificial-grass":
-    "Wonderlands World builds turf from the base up: drainage, compaction, seam direction, infill and edging are coordinated so the lawn reads natural and survives Florida rain without soft spots.",
+    "Wonderlands World designs turf from the base up: drainage, compaction, seam direction, infill and edging are coordinated so the lawn reads natural and survives Florida rain without soft spots.",
   landscaping:
     "Wonderlands World composes planting from canopy, privacy, texture, irrigation and maintenance access, so the garden supports the architecture instead of reading like a loose plant list.",
   "screen-enclosures":
     "Wonderlands World coordinates enclosure layout, engineering, permit details, doors, gutters and anchoring as one Florida-ready system matched to the deck and house.",
   "patio-fencing":
-    "Wonderlands World specifies each aluminum fence run by height, gate swing, latch position, grade and pool-barrier compliance, then installs it as part of the complete outdoor plan.",
+    "Wonderlands World specifies each aluminum fence run by height, gate swing, latch position, grade and pool-barrier compliance, then carries it out through the installer network as part of the complete outdoor plan.",
   lanai:
     "Wonderlands World plans the lanai as an outdoor room: roof, drainage, fans, lighting, screening and finish details are drawn before the structure is ordered.",
   "driveway-gates":
@@ -107,24 +107,24 @@ const CATEGORY_MAKER_NOTES: Record<string, string> = {
 const PAVERS_WORK_MESSAGE = [
   "Our paver work begins with the drawing, not with a pallet. The deck is measured as a true paved area, and the calculator removes every zone that should not receive pavers: pool water, spas, tanning ledges, artificial grass, planters, gravel, sand, dirt, beach entries, lagoon edges, lake areas, planting beds and any object that belongs to the landscape rather than the walking surface.",
   "Once the net area is confirmed, Wonderlands World designs the field pattern around how the patio will be lived in. Large terraces may need calmer ashlar or French pattern; tighter paths may need running bond; driveways may need herringbone for strength. Borders, soldier courses and contrast bands are used to organize the space into outdoor rooms, hide cuts away from sightlines and frame the pool or garden with intention.",
-  "The base is part of the product. Installation is included in the paver price, while the structural base is calculated from the same deck area: concrete is priced by the square foot, and crushed stone is converted from square feet into tons using the compacted-depth formula in the studio. That means the quote explains what is under the surface, not only what the customer sees on top.",
+  "The base is part of the product. Installation by the Wonderlands installer network is included in the approximate investment figure, while the structural base is calculated from the same deck area: concrete is priced by the square foot, and crushed stone is converted from square feet into tons using the compacted-depth formula in the studio. That means the quote explains what is under the surface, not only what the customer sees on top.",
   "Before laying begins, the crew establishes fall away from the house, checks thresholds, plans drains and confirms where water will move during Florida rain. Units are laid to the selected pattern, locked with polymeric sand where specified, restrained at the edges and cleaned so the finished deck reads level, intentional and durable. If a repair is ever needed, individual units can be lifted and reset rather than cutting into a slab.",
 ];
 
 const deliveryLineFor = (categoryId: string, isSurface: boolean) => {
-  if (categoryId === "pavers") return "Pavers supplied and installed; base material calculated from the drawn deck area.";
-  if (categoryId === "artificial-grass") return "Turf supplied and installed; base, seams and drainage sized from the drawn lawn area.";
-  if (categoryId === "finishes") return "Finish supplied and installed as the selected interior surface scope.";
-  if (categoryId === "liners") return "Liner supplied and installed as the selected interior print and border scope.";
+  if (categoryId === "pavers") return "Pavers supplied and installed by the installer network; base material calculated from the drawn deck area.";
+  if (categoryId === "artificial-grass") return "Turf supplied and installed by the installer network; base, seams and drainage sized from the drawn lawn area.";
+  if (categoryId === "finishes") return "Finish supplied and installed by the installer network as the selected interior surface scope.";
+  if (categoryId === "liners") return "Liner supplied and installed by the installer network as the selected interior print and border scope.";
   return isSurface ? "Supplied through Wonderlands World" : "Delivered to your address";
 };
 
 const includedLineFor = (categoryId: string) => {
-  if (categoryId === "pavers") return "Product, installation, pattern layout and measured-area takeoff; base material priced as configured.";
-  if (categoryId === "artificial-grass") return "Product, installation, seam layout, edging and measured-area takeoff.";
-  if (categoryId === "finishes") return "Selected finish material and installation exactly as described for the vessel surface.";
-  if (categoryId === "liners") return "Selected liner print, border scope and installation exactly as described.";
-  return "Delivery, installation and the product exactly as described — one contract, our own crews.";
+  if (categoryId === "pavers") return "Product, installation by the installer network, pattern layout and measured-area takeoff; base material priced as configured.";
+  if (categoryId === "artificial-grass") return "Product, installation by the installer network, seam layout, edging and measured-area takeoff.";
+  if (categoryId === "finishes") return "Selected finish material and installation by the installer network exactly as described for the vessel surface.";
+  if (categoryId === "liners") return "Selected liner print, border scope and installation by the installer network exactly as described.";
+  return "Delivery, installation by the Wonderlands installer network and the product exactly as described — one contract, one platform.";
 };
 
 const standardFeatureLinesFor = (categoryId: string, notes: string[] = []) => {
@@ -133,18 +133,18 @@ const standardFeatureLinesFor = (categoryId: string, notes: string[] = []) => {
     return [...clean, "Net paved area measured from the drawing board", "Concrete or crushed-stone base priced from deck area"];
   }
   if (categoryId === "artificial-grass") {
-    return [...clean, "Net turf area measured from the drawing board", "Drainage base and seam direction", "Installed edging and infill scope"];
+    return [...clean, "Net turf area measured from the drawing board", "Drainage base and seam direction", "Edging and infill scope, installed by the installer network"];
   }
   if (categoryId === "finishes") {
-    return [...clean, "Surface sample selected against coping and waterline", "Installed interior finish scope"];
+    return [...clean, "Surface sample selected against coping and waterline", "Interior finish scope, installed by the installer network"];
   }
   if (categoryId === "liners") {
-    return [...clean, "Selected liner field print", "Waterline border detail", "Measured installation scope"];
+    return [...clean, "Selected liner field print", "Waterline border detail", "Measured installation scope by the installer network"];
   }
   if (["pools", "concrete-pools", "spas", "tanning-ledges"].includes(categoryId)) {
     return [...clean, "Permit drawings", "Warranty registration"];
   }
-  return clean.length ? clean : ["Field measurement", "Configured installation", "Warranty registration"];
+  return clean.length ? clean : ["Field measurement", "Configured installation by the installer network", "Warranty registration"];
 };
 
 const PaversWorkMessage: React.FC<{ entryName: string }> = ({ entryName }) => (
@@ -285,9 +285,9 @@ const FALLBACK_EXTRA =
   "Specification happens on site: measurements, levels, access and the way you intend to use the space. From there the drawing, the permit set and the price are produced together, so what you approve is what is built — no allowances, no revisions at invoice time.";
 
 const FALLBACK_STORY = {
-  lede: "Drawn to the property, priced as one contract, and designed by Wonderlands World.",
-  body: "Every element in this catalogue is specified on a site visit, engineered where code requires it, and set by the same team that quoted it. Nothing is subcontracted away from the drawing you approve.",
-  craft: "Surveyed, permitted, installed and tested in-house.",
+  lede: "Drawn to the property, shown as one approximate investment, and designed by Wonderlands World.",
+  body: "Every element in this catalogue is specified on a site visit, engineered where code requires it, and carried out by the Wonderlands installer network. One platform, one drawing, one installer network.",
+  craft: "Surveyed, permitted, installed by the installer network and tested.",
   care: "Warranty registered on completion; one number to call.",
 };
 
@@ -863,20 +863,20 @@ export const useProductBookPages = ({
   const rich = gallery.length > 1;
 
   /**
-   * Stat labels read differently by discipline: a built vessel is a turn-key
+   * Stat labels read differently by discipline: a built vessel is an approximate
    * investment with dimensions, while a surface (finish, liner, paver, turf) is
    * quoted by area and described by its collection — never by pool dimensions.
    */
   const SURFACE_CATS = new Set(["finishes", "liners", "pavers", "artificial-grass"]);
   const isSurface = SURFACE_CATS.has(category.id);
-  const priceLabel = isSurface ? "Quoted by area" : "Turnkey investment";
+  const priceLabel = isSurface ? "Quoted by area" : "Approximate investment";
   const metaLabel = isSurface ? "Collection" : "Dimensions";
   /** Three headline figures, phrased for the discipline of this book. */
   const headlineStats = useMemo(
     () => [
       { value: price, label: priceLabel },
       { value: metaBits[0] ?? category.label, label: metaLabel },
-      { value: "Florida", label: "Engineered & installed" },
+      { value: "Florida", label: "Engineered & installed by the installer network" },
     ],
     [price, priceLabel, metaBits[0], metaLabel, category.label],
   );
@@ -1243,7 +1243,7 @@ export const useProductBookPages = ({
               ))}
             </div>
             <p className="mt-3 border-t border-border/50 pt-3 text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-              Photographed on completed Wonderlands installations
+              Photographed on completed installer-network projects
             </p>
           </div>
         ),
@@ -1377,7 +1377,7 @@ export const useProductBookPages = ({
           render: () => (
             <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-9 text-center">
               <Eyebrow>Delivery</Eyebrow>
-              <p className="font-serif text-xl font-light leading-snug">Built turn-key</p>
+              <p className="font-serif text-xl font-light leading-snug">Designed on the platform</p>
               <div className="h-px w-14 bg-border" />
               <p className="max-w-[16rem] text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                 Scope and pipeline overleaf
@@ -1461,7 +1461,7 @@ export const useProductBookPages = ({
             <p className="font-serif text-xl font-light leading-snug">{entry.name}</p>
             <div className="h-px w-14 bg-border" />
             <p className="max-w-[16rem] text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-              Designed, built and warrantied in-house
+              Designed on the platform, installed by the installer network, warrantied
             </p>
           </div>
         ),

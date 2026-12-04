@@ -101,7 +101,7 @@ const SolarQuoteSection = ({ editable, inputs, onInputs, lines, onLines }: Props
 
       {lines.length > 0 && (
         <div className="grid grid-cols-3 gap-2 text-sm pt-1">
-          <div><p className="text-xs text-gray-600">Installed price</p><p className="font-bold">{money(total)}</p></div>
+          <div><p className="text-xs text-gray-600">Approximate investment</p><p className="font-bold">{money(total)}</p></div>
           <div><p className="text-xs text-gray-600">Est. federal credit (30%)</p><p className="font-bold">−{money(credit)}</p></div>
           <div><p className="text-xs text-gray-600">Est. net cost</p><p className="font-bold">{money(total - credit)}</p></div>
         </div>

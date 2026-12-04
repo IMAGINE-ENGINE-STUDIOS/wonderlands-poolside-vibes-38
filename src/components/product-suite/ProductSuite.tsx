@@ -538,7 +538,7 @@ const ProductSuite: React.FC<ProductSuiteProps> = ({
               ) : null}
 
               <p className="mt-4 text-[9px] leading-relaxed text-muted-foreground">
-                All prices include delivery, installation and the product as described.
+                Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network.
               </p>
             </div>
           </div>

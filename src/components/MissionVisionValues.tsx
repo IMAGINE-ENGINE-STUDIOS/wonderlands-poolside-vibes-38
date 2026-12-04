@@ -11,12 +11,12 @@ const ITEMS = [
   {
     image: lifesaverCoral,
     title: "Our Vision",
-    text: "To be Florida's most loved pool builder — redefining outdoor living with bold design, craftsmanship and joy.",
+    text: "To be Florida's most loved outdoor design platform — redefining outdoor living with bold design, craftsmanship and joy.",
   },
   {
     image: lifesaverYellow,
     title: "Our Values",
-    text: "Quality without compromise, transparent pricing, and a playful spirit in everything we build for our clients.",
+    text: "Quality without compromise, transparent pricing, and a playful spirit in everything we design for our clients.",
   },
 ];
 

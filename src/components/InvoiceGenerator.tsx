@@ -125,7 +125,7 @@ const InvoiceGenerator = ({ isOpen, onClose, quotationId, onCreated }: InvoiceGe
         const totalQuote: number = Number(data.total_quote_amount) || 0;
         const items: LineItem[] = [];
         if (data.pool_model) {
-          items.push({ id: "pool", description: `${data.pool_model} Pool Installation`, quantity: 1, rate: poolPrice, amount: poolPrice });
+          items.push({ id: "pool", description: `${data.pool_model} Pool — installation by the installer network`, quantity: 1, rate: poolPrice, amount: poolPrice });
         }
         priced.forEach((o, i) => items.push({ id: `option-${i}`, description: o.name, quantity: 1, rate: o.price, amount: o.price }));
 
@@ -135,7 +135,7 @@ const InvoiceGenerator = ({ isOpen, onClose, quotationId, onCreated }: InvoiceGe
         let discount = 0;
         if (totalQuote > itemsSum + 0.5) {
           const diff = Math.round((totalQuote - itemsSum) * 100) / 100;
-          items.push({ id: "scope", description: itemsSum ? "Installation, deck & added features" : `${data.pool_model || "Project"} — complete scope per quote`, quantity: 1, rate: diff, amount: diff });
+          items.push({ id: "scope", description: itemsSum ? "Installation by the installer network, deck & added features" : `${data.pool_model || "Project"} — complete scope per quote`, quantity: 1, rate: diff, amount: diff });
         } else if (itemsSum > totalQuote && totalQuote > 0) {
           discount = itemsSum - totalQuote;
         }

@@ -169,7 +169,7 @@ const QuoteCalculators: React.FC<Props> = ({
 
 
       <p className="text-center text-[8px] uppercase tracking-[0.35em] text-muted-foreground">
-        All prices include delivery, installation and the product as described
+        Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network
       </p>
 
       {full && (

@@ -40,9 +40,9 @@ export interface MilanOfferConfig {
 export const MILAN_DEFAULTS: MilanOfferConfig = {
   price: '$59,999',
   headline: 'The Milan Collection',
-  subheadline: 'Turnkey luxury pool, deck and lighting — installed.',
+  subheadline: 'Luxury pool, deck and lighting — designed on the Wonderlands platform.',
   bodyCopy:
-    'A complete outdoor transformation designed by our studio and delivered by our own crews: fiberglass shell, engineered deck, waterline finish, LED lighting, full equipment set, a Salem 2 person barrel sauna and an outdoor fireplace. One price, one team, one season.',
+    'A complete outdoor transformation designed on the Wonderlands platform and carried out through the Wonderlands installer network: fiberglass shell, engineered deck, waterline finish, LED lighting, full equipment set, a Salem 2 person barrel sauna and an outdoor fireplace. One approximate investment, one platform, one season.',
   includes: [
     'Premium fiberglass pool shell',
     'Engineered paver or concrete deck',
@@ -72,7 +72,7 @@ const waLink = (cfg: MilanOfferConfig) =>
   )}`;
 
 export function buildMilanOfferSubject(cfg: MilanOfferConfig) {
-  return `{{first_name}}, the ${cfg.headline} — ${cfg.price} turnkey`;
+  return `{{first_name}}, the ${cfg.headline} — approximate investment ${cfg.price}`;
 }
 
 export function buildMilanOfferHtml(cfg: MilanOfferConfig): string {
@@ -124,7 +124,7 @@ export function buildMilanOfferHtml(cfg: MilanOfferConfig): string {
     <h1 class="wl-h1" style="margin:14px 0 6px;font:400 38px/1.08 Georgia,'Times New Roman',serif;color:#0f172a;">${esc(cfg.headline)}</h1>
     <p style="margin:0 0 18px;font:400 15px/1.6 Georgia,serif;color:#6b6862;">${esc(cfg.subheadline)}</p>
     <div class="wl-price" style="font:400 46px/1 Georgia,serif;color:#0891b2;">${esc(cfg.price)}</div>
-    <div style="font:400 10px/1 Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9a9790;margin-top:8px;">Turnkey · Installed · All permits included</div>
+    <div style="font:400 10px/1 Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9a9790;margin-top:8px;">Designed on the platform · Installed by the installer network · All permits included</div>
   </td></tr>
 
   <tr><td class="wl-pad" style="padding:20px 38px 0;">

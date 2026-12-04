@@ -318,7 +318,7 @@ const QuoteStudioConfigurator: React.FC<Props> = ({
               {preview?.label || entry.name}
             </p>
             <p className="text-[9px] uppercase tracking-[0.28em] text-muted-foreground">
-              {formatEntryPrice(entry) || "Priced to drawing"}
+              {formatEntryPrice(entry) || "Approximate investment, as drawn"}
             </p>
           </div>
         </div>
@@ -525,7 +525,7 @@ const QuoteStudioConfigurator: React.FC<Props> = ({
       {/* Actions */}
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-4">
         <p className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-          All prices include delivery, installation and the product as described
+          Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network
         </p>
         <div className="flex flex-wrap gap-2">
           <button

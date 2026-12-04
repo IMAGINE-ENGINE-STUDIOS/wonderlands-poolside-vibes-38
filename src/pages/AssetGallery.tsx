@@ -71,7 +71,7 @@ const AssetGallery: React.FC = () => {
         />
 
         <p className="mt-5 text-center text-[9px] uppercase tracking-[0.35em] text-muted-foreground">
-          All prices include delivery, installation and the product as described.
+          Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network.
         </p>
       </div>
     </main>

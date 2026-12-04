@@ -564,8 +564,7 @@ export const FlipBoardCost: React.FC<{ categoryId: string }> = ({ categoryId }) 
 
       {!priceHidden && (
         <p className="mt-3 border-t border-border/50 pt-3 text-[9px] leading-relaxed text-muted-foreground">
-          All prices include delivery, installation and the product as described. Final figures are confirmed on the
-          survey visit.
+          Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network on the survey visit.
           {takeoff.doors > 0 ? ` ${takeoff.doors} self-latching door(s) taken off the drawing.` : ""}
         </p>
       )}
@@ -880,7 +879,7 @@ export const FlipBoardCalculators: React.FC<{ categoryId: string; bare?: boolean
 
       {!bare && board.kind !== "solar" && (
         <p className="mt-3 border-t border-border/50 pt-3 text-[9px] leading-relaxed text-muted-foreground">
-          Figures update live with the drawing. All prices include delivery, installation and the product as described.
+          Figures update live with the drawing. Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network.
         </p>
       )}
     </div>

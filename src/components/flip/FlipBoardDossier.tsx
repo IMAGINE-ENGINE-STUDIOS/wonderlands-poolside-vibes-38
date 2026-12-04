@@ -80,7 +80,7 @@ export const FlipBoardDossier: React.FC<{
                 ? "Proposal follows the survey"
                 : areaSqFt > 0
                   ? `${areaSqFt.toLocaleString()} sq ft${runFt > 0 ? ` · ${runFt.toLocaleString()} lf` : ""}${
-                      perSqFt > 0 ? ` · ${money(perSqFt)}/sq ft installed` : ""
+                      perSqFt > 0 ? ` · ${money(perSqFt)}/sq ft` : ""
                     }`
                   : "Draw the plan above — each square is one foot"}
             </p>
@@ -176,8 +176,7 @@ export const FlipBoardDossier: React.FC<{
 
             {!priceHidden && (
               <p className="text-[9px] leading-relaxed text-muted-foreground">
-                All prices include delivery, installation and the product as described. Final figures
-                are confirmed on the survey visit.
+                Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network on the survey visit.
                 {takeoff.doors > 0 ? ` ${takeoff.doors} self-latching door(s) taken off the drawing.` : ""}
               </p>
             )}
@@ -227,7 +226,7 @@ export const FlipBoardDossier: React.FC<{
               ))}
             </ol>
             <p className="mt-3 flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.28em] text-muted-foreground">
-              Turn-key, one contract <ChevronRight className="h-3 w-3" />
+              One platform, one contract <ChevronRight className="h-3 w-3" />
             </p>
           </div>
         )}

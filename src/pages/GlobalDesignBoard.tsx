@@ -290,7 +290,7 @@ const GlobalDesignBoard: React.FC = () => {
               {enabled.length} trade{enabled.length === 1 ? "" : "s"} in scope
             </span>
             <span className="text-[9px] uppercase tracking-[0.28em] text-foreground">
-              {money(projectTotal)} installed
+              {money(projectTotal)} as drawn
             </span>
             <button type="button" onClick={openBlueprint} className="bg-primary">
               Load into blueprint mode <ArrowRight className="ml-1.5 inline h-3.5 w-3.5" />
@@ -381,7 +381,7 @@ const GlobalDesignBoard: React.FC = () => {
             <p className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground">Project total</p>
             <p className="mt-1 font-serif text-4xl font-light tracking-tight">{money(projectTotal)}</p>
             <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-              Turn-key, installed at the address. Solar is quoted separately after the roof survey.
+              Designed on the platform for the address. Solar is quoted separately after the roof survey.
             </p>
             <div className="mt-3 space-y-1">
               {TRADES.filter((t) => enabled.includes(t.id) && t.id !== "solar").map((t) => (

@@ -266,7 +266,7 @@ const GrassConfigurator: React.FC<Props> = ({ initialGrassName, onTotalChange })
               <div className="rounded-xl border border-white/50 bg-white/70 p-4 backdrop-blur-xl">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-muted-foreground">Turnkey Investment</p>
+                    <p className="text-xs uppercase tracking-widest text-muted-foreground">Approximate Investment</p>
                   </div>
                   <div className="text-right text-xs text-muted-foreground">
                     <p className="flex items-center justify-end gap-1">

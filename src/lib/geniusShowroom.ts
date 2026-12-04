@@ -98,7 +98,7 @@ export function resolveShowroomRequest(text: string): ShowroomResolution {
     return {
       handled: true,
       reply: product
-        ? `Opening the quote tool on ${product.name}${money(product.price) ? ` at ${money(product.price)} turn-key` : ''}. Give me your name and email and everything in your selection prints as one itemized quote.`
+        ? `Opening the quote tool on ${product.name}${money(product.price) ? ` at an approximate investment of ${money(product.price)}` : ''}. Give me your name and email and everything in your selection prints as one itemized quote.`
         : 'Opening the quote tool. Your name and email, then everything in your selection prints as one itemized quote.',
       actions: showroomChips([{ label: 'My selection', type: 'branch', payload: "What's in my selection?" }]),
     };
@@ -143,7 +143,7 @@ export function resolveShowroomRequest(text: string): ShowroomResolution {
     const pipeline = getProjectPipeline(/spa/.test(t) ? 'spas' : /ledge/.test(t) ? 'tanning-ledges' : 'pools');
     return {
       handled: true,
-      reply: `Every build is turn-key: ${TURNKEY_SCOPE.slice(0, 7).map((s) => s.label.toLowerCase()).join(', ')} — plus one project manager through handover.${
+      reply: `Every design is complete: ${TURNKEY_SCOPE.slice(0, 7).map((s) => s.label.toLowerCase()).join(', ')} — plus one project coordinator through completion.${
         pipeline ? ` The build itself runs in ${pipeline.steps.length} managed steps, starting with ${pipeline.steps[0].title.toLowerCase()}.` : ''
       } Selections like finish, coping, deck and heating are priced as you configure them.`,
       actions: showroomChips(),
@@ -177,7 +177,7 @@ export function resolveShowroomRequest(text: string): ShowroomResolution {
     focus(findShowroomWidget('home-sections')!);
     return {
       handled: true,
-      reply: `${section.label} is loaded below — every model with its turn-key price. Say a name and I will explain it in full.`,
+      reply: `${section.label} is loaded below — every model with its approximate investment figure. Say a name and I will explain it in full.`,
       actions: showroomChips(),
     };
   }

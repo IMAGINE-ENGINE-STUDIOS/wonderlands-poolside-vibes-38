@@ -1240,7 +1240,7 @@ Use 2 hashtags max when promo present`;
         const baseTemplates = [
           `${hook} ${topic} — ${brandSnippet.slice(0,60)}. ${tone.toLowerCase()} energy, built for ${goal.toLowerCase()}. ${kw} at its core. ${tag1} ${tag2}${cta}`,
           `${hook} ${topic.toUpperCase()}\n\n${brandSnippet}. Voice: ${tonesStr}. We obsessed over ${kw} so you don't have to. This one hits different.\n\n${tag1} ${tag2} ${hashtagPool[0]}${cta}`,
-          `We don't chase trends. We build ${kw}.\n\n${topic} dropping with ${tone.toLowerCase()} execution. ${brandSnippet.slice(0,80)}\n\nGoal: ${goal.toLowerCase()}. Tap in. ${tag1} ${tag2}`,
+          `We don't chase trends. We design ${kw}.\n\n${topic} dropping with ${tone.toLowerCase()} execution. ${brandSnippet.slice(0,80)}\n\nGoal: ${goal.toLowerCase()}. Tap in. ${tag1} ${tag2}`,
           `${hook} Our ${topic} workflow is live. Minimal, bold, engineered for creators who ship daily.\n\n${kw} • ${tone} • ${goal}\n\n${tag1} ${tag2} ${tag1}`,
           `Real talk: ${topic} isn't content, it's culture. ${brandSnippet.slice(0,70)}\n\nCrafted with ${tonesStr} tone. ${kw} first.\n\n${tag1} ${tag2}${cta}`
         ];

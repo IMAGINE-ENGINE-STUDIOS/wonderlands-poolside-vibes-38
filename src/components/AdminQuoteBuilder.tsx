@@ -114,7 +114,7 @@ const includedItemsFor = (discipline: string, productType: string): string[] => 
       "Interior LED lighting",
       "Ergonomic benches",
       "Ventilation system",
-      "Delivery, permits & professional installation",
+      "Delivery, permits & installation by the Wonderlands installer network",
     ];
   }
   return ["LED lights", "Pentair pool equipment", "Salt system", "FREE Finish of choice (included in pool price - promotional offer)"];

@@ -292,8 +292,7 @@ export const FlipProjectDossier: React.FC<{
 
             {projectTotal > 0 && (
               <p className="text-[9px] leading-relaxed text-muted-foreground">
-                All prices include delivery, installation and the product as described, turn-key at the address.
-                Solar is proposed separately after the roof survey. Final figures are confirmed on the survey visit.
+                Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network. Solar is proposed separately after the roof survey. Final figures are confirmed on the survey visit.
               </p>
             )}
           </div>

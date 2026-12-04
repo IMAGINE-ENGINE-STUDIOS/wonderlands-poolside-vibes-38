@@ -206,7 +206,7 @@ const includedLinesForCategory = (id: string): [string, string][] =>
   CATEGORY_INCLUDED_LINES[id] ?? [
     ["Measurement", "Site conditions and dimensions confirmed before ordering"],
     ["Specification", "Product, options and installation scope documented as selected"],
-    ["Installation", "Crew, access and material handling coordinated by Wonderlands World"],
+    ["Installation", "Crew, access and material handling coordinated through the Wonderlands platform"],
     ["Completion", "Installed work reviewed and warranty documents organized"],
     ["Handover", "Care notes and next steps explained at completion"],
   ];
@@ -281,8 +281,8 @@ const ServiceMemoir: React.FC<{ discipline?: string }> = ({ discipline }) => (
 
     <p className="mt-5 max-w-md text-[11.5px] leading-[1.85] text-muted-foreground">
       Every Wonderlands project begins the same way: someone stands in their own backyard and imagines
-      something better. Our work is to make that picture real — drawn to the inch, priced to the dollar,
-      and built by our own crews. One contract, one accountable house, no chain of strangers.
+      something better. Our work is to make that picture real — drawn to the inch, shown as one approximate investment,
+      and carried out by the Wonderlands installer network. One platform, one accountable house, no chain of strangers.
     </p>
     <p className="mt-3 max-w-md text-[11.5px] leading-[1.85] text-muted-foreground">
       {discipline
@@ -308,7 +308,7 @@ const ServiceMemoir: React.FC<{ discipline?: string }> = ({ discipline }) => (
     <div className="mt-auto pt-5">
       <p className="font-serif text-lg font-light italic">Wonderlands World</p>
       <p className="mt-1 text-[8px] uppercase tracking-[0.35em] text-muted-foreground">
-        Designed, engineered and installed in Florida
+        Designed and engineered in Florida, installed by the installer network
       </p>
     </div>
   </div>
@@ -376,7 +376,7 @@ Leaf.displayName = "Leaf";
 type Page = { key: string; render: () => React.ReactNode; tone?: "paper" | "cover" };
 
 /** Set small in the foot margin of any leaf that quotes a figure. */
-const PRICE_NOTE = "All prices include delivery and the product as described.";
+const PRICE_NOTE = "Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network.";
 const PRICED_LEAF = /price|product|option|feature|estimate|board|dossier|model/i;
 
 type Anchors = { index: number; features: number; code: number; gallery: number; estimate: number };
@@ -1609,7 +1609,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
             </ul>
             <div className="mt-auto border-t border-border/50 pt-3">
               <p className="text-[10px] leading-relaxed text-muted-foreground">
-                All prices include delivery, installation and the product as described.
+                Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network.
               </p>
             </div>
 
@@ -1668,7 +1668,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
                 ))}
               </ul>
               <p className="mt-3 border-t border-border/50 pt-3 text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-                Installed figures — no financing shown
+                Investment figures — no financing shown
               </p>
             </div>
           ),
@@ -1775,7 +1775,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
                 ))}
               </ul>
               <p className="mt-4 border-t border-border/50 pt-3 text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-                {portrait ? "Tap a line to see it" : "Pose the mouse on a line to see it"} — configured, priced, installed
+                {portrait ? "Tap a line to see it" : "Pose the mouse on a line to see it"} — configured, designed, installed by the installer network
               </p>
             </div>
           ),
@@ -1796,8 +1796,8 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
             Your {category.label} figure
           </h3>
           <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
-            Draw the property, choose the model and the option chapters, and the studio returns a complete turnkey
-            figure — permit drawings, installation and warranty included.
+            Draw the property, choose the model and the option chapters, and the studio returns a complete approximate investment
+            figure — permit drawings, installation by the installer network and warranty included.
           </p>
           <div className="mt-6 grid gap-2">
             {[

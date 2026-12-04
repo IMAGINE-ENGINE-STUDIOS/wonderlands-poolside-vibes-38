@@ -346,7 +346,7 @@ export interface EnclosureElement {
 export type EnclosureCostCategory =
   | 'Materials'
   | 'Delivery & Freight'
-  | 'Installation Labor'
+  | 'Installation by the installer network'
   | 'General Conditions'
   | 'Drawings & Permits'
   | 'Contingency';
@@ -458,9 +458,9 @@ export function estimateEnclosure(config: EnclosureConfigState) {
   const laborRate = M.laborPerSqFt * heightFactor;
   const structureLabor = framedArea * laborRate;
   if (area > 0) {
-    push('Installation Labor', 'Frame & screen installation crew', `${framedArea.toLocaleString()} sq ft x $${laborRate.toFixed(2)}/sq ft (burdened)`, structureLabor);
-    push('Installation Labor', 'Door hanging & hardware adjustment', `${doorCount} door(s)`, doorLabor);
-    push('Installation Labor', 'Add-on installation labor', addOnAmounts.map(a => a.label).join(', ') || 'None', addOnLabor);
+    push('Installation by the installer network', 'Frame & screen installation by the Wonderlands installer network', `${framedArea.toLocaleString()} sq ft x $${laborRate.toFixed(2)}/sq ft (burdened)`, structureLabor);
+    push('Installation by the installer network', 'Door hanging & hardware adjustment', `${doorCount} door(s)`, doorLabor);
+    push('Installation by the installer network', 'Add-on installation by the Wonderlands installer network', addOnAmounts.map(a => a.label).join(', ') || 'None', addOnLabor);
   }
   const laborSubtotal = structureLabor + doorLabor + addOnLabor;
 
@@ -506,16 +506,16 @@ export function estimateEnclosure(config: EnclosureConfigState) {
   const scope: { label: string; detail: string; cost: number }[] = [];
   if (area > 0) {
     scope.push({
-      label: `${type.label} — engineered structure installed`,
+      label: `${type.label} — engineered structure, installed by the installer network`,
       detail: `${area.toLocaleString()} sq ft footprint / ${framedArea.toLocaleString()} sq ft framed — ${extrusion.label}`,
       cost: frameCost + partsCost + structureLabor + framedArea * M.deliveryPerSqFt + M.deliveryFlat + (twoStory ? M.craneTwoStory : 0),
     });
     scope.push({
       label: `Screen system — ${screen.brand} ${screen.label}`,
-      detail: `${screenedArea.toLocaleString()} sq ft screened, spline installed${screen.warrantyYears ? `, ${screen.warrantyYears}-yr fabric warranty` : ''}`,
+      detail: `${screenedArea.toLocaleString()} sq ft screened, spline installed by the installer network${screen.warrantyYears ? `, ${screen.warrantyYears}-yr fabric warranty` : ''}`,
       cost: screenCost,
     });
-    if (roofPanCost > 0) scope.push({ label: `Roof — ${roof.label}`, detail: `${roofArea.toLocaleString()} sq ft panel supplied & installed`, cost: roofPanCost });
+    if (roofPanCost > 0) scope.push({ label: `Roof — ${roof.label}`, detail: `${roofArea.toLocaleString()} sq ft panel supplied & installed by the installer network`, cost: roofPanCost });
     if (doorCount > 0) scope.push({ label: 'Doors & barrier hardware', detail: `${doorCount} door(s), ${selfLatchingDoorCount} factory self-latching`, cost: doorMaterial + doorLabor });
     if (addOnTotal > 0) scope.push({ label: 'Selected add-ons', detail: addOnAmounts.map(a => a.label).join(', '), cost: addOnMaterial + addOnLabor });
     scope.push({ label: 'Engineering, drawings & permits', detail: sealedRequired ? 'Sealed P.E. package, permit fees, inspections' : 'Engineered plan set, permit fees, inspections', cost: engineering + permitFees + M.nocAndInspections + M.planRunner });
@@ -541,7 +541,7 @@ export function estimateEnclosure(config: EnclosureConfigState) {
     elements.push({
       key: 'structure',
       kind: 'structure',
-      label: `${type.label} — engineered structure installed`,
+      label: `${type.label} — engineered structure, installed by the installer network`,
       detail: `${area.toLocaleString()} sq ft footprint / ${framedArea.toLocaleString()} sq ft framed surface, ${config.roofPitch} pitch`,
       amount: mk(frameCost - extrusionUpgradeCost + partsCost + structureLabor + framedArea * M.deliveryPerSqFt + M.deliveryFlat + (twoStory ? M.craneTwoStory : 0)),
       optionId: type.id,
@@ -572,7 +572,7 @@ export function estimateEnclosure(config: EnclosureConfigState) {
       key: 'roof',
       kind: 'roof',
       label: `Roof assembly — ${roof.label}`,
-      detail: roofPanCost > 0 ? `${roofArea.toLocaleString()} sq ft engineered panel supplied & installed` : `${roofArea.toLocaleString()} sq ft screened roof`,
+      detail: roofPanCost > 0 ? `${roofArea.toLocaleString()} sq ft engineered panel supplied & installed by the installer network` : `${roofArea.toLocaleString()} sq ft screened roof`,
       amount: mk(roofPanCost),
       optionId: roof.id,
       options: ENCLOSURE_ROOFS.map(r => ({ id: r.id, label: r.label })),

@@ -110,8 +110,8 @@ export const CustomerProjectSummary: React.FC<Props> = ({ categoryId, product })
       const named = selections.slice(0, 3).map((e) => e.selectedOption || e.name);
       parts.push(`You selected ${named.join(", ")}${selections.length > 3 ? ", and more" : ""}.`);
     }
-    if (investment > 0) parts.push(`Everything is turn-key, delivered and installed, at ${money(investment)}.`);
-    parts.push("Payment follows twenty, thirty-five, forty and ten percent as the work completes.");
+    if (investment > 0) parts.push(`Everything is designed on the Wonderlands platform and carried out through the Wonderlands installer network, at an approximate investment of ${money(investment)}.`);
+    parts.push("Payment follows twenty, thirty, forty and ten percent as the work completes.");
     parts.push("Would you like to ask me a question, book an appointment, or visit the office?");
     return parts.join(" ");
   }, [product, cartItems.length, poolSqFt, areaSqFt, runFt, selections, investment]);
@@ -158,7 +158,7 @@ export const CustomerProjectSummary: React.FC<Props> = ({ categoryId, product })
   if (areaSqFt > poolSqFt)
     figures.push({ label: "Deck & hardscape", value: `${(areaSqFt - poolSqFt).toLocaleString()} sq ft` });
   if (runFt > 0) figures.push({ label: "Barrier", value: `${runFt.toLocaleString()} linear ft` });
-  if (drawnTotal > 0) figures.push({ label: "Priced as drawn", value: money(drawnTotal) });
+  if (drawnTotal > 0) figures.push({ label: "Approximate investment, as drawn", value: money(drawnTotal) });
 
   /**
    * One money line per main product (pool, sauna, cold plunge, fence...) instead of
@@ -177,7 +177,7 @@ export const CustomerProjectSummary: React.FC<Props> = ({ categoryId, product })
     figures.push({ label: `${product?.category ?? "Piece"} — ${product?.name} (not yet added)`, value: money(pendingPiece) });
 
   if (investment > 0) {
-    figures.push({ label: "Project investment — turn-key", value: money(investment) });
+    figures.push({ label: "Approximate investment", value: money(investment) });
     /* Figures that actually help the decision rather than repeating the total. */
     figures.push({ label: "Due at signing (20%)", value: money(investment * 0.2) });
     if (areaSqFt > 0)

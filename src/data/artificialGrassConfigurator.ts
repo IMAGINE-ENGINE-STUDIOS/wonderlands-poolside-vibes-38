@@ -1,7 +1,7 @@
 /**
  * Artificial turf project cost model (Florida market, general-contractor view).
  *
- * Customer sees a turnkey investment number only. The contractor/developer view
+ * Customer sees an approximate investment figure only. The contractor/developer view
  * (passcode protected) exposes material + labor cost, overhead, contingency and
  * the developer profit applied over the whole project.
  */
@@ -203,7 +203,7 @@ export interface GrassEstimate {
   areaSqFt: number;
   perimeterFt: number;
   lines: GrassLine[];
-  /** Turnkey price shown to the customer */
+  /** Approximate investment figure shown to the customer */
   customerTotal: number;
   /** Direct cost before loading */
   directCost: number;
@@ -282,7 +282,7 @@ export function computeGrassEstimate(
       cost: perimeterFt * edging.cost,
     });
     lines.push({
-      label: 'Installation Labor',
+      label: 'Installation by the installer network',
       detail: `${Math.round(areaSqFt).toLocaleString()} sq ft @ $${GRASS_LABOR.installPerSqFt.retail}/sq ft`,
       retail: areaSqFt * GRASS_LABOR.installPerSqFt.retail,
       cost: areaSqFt * GRASS_LABOR.installPerSqFt.cost,

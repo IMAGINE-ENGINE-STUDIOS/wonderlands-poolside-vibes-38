@@ -48,7 +48,7 @@ export const resolveDiscipline = ({ pool, customProduct, extras }: Ctx): Discipl
   return "general";
 };
 
-const STD = "Design, permitting and installation are included unless the project scope is modified.";
+const STD = "Design and permitting are included unless the project scope is modified. Installation is carried out through the Wonderlands installer network.";
 
 export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, DisciplineConfig> = {
   solar: {
@@ -69,13 +69,13 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
       { label: "Panel product", term: "Per manufacturer (25 years typical)", note: "Defects in cells, frame and junction box." },
       { label: "Inverter & electronics", term: "10 years", note: "Manufacturer coverage; extendable where offered." },
       { label: "Battery storage", term: "10 years", note: "Applies only when a battery is on this quote." },
-      { label: "Roof penetrations & workmanship", term: "10 years", note: "Flashed, sealed attachments installed by Wonderlands." },
+      { label: "Roof penetrations & workmanship", term: "10 years", note: "Flashed, sealed attachments installed by the Wonderlands installer network." },
     ],
-    disclaimer: "Incentive figures are estimates; the federal credit depends on your tax situation. Final price is confirmed after the site survey.",
+    disclaimer: "Incentive figures are estimates; the federal credit depends on your tax situation. The final investment figure is confirmed after the site survey.",
   },
   sauna: {
     title: "SAUNA QUOTATION",
-    subtitle: "Handcrafted Wellness, Delivered & Installed",
+    subtitle: "Handcrafted Wellness, Delivered & Installed by the installer network",
     includesTitle: "EVERY SAUNA INCLUDES",
     includes: [
       "Kiln-dried wood construction & stainless hardware",
@@ -83,7 +83,7 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
       "Interior lighting and ergonomic benches",
       "Ventilation system",
       "Electrical connection and first-fire test",
-      "Delivery, permits & professional installation",
+      "Delivery, permits & installation by the Wonderlands installer network",
     ],
     warranties: [
       { label: "Sauna room", term: "Per manufacturer (limited lifetime on Almost Heaven rooms)", note: "Wood structure against manufacturing defects." },
@@ -94,10 +94,10 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
   },
   kitchen: {
     title: "OUTDOOR KITCHEN QUOTATION",
-    subtitle: "Built, Delivered & Installed in Florida",
+    subtitle: "Delivered & Installed in Florida by the installer network",
     includesTitle: "EVERY OUTDOOR KITCHEN INCLUDES",
     includes: [
-      "Every piece priced on its own line, with delivery and installation included in each price",
+      "Every piece shown on its own line, with delivery and installation by the Wonderlands installer network included in each approximate investment figure",
       "The stone body or cabinetry, the countertop and the backsplash as itemized",
       "Plumbing and electrical work by licensed trades where the quote carries them",
       "Expedited permits where the quote carries them",
@@ -113,7 +113,7 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
   },
   enclosure: {
     title: "SCREEN ENCLOSURE QUOTATION",
-    subtitle: "Engineered, Permitted & Installed in Florida",
+    subtitle: "Engineered, Permitted & Installed in Florida by the installer network",
     includesTitle: "EVERY ENCLOSURE INCLUDES",
     includes: [
       "Engineering and sealed drawings to the Florida Building Code",
@@ -121,7 +121,7 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
       "Extruded aluminum frame, screen and stainless fasteners",
       "Gutters and downspouts where specified",
       "Self-closing, self-latching doors where a pool barrier is required",
-      "Delivery and professional installation",
+      "Delivery and installation by the Wonderlands installer network",
     ],
     warranties: [
       { label: "Aluminum structure", term: "10 years", note: "Frame and connections against structural defects." },
@@ -132,14 +132,14 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
   },
   fencing: {
     title: "FENCING QUOTATION",
-    subtitle: "Aluminum Fencing, Measured & Installed",
+    subtitle: "Aluminum Fencing, Measured & Installed by the installer network",
     includesTitle: "EVERY FENCE INCLUDES",
     includes: [
       "Site measurement and layout",
       "Powder-coated aluminum panels, posts and hardware",
       "Concrete-set or core-drilled posts",
       "Self-closing, self-latching gates where a pool barrier is required",
-      "Permit (where required) and professional installation",
+      "Permit (where required) and installation by the Wonderlands installer network",
     ],
     warranties: [
       { label: "Powder-coat finish & aluminum", term: "Per manufacturer (limited lifetime typical)", note: "Against cracking, peeling and corrosion." },
@@ -157,7 +157,7 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
       "Gate panels, posts and hardware",
       "Operator, safety sensors and controls where selected",
       "Electrical connection where selected",
-      "Professional installation and setup",
+      "Installation and setup by the Wonderlands installer network",
     ],
     warranties: [
       { label: "Gate structure & finish", term: "Per manufacturer" },
@@ -175,7 +175,7 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
       "Cover fabric, tracks and drive mechanism",
       "Keyed operating switch",
       "Lid or housing as specified",
-      "Professional installation and owner walk-through",
+      "Installation by the Wonderlands installer network and owner walk-through",
     ],
     warranties: [
       { label: "Drive mechanism", term: "Per manufacturer (typically 5 years)" },
@@ -205,13 +205,13 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
   turf: {
     title: "ARTIFICIAL TURF QUOTATION",
     subtitle: "Year-Round Green, No Mowing",
-    includesTitle: "EVERY TURF INSTALL INCLUDES",
+    includesTitle: "EVERY TURF PROJECT INCLUDES",
     includes: [
       "Removal of existing grass",
       "Compacted base and weed barrier",
       "Turf in the selected style",
       "Seaming, nailing and infill",
-      "Professional installation and clean-up",
+      "Installation by the Wonderlands installer network and clean-up",
     ],
     warranties: [
       { label: "Turf (UV & fibre)", term: "Per manufacturer (typically 8–15 years)" },
@@ -228,7 +228,7 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
       "Measurement and custom-fit liner",
       "Floor and wall preparation",
       "New gaskets and faceplates",
-      "Installation and refill start-up",
+      "Installation by the Wonderlands installer network and refill start-up",
     ],
     warranties: [
       { label: "Liner", term: "Per manufacturer (pro-rated)" },
@@ -255,7 +255,7 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
   landscaping: {
     title: "LANDSCAPING QUOTATION",
     subtitle: "Planting Plan, Beds & Irrigation",
-    includesTitle: "EVERY LANDSCAPING INSTALL INCLUDES",
+    includesTitle: "EVERY LANDSCAPING PROJECT INCLUDES",
     includes: [
       "Scaled planting plan with real mature canopy sizes",
       "Bed preparation, soil amendment and haul-off",
@@ -275,7 +275,7 @@ export const DISCIPLINES: Record<Exclude<Discipline, "pool" | "lanai">, Discipli
     title: "QUOTATION",
     subtitle: "Prepared by Wonderlands World",
     includesTitle: "THIS QUOTE INCLUDES",
-    includes: ["Delivery", "Professional installation", "Clean-up"],
+    includes: ["Delivery", "Installation by the Wonderlands installer network", "Clean-up"],
     warranties: [{ label: "Products", term: "Per manufacturer" }, { label: "Installation workmanship", term: "1 year" }],
     disclaimer: STD,
   },

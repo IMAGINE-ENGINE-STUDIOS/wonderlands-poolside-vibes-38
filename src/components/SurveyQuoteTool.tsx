@@ -501,7 +501,7 @@ const SurveyQuoteTool = ({
       solarLines.forEach(l => items.push({ description: l.qty === 1 ? l.item : `${l.item} (${l.qty} × $${Number(l.unitPrice).toLocaleString()})`, quantity: 1, unit_price: lineTotal(l), total: lineTotal(l) }));
     } else if (!hiddenSections.has('product-details')) {
       const base = ep['base-price'] ?? ep['lanai-total'] ?? pool?.price ?? customProduct?.price ?? 0;
-      add(pool ? `${pool.model} Pool Installation` : (customProduct?.name || 'Product'), base);
+      add(pool ? `${pool.model} Pool — installation by the installer network` : (customProduct?.name || 'Product'), base);
     }
     if (!hiddenSections.has('selected-features')) {
       selectedOptions.forEach((o: any, i: number) => {
@@ -643,7 +643,7 @@ const SurveyQuoteTool = ({
     
     if (!isPoolProduct) {
       const deliveryDate = new Date(Date.now() + 6 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-      return `Arrives ${deliveryDate} • Installation same day`;
+      return `Arrives ${deliveryDate} • Installation by the installer network, same day`;
     }
     
     if ((extras?.concreteConstruction || (!pool && isPoolType(customProduct?.type))) || subjectPoolInfo?.brand === "Wonderlands" || pool?.model === "Madre Perla" || pool?.model === "Winderview" || pool?.model === "Pacific Ridge" || pool?.model === "Maxima" || pool?.model === "Cape Coral" || pool?.model === "Royal Lake" || pool?.model === "Royal Lake 8.10" || pool?.model === "Royal Lake 10.16") {
@@ -685,11 +685,11 @@ const SurveyQuoteTool = ({
         'product-title': prev['product-title'] || (extras?.productType === 'lanai' ? 'Lanai Specifications' : (pool || subjectPoolInfo) ? 'Pool Specifications' : 'Product Details'),
         'includes-title': prev['includes-title'] || (extras?.productType === 'lanai' ? 'LANAI INCLUDES' : customProduct?.type === 'Sauna' ? 'EVERY SAUNA INCLUDES' : 'ALL POOLS INCLUDE'),
         'includes-content': prev['includes-content'] || getIncludedItems().filter(item => !item.startsWith("FREE")).join(", "),
-        'disclaimer': prev['disclaimer'] || 'Architectural Design, Construction and permiting is included in all products, unless project scope is modified.',
-        'total-title': prev['total-title'] || 'Total Investment',
+        'disclaimer': prev['disclaimer'] || 'Architectural design and permitting are included in all products, unless the project scope is modified. Installation is carried out through the Wonderlands installer network.',
+        'total-title': prev['total-title'] || 'Approximate Investment',
         'paver-deck-title': prev['paver-deck-title'] || 'Paver Deck',
         'paver-deck-description': prev['paver-deck-description'] || "Custom paver selection with full area pricing",
-        'installation-time-title': prev['installation-time-title'] || (pool || subjectPoolInfo || (customProduct && isPoolType(customProduct?.type)) ? 'Estimated Build Time' : 'Installation Time'),
+        'installation-time-title': prev['installation-time-title'] || (pool || subjectPoolInfo || (customProduct && isPoolType(customProduct?.type)) ? 'Estimated Timeline' : 'Installation Timeline'),
         'installation-time-text': prev['installation-time-text'] || getInstallationTimeText(),
         ...prev
       }));
@@ -1005,7 +1005,7 @@ const SurveyQuoteTool = ({
         "Interior LED lighting",
         "Ergonomic benches",
         "Ventilation system",
-        "Delivery, permits & professional installation",
+        "Delivery, permits & installation by the Wonderlands installer network",
       ];
     }
     return ["LED lights", "Pentair pool equipment", "Salt system", "FREE Finish of choice (included in pool price - promotional offer)"];
@@ -1771,7 +1771,7 @@ const SurveyQuoteTool = ({
                         {extras?.productType === 'lanai' ? 'LANAI QUOTATION' : disciplineCfg ? disciplineCfg.title : extras?.enclosure ? 'SCREEN ENCLOSURE QUOTATION' : 'POOL QUOTATION'}
                       </h1>
                       <p className="text-orange-100">
-                        {extras?.productType === 'lanai' ? 'Your Dream Outdoor Living Space Awaits' : disciplineCfg ? disciplineCfg.subtitle : extras?.enclosure ? 'Engineered, Permitted & Installed in Florida' : 'Your Dream Pool Awaits'}
+                        {extras?.productType === 'lanai' ? 'Your Dream Outdoor Living Space Awaits' : disciplineCfg ? disciplineCfg.subtitle : extras?.enclosure ? 'Engineered, Permitted & Installed in Florida by the installer network' : 'Your Dream Pool Awaits'}
                       </p>
                     </div>
                   </div>
@@ -2065,7 +2065,7 @@ const SurveyQuoteTool = ({
                               )}
                               
                               <div className="flex justify-between mt-2 pt-2 border-t border-orange-200 dark:border-gray-600">
-                                <span className="font-medium">Total Price:</span>
+                                <span className="font-medium">Approximate Investment:</span>
                                 {isEditMode ? (
                                   <span className="font-semibold text-lg">$<PriceInput value={editablePrices['lanai-total'] ?? (extras?.totalPrice || customProduct?.price || 0)} onCommit={(n) => setEditablePrices(prev => ({...prev, 'lanai-total': n}))} className="w-28 px-1 py-0.5 border rounded text-right inline-block" /></span>
                                 ) : (
@@ -2113,7 +2113,7 @@ const SurveyQuoteTool = ({
                           )}
                           {!isSolar && !isPoolProduct && !isLanaiProduct && customProduct?.type !== 'paver' && !extras?.enclosure && (
                             <div className="bg-gradient-to-br from-teal-100 to-orange-100 dark:from-gray-700 dark:to-gray-800 p-4 rounded-lg">
-                              <h4 className="font-semibold mb-2 text-teal-600">Delivery & Installation</h4>
+                              <h4 className="font-semibold mb-2 text-teal-600">Delivery & Installation by the installer network</h4>
                               <div className="space-y-2 text-sm">
                                 <p className="flex items-center gap-2">
                                   <span className="font-medium">Arrives:</span>
@@ -2126,7 +2126,7 @@ const SurveyQuoteTool = ({
                                   <span className="text-teal-600">Same day</span>
                                 </p>
                                 <p className="text-xs text-muted-foreground mt-2">
-                                  Includes delivery and professional installation
+                                  Includes delivery and installation by the Wonderlands installer network
                                 </p>
                               </div>
                             </div>
@@ -2175,7 +2175,7 @@ const SurveyQuoteTool = ({
                                 </div>
                               )}
                               <p className="text-xs text-muted-foreground">
-                                Includes engineering, sealed drawings, permit processing, materials, delivery and professional installation.
+                                Includes engineering, sealed drawings, permit processing, materials, delivery and installation by the Wonderlands installer network.
                               </p>
                             </div>
                           )}
@@ -2934,11 +2934,11 @@ const SurveyQuoteTool = ({
                           {isEditMode ? (
                             <input
                               type="text"
-                              value={editableTexts['disclaimer'] || (disciplineCfg ? disciplineCfg.disclaimer : 'Architectural Design, Construction and permiting is included in all products, unless project scope is modified.')}
+                              value={editableTexts['disclaimer'] || (disciplineCfg ? disciplineCfg.disclaimer : 'Architectural design and permitting are included in all products, unless the project scope is modified. Installation is carried out through the Wonderlands installer network.')}
                               onChange={(e) => setEditableTexts({...editableTexts, 'disclaimer': e.target.value})}
                               className="w-full px-2 py-1 border rounded text-xs"
                             />
-                          ) : (editableTexts['disclaimer'] || (disciplineCfg ? disciplineCfg.disclaimer : 'Architectural Design, Construction and permiting is included in all products, unless project scope is modified.'))}
+                          ) : (editableTexts['disclaimer'] || (disciplineCfg ? disciplineCfg.disclaimer : 'Architectural design and permitting are included in all products, unless the project scope is modified. Installation is carried out through the Wonderlands installer network.'))}
                         </p>
                       </div>
                     </div>
@@ -2971,20 +2971,20 @@ const SurveyQuoteTool = ({
                           {isEditMode ? (
                             <input
                               type="text"
-                              value={editableTexts['construction-title'] || 'Pool Construction'}
+                              value={editableTexts['construction-title'] || 'Pool Structure'}
                               onChange={(e) => setEditableTexts({...editableTexts, 'construction-title': e.target.value})}
                               className="bg-white border rounded px-2 py-1 w-full"
                             />
-                          ) : (editableTexts['construction-title'] || 'Pool Construction')}
+                          ) : (editableTexts['construction-title'] || 'Pool Structure')}
                         </h4>
                         <p className="text-sm mb-2">
-                          Selected concrete construction: reinforced concrete with steel rebar and a high-quality interior finish. It offers full design flexibility for shapes, steps, benches, and features. Like all pools, it performs best with proper maintenance and balanced water chemistry.
+                          Selected concrete structure: reinforced concrete with steel rebar and a high-quality interior finish. It offers full design flexibility for shapes, steps, benches, and features. Like all pools, it performs best with proper maintenance and balanced water chemistry.
                         </p>
                         <ul className="text-xs text-muted-foreground space-y-1">
                           <li>• Reinforced concrete shell with rebar</li>
                           <li>• Customizable design, steps, benches, and features</li>
                           <li>• Built to meet local codes and engineering specifications</li>
-                          <li>• <span className="font-semibold text-amber-600">15 Years Structural Integrity, 5 Years Finishing Warranty</span> for concrete construction</li>
+                          <li>• <span className="font-semibold text-amber-600">15 Years Structural Integrity, 5 Years Finishing Warranty</span> for the concrete structure</li>
                         </ul>
                       </div>
                     </div>
@@ -3042,11 +3042,11 @@ const SurveyQuoteTool = ({
                       <div className="bg-gradient-to-br from-green-100 to-blue-100 dark:from-gray-700 dark:to-gray-800 p-4 rounded-lg border border-green-200 avoid-break">
                         <div className="text-sm space-y-2">
                           {(extras?.concreteConstruction || (!pool && isPoolType(customProduct?.type))) ? <div>
-                              <p className="font-semibold">Concrete Pool Construction:</p>
+                              <p className="font-semibold">Concrete Pool Structure:</p>
                               <p className="text-sm"><span className="text-amber-600 font-semibold">15 Years Structural Integrity</span></p>
                               <p className="text-sm"><span className="text-amber-600 font-semibold">5 Years Finishing</span></p>
                               <p className="text-xs text-muted-foreground">
-                                Comprehensive warranty covering structural integrity and finishing for concrete construction
+                                Comprehensive warranty covering structural integrity and finishing for the concrete structure
                               </p>
                             </div> : <div>
                               <p className="font-semibold">Pool Structure: <span className="text-green-600">{pool?.warrantyYears || "Lifetime"}</span></p>
@@ -3077,15 +3077,15 @@ const SurveyQuoteTool = ({
                   <div className="bg-gradient-to-br from-blue-100 to-green-100 dark:from-gray-700 dark:to-gray-800 p-4 rounded-lg avoid-break">
                     {isEditMode ? (
                       <Input
-                        value={(subjectPoolInfo && editableTexts['installation-time-title'] === 'Installation Time') ? 'Estimated Build Time' : (editableTexts['installation-time-title'] || 'Installation Time')}
+                        value={(subjectPoolInfo && editableTexts['installation-time-title'] === 'Installation Timeline') ? 'Estimated Timeline' : (editableTexts['installation-time-title'] || 'Installation Timeline')}
                         onChange={(e) => setEditableTexts(prev => ({ ...prev, 'installation-time-title': e.target.value }))}
                         className="font-bold text-lg mb-2 text-blue-600 bg-white/50"
                       />
                     ) : (
                       <h4 className="font-bold text-lg mb-2 text-blue-600">
-                        {(subjectPoolInfo && editableTexts['installation-time-title'] === 'Installation Time') ? 'Estimated Build Time' : (editableTexts['installation-time-title'] || (() => {
+                        {(subjectPoolInfo && editableTexts['installation-time-title'] === 'Installation Timeline') ? 'Estimated Timeline' : (editableTexts['installation-time-title'] || (() => {
                           const isPoolProduct = pool || (customProduct && isPoolType(customProduct.type)) || !!subjectPoolInfo;
-                          return isPoolProduct ? 'Estimated Build Time' : 'Installation Time';
+                          return isPoolProduct ? 'Estimated Timeline' : 'Installation Timeline';
                         })())}
                       </h4>
                     )}
@@ -3134,11 +3134,11 @@ const SurveyQuoteTool = ({
                      {isEditMode ? (
                        <input
                          type="text"
-                         value={editableTexts['total-title'] || 'Total Investment'}
+                         value={editableTexts['total-title'] || 'Approximate Investment'}
                          onChange={(e) => setEditableTexts({...editableTexts, 'total-title': e.target.value})}
                          className="bg-white text-gray-900 border rounded px-2 py-1 w-full text-center"
                        />
-                     ) : (editableTexts['total-title'] || 'Total Investment')}
+                     ) : (editableTexts['total-title'] || 'Approximate Investment')}
                    </h3>
                    {isEditMode ? (
                      <PriceInput

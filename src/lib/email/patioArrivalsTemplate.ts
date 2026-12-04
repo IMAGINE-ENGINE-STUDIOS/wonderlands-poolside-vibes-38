@@ -36,9 +36,9 @@ export interface PatioArrivalsConfig {
 
 export const PATIO_ARRIVALS_DEFAULTS: PatioArrivalsConfig = {
   headline: 'Add on to your patio experience',
-  subheadline: 'New arrivals — outdoor kitchens and outdoor saunas, designed and installed by our studio.',
+  subheadline: 'New arrivals — outdoor kitchens and outdoor saunas, designed on the Wonderlands platform, installed by the installer network.',
   intro:
-    'This season we are opening two new chapters of outdoor living. A kitchen made to cook under the open sky, and a cedar sauna a few steps from the pool. Both are drawn to your patio, priced turnkey and installed by our own crews.',
+    'This season we are opening two new chapters of outdoor living. A kitchen made to cook under the open sky, and a cedar sauna a few steps from the pool. Both are drawn to your patio, shown as one approximate investment and installed by the Wonderlands installer network.',
   kitchenTitle: 'The Outdoor Kitchen',
   kitchenCopy:
     'Marine-grade cabinetry, porcelain countertops, built-in grills and refrigeration — composed around the way you host, and built to live outside all year.',
@@ -120,7 +120,7 @@ export function buildPatioArrivalsHtml(cfg: PatioArrivalsConfig): string {
 
   <tr><td class="wl-pad" align="center" style="padding:36px 38px 8px;">
     ${eyebrow('Design yours')}
-    <p style="margin:12px 0 20px;font:400 18px/1.5 Georgia,serif;color:#0f172a;">A private consultation, a drawing of your patio and one turnkey price.</p>
+    <p style="margin:12px 0 20px;font:400 18px/1.5 Georgia,serif;color:#0f172a;">A private consultation, a drawing of your patio and one approximate investment figure.</p>
     <span class="wl-btn" style="margin-right:8px;">${btn(cfg.appointmentLink, 'Book a consultation', '#0f172a')}</span>
     <span class="wl-btn">${btn(wa, 'Message us on WhatsApp', '#25d366')}</span>
     <p style="margin:16px 0 0;font:400 13px/1.6 Arial,Helvetica,sans-serif;color:#6b6862;">Or call <a href="tel:${cfg.phone.replace(/[^\d+]/g, '')}" style="color:#0891b2;text-decoration:none;">${esc(cfg.phone)}</a></p>

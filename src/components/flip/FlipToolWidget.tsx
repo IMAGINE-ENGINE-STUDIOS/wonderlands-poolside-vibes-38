@@ -729,8 +729,7 @@ const FlipToolWidget: React.FC<Props> = ({ categoryId, onExpand, part = "board",
                   )}
                 </ul>
                 <p className="mt-4 border-t border-border/50 pt-3 text-[9px] leading-relaxed text-muted-foreground">
-                  All prices include delivery, installation and the product as described. Final figures are confirmed on
-                  the survey visit.
+                  Every figure shown is an approximate investment for your address, confirmed through the Wonderlands installer network on the survey visit.
                 </p>
               </aside>
             )}

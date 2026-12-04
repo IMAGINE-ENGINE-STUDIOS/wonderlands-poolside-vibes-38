@@ -41,7 +41,7 @@ const KitchenSuite = () => {
       productType="kitchen"
       eyebrow="Wonderlands · Fire"
       title="The Kitchen Suite"
-      blurb="Grills, hoods, sinks and fridges, stainless fronts and marine grade cabinetry, configured line by line with the plumbing, the power, the permits and the installation priced in the open."
+      blurb="Grills, hoods, sinks and fridges, stainless fronts and marine grade cabinetry, configured line by line with the plumbing, the power, the permits and the installation by the installer network priced in the open."
       models={models}
       groupBy={(m) => {
         const product = kitchens.find((k) => k.id === m.id);

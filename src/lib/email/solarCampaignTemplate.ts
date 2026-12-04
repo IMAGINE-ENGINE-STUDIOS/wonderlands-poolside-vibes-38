@@ -36,7 +36,7 @@ export interface SolarCampaignConfig {
 
 export const SOLAR_CAMPAIGN_DEFAULTS: SolarCampaignConfig = {
   headline: 'Your home, powered by the sun',
-  subheadline: 'The Solar Edition — panels, batteries and pool heating, designed and installed by Wonderlands.',
+  subheadline: 'The Solar Edition — panels, batteries and pool heating, designed on the Wonderlands platform, installed by the installer network.',
   intro:
     'Florida gives every roof more sunlight than almost anywhere in the country. We turn it into quiet, reliable power for your home: an array drawn to your roof, a battery wall that keeps the lights on, and a pool that stays warm without the gas bill.',
   quote: 'The most beautiful energy is the kind you never have to think about.',

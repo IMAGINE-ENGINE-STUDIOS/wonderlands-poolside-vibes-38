@@ -48,7 +48,7 @@ const POOL_PIPELINE: ProjectPipeline = {
     step(9, "Plumbing and electrical rough-in", "Returns, skimmers, main drains, bonding and conduit, then rough inspections.", "1 week", "Licensed trades"),
     step(10, "Backfill, grading and deck prep", "Backfill, compaction, drainage and the deck sub-base.", "3–5 days", "Land crew"),
     step(11, "Tile, coping and interior finish", "Waterline tile, coping profile and the selected interior finish applied.", "1–2 weeks", "Finish crew"),
-    step(12, "Decking and hardscape", "Pavers or concrete deck installed to the drawn area.", "1 week", "Hardscape crew"),
+    step(12, "Decking and hardscape", "Pavers or concrete deck installed by the installer network to the drawn area.", "1 week", "Hardscape crew"),
     step(13, "Equipment set and start-up", "Pump, filtration, heater and automation set, wired and commissioned.", "2–4 days", "Equipment tech"),
     step(14, "Final inspections and screening", "Final county inspection, barrier or screen enclosure completion.", "1 week", "Project manager"),
     step(15, "Water balance and handover", "Fill, chemistry balanced, walkthrough, care schedule and warranty pack.", "1 week", "Service team"),

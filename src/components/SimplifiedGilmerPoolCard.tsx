@@ -1069,7 +1069,7 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
           paymentTerms: 'Standard payment terms apply',
           warrantyInfo: pool.warranty,
           includedServices: [
-            'Professional installation',
+            'Installation by the Wonderlands installer network',
             'Site preparation',
             'Permits and inspections',
             'Equipment startup',

@@ -60,10 +60,10 @@ function buildDocHtml(doc: {
 <body style="font-family:Georgia,serif;color:#1c1917;max-width:680px;margin:40px auto;padding:0 20px">
   <p style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#78716c">Wonderlands World · ${label}${doc.ref ? ` · ${esc(doc.ref)}` : ""}</p>
   <h1 style="font-weight:400;font-size:30px;margin:8px 0 4px">${esc(doc.title)}</h1>
-  <p style="color:#78716c;font-size:13px;margin:0 0 24px">Prepared ${new Date().toLocaleDateString()} during a live session. Figures include delivery and installation as described.</p>
+  <p style="color:#78716c;font-size:13px;margin:0 0 24px">Prepared ${new Date().toLocaleDateString()} during a live session. Figures are approximate investments, including delivery and installation by the Wonderlands installer network as described.</p>
   ${rows ? `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table>` : ""}
   <p style="font-size:22px;margin-top:24px">Total&nbsp;&nbsp;${money(doc.total)}</p>
-  <p style="color:#78716c;font-size:12px;margin-top:32px">Thank you for designing with us — one contract, our own crews.</p>
+  <p style="color:#78716c;font-size:12px;margin-top:32px">Thank you for designing with us — one platform, one installer network.</p>
 </body></html>`;
 }
 

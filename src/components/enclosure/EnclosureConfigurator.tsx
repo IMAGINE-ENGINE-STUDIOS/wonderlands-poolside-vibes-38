@@ -722,7 +722,7 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="quote-eyebrow">Section 04</p>
-              <h4 className="text-base font-semibold mt-1">Investment Summary — Turnkey Installed</h4>
+              <h4 className="text-base font-semibold mt-1">Investment Summary — Approximate</h4>
             </div>
             <Button size="sm" variant="outline" onClick={() => window.print()}>
               <Printer className="h-3.5 w-3.5 mr-1" /> Print proposal
@@ -750,7 +750,7 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
                 <div>
                   <p className="quote-eyebrow">Contract total</p>
                   <p className="text-[11px] text-muted-foreground mt-0.5">
-                    {config.areaSqFt.toLocaleString()} sq ft • ${estimate.pricePerSqFt.toFixed(2)}/sq ft installed
+                    {config.areaSqFt.toLocaleString()} sq ft • ${estimate.pricePerSqFt.toFixed(2)}/sq ft
                   </p>
                 </div>
                 <span className="text-2xl font-semibold tracking-tight tabular-nums">
@@ -758,7 +758,7 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground leading-relaxed">
-                Includes materials, freight, installation labor, parts, engineered drawings, permit fees and inspections.
+                Includes materials, freight, installation by the Wonderlands installer network, parts, engineered drawings, permit fees and inspections.
                 Florida market range for this scope is ${estimate.marketRange.low}–${estimate.marketRange.high}/sq ft.
               </p>
             </div>

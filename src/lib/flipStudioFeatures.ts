@@ -291,7 +291,7 @@ export const getStudioFeatureGroups = (categoryId: string, ctx: StudioContext = 
   if (SHELL_LIKE.has(categoryId)) {
     groups.push({
       title: "Included as standard",
-      note: "Permits, engineering, land work, equipment, logistics and project management to turn-key — never charged as additional features",
+      note: "Permits, engineering, land work, equipment, logistics and project management to completion — never charged as additional features",
       items: STANDARD_INCLUSIONS,
       options: STANDARD_INCLUSIONS.map((i) => i.label),
       choice: false,

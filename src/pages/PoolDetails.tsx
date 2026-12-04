@@ -804,7 +804,7 @@ const PoolDetails = () => {
       const paverAreaWithBuffer = (poolWidth + 6) * (poolLength + 6);
       const totalPaverArea = paverAreaWithBuffer + paverArea;
       selectedExtras.push({
-        name: `${paver.name} (${totalPaverArea} sq ft incl. installation)`,
+        name: `${paver.name} (${totalPaverArea} sq ft, installation by the installer network)`,
         price: 15 * totalPaverArea
       });
     }
@@ -1027,7 +1027,7 @@ const PoolDetails = () => {
                 <h2 class="pricing-title">Professional Investment Analysis</h2>
                 <div style="text-align: center; margin-bottom: 30px; padding: 20px; background: rgba(79, 172, 254, 0.1); border-radius: 15px;">
                   <h3 style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 600; color: #1e293b; margin: 0 0 10px 0;">Complete Pool Configuration Package</h3>
-                  <p style="font-size: 14px; color: #64748b; margin: 0;">Premium materials, professional installation, and comprehensive warranty included</p>
+                  <p style="font-size: 14px; color: #64748b; margin: 0;">Premium materials, installation by the Wonderlands installer network, and comprehensive warranty included</p>
                 </div>
                 
                 <div class="pricing-breakdown">
@@ -1072,7 +1072,7 @@ const PoolDetails = () => {
                         <h4>${item.name}</h4>
                         ${item.description ? `<p>${item.description}</p>` : ''}
                         ${item.brand ? `<p class="features">Premium Brand: ${item.brand}</p>` : ''}
-                        <p class="features">${item.category} • Professional Installation Included</p>
+                        <p class="features">${item.category} • Installation by the installer network included</p>
                       </div>
                     </div>
                     <div class="item-price-large">$${item.price.toLocaleString()}</div>
@@ -1096,11 +1096,11 @@ const PoolDetails = () => {
 
               <div class="total-section">
                 <div class="total">
-                  <div>Total Investment</div>
+                  <div>Approximate Investment</div>
                   <div style="font-size: 72px; margin: 10px 0; font-weight: 900;">$${totalPrice.toLocaleString()}</div>
                   <div class="total-subtitle">Complete Backyard Transformation Package</div>
                   <div style="font-size: 16px; margin-top: 15px; opacity: 0.9; font-weight: 500;">
-                    Professional Design • Premium Materials • Expert Installation • Full Warranty
+                    Professional Design • Premium Materials • Installation by the installer network • Full Warranty
                   </div>
                   <div style="font-size: 14px; margin-top: 10px; opacity: 0.8; background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 25px; display: inline-block;">
                     Financing Available • Monthly Payments from $${Math.round(totalPrice * 0.008).toLocaleString()}
@@ -1123,7 +1123,7 @@ const PoolDetails = () => {
             <div class="footer">
               <div class="footer-title">🏊‍♂️ Wonderlands World Experience LLC</div>
               <p><strong>This comprehensive quote is valid for 30 days</strong> from the generation date and includes:</p>
-              <p>• Professional design consultation • Premium materials & equipment • Expert installation • Comprehensive warranty</p>
+              <p>• Professional design consultation • Premium materials & equipment • Installation by the installer network • Comprehensive warranty</p>
               <p>• Ongoing maintenance support • Financing options available</p>
               <p class="footer-highlight">📞 Contact us today to schedule your pool consultation and bring your backyard dreams to life!</p>
             </div>
@@ -1456,7 +1456,7 @@ const PoolDetails = () => {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium">{option.name}</p>
-                      <p className="text-xs font-semibold">$20/sq ft (incl. installation)</p>
+                      <p className="text-xs font-semibold">$20/sq ft (installation by the installer network included)</p>
                       <p className="text-xs text-primary">Total: ${(20 * (() => {
                       const poolDimensions = pool.dimensions?.split('x').map(d => parseInt(d.trim().replace(/['"]/g, ''))) || [16, 32];
                       const poolWidth = poolDimensions[0];

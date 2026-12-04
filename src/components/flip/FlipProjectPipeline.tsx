@@ -29,7 +29,7 @@ const StepRow: React.FC<{ s: PipelineStep }> = ({ s }) => (
   </li>
 );
 
-/** Turn-key scope and the managed project pipeline, printed as a FLIP spread. */
+/** Included scope and the managed project pipeline, printed as a FLIP spread. */
 const FlipProjectPipeline: React.FC<Props> = ({ categoryId, part, half = 0 }) => {
   const pipeline = getProjectPipeline(categoryId);
   if (!pipeline) return null;
@@ -38,7 +38,7 @@ const FlipProjectPipeline: React.FC<Props> = ({ categoryId, part, half = 0 }) =>
     return (
       <div className="flex h-full w-full flex-col overflow-hidden p-7 sm:p-9">
         <Eyebrow>Included as standard</Eyebrow>
-        <h3 className="mt-2 font-serif text-2xl font-light leading-tight">Turn-key scope</h3>
+        <h3 className="mt-2 font-serif text-2xl font-light leading-tight">Included scope</h3>
         <p className="mt-3 max-w-[22rem] text-[10px] leading-relaxed text-muted-foreground">
           These lines are carried by Wonderlands World on every vessel project. Dimensions, depth,
           surface finish, edge details and added features remain your selections and are priced as configured.

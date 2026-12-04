@@ -94,10 +94,10 @@ const QuoteDetailPage = () => {
       return quote.recommendations.filter((item: string) => !item.startsWith("FREE"));
     }
     return [
-      "Professional installation and setup",
+      "Installation by the Wonderlands installer network",
       "Electrical connections and startup",
       "Water balancing and testing",
-      "30-day warranty on installation",
+      "30-day warranty on the installation work",
       "Operator training and documentation"
     ];
   };
@@ -396,22 +396,22 @@ const QuoteDetailPage = () => {
               </div>
             </div>
 
-            {/* Estimated Build Time */}
+            {/* Estimated Timeline */}
             <div className="mb-6">
               <div className="bg-gradient-to-br from-blue-100 to-green-100 dark:from-gray-700 dark:to-gray-800 p-4 rounded-lg">
-                <h4 className="font-bold text-lg mb-2 text-blue-600">Estimated Build Time</h4>
+                <h4 className="font-bold text-lg mb-2 text-blue-600">Estimated Timeline</h4>
                 <p className="text-sm">8+ weeks</p>
                 <p className="text-xs mt-1 text-muted-foreground">
-                  Fiber pool construction timeline includes delivery and installation
+                  Fiberglass pool timeline from design to completion
                 </p>
               </div>
             </div>
 
-            {/* Total Investment */}
+            {/* Approximate Investment */}
             <div className="bg-gradient-to-r from-orange-500 via-pink-500 to-teal-500 p-6 rounded-lg text-white text-center">
-              <h3 className="text-2xl font-bold mb-2">Total Investment</h3>
+              <h3 className="text-2xl font-bold mb-2">Approximate Investment</h3>
               <div className="text-4xl font-bold mb-2">${quote.total_quote_amount?.toLocaleString() || '0'}</div>
-              <p className="text-orange-100">Complete installation including permits, excavation, and {quote.deck_width || 3}ft paver deck</p>
+              <p className="text-orange-100">Approximate investment including permits, excavation, and {quote.deck_width || 3}ft paver deck, carried out through the Wonderlands installer network</p>
             </div>
           </div>
         </div>

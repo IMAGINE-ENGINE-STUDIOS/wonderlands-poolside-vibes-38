@@ -14,7 +14,7 @@ import landscapingImage from "@/assets/banners/landscaping-banner.webp";
  * About — editorial positioning page.
  *
  * Presentation-only page (no business logic). It carries the platform
- * positioning: Wonderlands is a technology-powered home services platform,
+ * positioning: Wonderlands is a design software platform, not a builder and
  * not a single-trade pool contractor. Layout follows the site's editorial
  * language: thin rules, uppercase eyebrows, serif display headlines,
  * full-bleed imagery between text plates.
@@ -56,9 +56,9 @@ const ONE_ITEMS: Array<{ title: string; copy: string }> = [
 const STUDIO_STEPS: Array<{ title: string; copy: string }> = [
   { title: "Design", copy: "Visualize your project." },
   { title: "Configure", copy: "Select products, materials and options." },
-  { title: "Price", copy: "Understand your project and available options." },
+  { title: "Invest", copy: "Understand your approximate investment and available options." },
   { title: "Plan", copy: "Generate the information needed to move toward execution." },
-  { title: "Build", copy: "Connect the digital project to the professionals bringing it to life." },
+  { title: "Complete", copy: "Hand the finished design to the Wonderlands installer network." },
 ];
 
 const HOW_IT_WORKS: Array<{ n: string; title: string; copy: string }> = [
@@ -66,7 +66,7 @@ const HOW_IT_WORKS: Array<{ n: string; title: string; copy: string }> = [
   { n: "02", title: "Design", copy: "Visualize your project with Wonderlands Studio." },
   { n: "03", title: "Configure", copy: "Choose products, materials, features and upgrades." },
   { n: "04", title: "Plan", copy: "Develop pricing, project details and the path to execution." },
-  { n: "05", title: "Build", copy: "Our team and network of professionals bring your project to life." },
+  { n: "05", title: "Complete", copy: "The Wonderlands installer network brings your design to life." },
   { n: "06", title: "Enjoy", copy: "One completed vision. One better home." },
 ];
 
@@ -94,16 +94,16 @@ const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>About Wonderlands | Technology-Powered Home Services Platform</title>
+        <title>About Wonderlands | Design Software Platform</title>
         <meta
           name="description"
-          content="Wonderlands is a technology-powered home services platform helping homeowners design, build, transform and power their homes — outdoor living, pools, solar and energy — in one connected experience."
+          content="Wonderlands is a design software platform helping homeowners design, transform and power their homes — outdoor living, pools, solar and energy — in one connected experience."
         />
         <link rel="canonical" href="https://www.wonderlandsworld.com/about" />
         <meta property="og:title" content="About Wonderlands | One Platform for Everything Your Home Needs" />
         <meta
           property="og:description"
-          content="Design. Build. Power. Transform. One technology-powered platform for outdoor living, home improvement, solar and energy."
+          content="Design. Power. Transform. One technology-powered platform for outdoor living, home improvement, solar and energy."
         />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -128,14 +128,14 @@ const About = () => {
               Everything Your Home Needs. One Platform.
             </h1>
             <p className="mt-6 text-xs uppercase tracking-[0.42em] text-muted-foreground">
-              Design. Build. Power. Transform.
+              Design. Power. Transform.
             </p>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Wonderlands is a technology-powered home services company bringing together outdoor living, home
+              Wonderlands is a design software platform bringing together outdoor living, home
               improvement, solar and energy solutions through one seamless platform.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              From designing your dream backyard to building a pool, transforming your patio, installing solar, or
+              From designing your dream backyard to transforming your patio, planning solar, or
               upgrading your home's outdoor environment — Wonderlands brings the design, products, professionals and
               technology together in one place.
             </p>
@@ -160,7 +160,7 @@ const About = () => {
         <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12">
           <Eyebrow>The Wonderlands Difference</Eyebrow>
           <h2 className="mt-6 max-w-3xl font-serif text-3xl leading-tight tracking-tight text-foreground md:text-5xl">
-            More Than a Contractor. A Better Way to Build.
+            More Than a Contractor. A Better Way to Design.
           </h2>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Home projects shouldn't require homeowners to coordinate multiple contractors, designers, suppliers and
@@ -245,7 +245,7 @@ const About = () => {
                 ))}
               </ul>
               <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                And because Wonderlands also designs and builds outdoor spaces, your energy solutions can be considered
+                And because Wonderlands also designs outdoor spaces, your energy solutions can be considered
                 as part of the entire property transformation.
               </p>
               <Link
@@ -263,7 +263,7 @@ const About = () => {
           <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12">
             <Eyebrow>Wonderlands Studio</Eyebrow>
             <h2 className="mt-6 max-w-3xl font-serif text-3xl leading-tight tracking-tight text-foreground md:text-5xl">
-              See It. Configure It. Price It. Build It.
+              See It. Configure It. Plan It. Complete It.
             </h2>
             <p className="mt-6 text-xs uppercase tracking-[0.32em] text-muted-foreground">
               The technology behind the Wonderlands experience.
@@ -275,7 +275,7 @@ const About = () => {
                 </p>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   Homeowners can explore ideas, visualize their projects, configure products and options, understand
-                  pricing and move from concept toward construction — all through one connected platform.
+                  their approximate investment and move from concept toward completion — all through one connected platform.
                 </p>
                 <ol className="mt-10 space-y-4">
                   {STUDIO_STEPS.map((step) => (
@@ -321,7 +321,7 @@ const About = () => {
             ))}
           </div>
           <p className="mt-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Build the home you actually want — all through one connected experience.
+            Design the home you actually want — all through one connected experience.
           </p>
         </section>
 
@@ -378,15 +378,15 @@ const About = () => {
         <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12">
           <Eyebrow>The Company</Eyebrow>
           <h2 className="mt-6 max-w-3xl font-serif text-3xl leading-tight tracking-tight text-foreground md:text-5xl">
-            We Are Building the Future of Home Services
+            We Are Designing the Future of Home Services
           </h2>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Wonderlands is creating a new model for home improvement — combining technology, design, construction and
+            Wonderlands is creating a new model for home improvement — combining technology, design and
             energy solutions into one connected platform.
           </p>
           <p className="mt-6 text-xs uppercase tracking-[0.32em] text-muted-foreground">Our goal is simple</p>
           <p className="mt-4 max-w-2xl font-serif text-2xl leading-snug tracking-tight text-foreground md:text-3xl">
-            Make it easier to imagine, plan, build and improve your home.
+            Make it easier to imagine, plan, design and improve your home.
           </p>
         </section>
 

@@ -756,7 +756,7 @@ export const PRODUCT_FEATURES: Record<ProductType, FeatureConfig[]> = {
     coverColorFeature,
     {
       id: 'installation',
-      label: 'Professional Installation',
+      label: 'Installation by the installer network',
       type: 'boolean',
       icon: 'Wrench',
       basePrice: 2000
@@ -834,7 +834,7 @@ export const PRODUCT_FEATURES: Record<ProductType, FeatureConfig[]> = {
   'heater': [
     {
       id: 'installation',
-      label: 'Professional Installation',
+      label: 'Installation by the installer network',
       description: 'Includes electrical/gas hookup and testing',
       type: 'boolean',
       icon: 'Wrench',
@@ -913,7 +913,7 @@ export const PRODUCT_FEATURES: Record<ProductType, FeatureConfig[]> = {
     },
     {
       id: 'installation',
-      label: 'Professional Installation',
+      label: 'Installation by the installer network',
       type: 'boolean',
       icon: 'Wrench',
       basePrice: 1500

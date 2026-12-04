@@ -1,7 +1,7 @@
 /**
- * The Wonderlands turn-key scope.
+ * The Wonderlands standard included scope.
  *
- * These are the ONLY lines that are fitted/delivered as standard on every
+ * These are the ONLY lines that are included as standard on every
  * pool, spa and tanning ledge. Everything else — waterline tile, shell shape,
  * depth profile, finishes, coping, heaters, jets, enclosures — is a *selection*
  * the client makes and is priced as configured in Wonderlands Studio.
@@ -13,9 +13,9 @@ export interface TurnkeyScopeItem {
 }
 
 export const TURNKEY_SCOPE: TurnkeyScopeItem[] = [
-  { label: "Salt water system", note: "Fitted as standard on every pool we install" },
+  { label: "Salt water system", note: "Included as standard on every pool design, carried out through the Wonderlands installer network" },
   { label: "Pentair pump and filtration package", note: "Pump, filter, plumbing and start-up" },
-  { label: "Permits and municipal fees", note: "Filed and carried by Wonderlands World" },
+  { label: "Permits and municipal fees", note: "Filed and carried through the Wonderlands installer network" },
   { label: "Construction drawings", note: "Site plan, sections and details issued for permit" },
   { label: "Engineering and architecture", note: "Sealed structural engineering and architectural review" },
   { label: "Inspections", note: "All scheduled county and city inspections through final" },
@@ -26,7 +26,7 @@ export const TURNKEY_SCOPE: TurnkeyScopeItem[] = [
   { label: "Logistics and craning", note: "Access planning, craning or transport as the site requires" },
   { label: "Sourcing and procurement", note: "Materials sourced and warehoused ahead of each phase" },
   { label: "Specialist subcontracting", note: "Licensed electrical, gas, plumbing and screen trades" },
-  { label: "Project management to turn-key", note: "One project manager from contract to handover" },
+  { label: "Project coordination to completion", note: "One project coordinator from design to completion" },
 ];
 
 /**

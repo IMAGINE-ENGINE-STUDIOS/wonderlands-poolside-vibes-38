@@ -124,7 +124,7 @@ const ImmersiveParallax = () => {
             }}>feel</span>, before it exists.
           </h1>
           <p className="text-white/70 max-w-lg text-lg">
-            Real-time 3D, intelligent automation, concierge construction. Wonderlands builds the backyard you keep imagining.
+            Real-time 3D, intelligent automation, concierge design. Wonderlands designs the backyard you keep imagining.
           </p>
         </div>
       </section>
@@ -673,7 +673,7 @@ const ConciergeBooking = () => {
 
         {step === 0 && (
           <div className="space-y-4">
-            <div className="text-sm text-white/70 mb-2">What are we building for?</div>
+            <div className="text-sm text-white/70 mb-2">What are we designing for?</div>
             <div className="flex flex-wrap gap-2">
               {["Estate", "Modern Home", "Villa", "New Build", "Renovation"].map((t) => (
                 <button key={t} onClick={() => setPropertyType(t)} className={`px-5 py-3 rounded-2xl border transition ${propertyType === t ? "bg-white text-[#04111a] border-white" : "border-white/20 hover:border-white/50"}`}>
@@ -1004,7 +1004,7 @@ const BackyardBuilder = () => {
   const schedule = [
     { label: "Deposit (20%)", pct: 0.2 },
     { label: "Excavation (35%)", pct: 0.35 },
-    { label: "Install (40%)", pct: 0.4 },
+    { label: "Installation (40%)", pct: 0.4 },
     { label: "Final (10%)", pct: 0.1 },
   ];
 
