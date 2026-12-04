@@ -878,9 +878,6 @@ const AdvancedSearch = ({ variant = 'default', externalQuery, onOpenChange }: Ad
                       {/* Product Info */}
                       <div className="p-2 space-y-1">
                         <p className="text-sm font-semibold truncate">{product.name}</p>
-                        <p className="text-base font-bold text-primary">
-                          ${product.price.toLocaleString()}
-                        </p>
                         {/* Mini Tech Sheet */}
                         {product.dimensions && (
                           <div className="border-t border-border pt-1 mt-1 space-y-0.5">
@@ -1010,9 +1007,6 @@ const AdvancedSearch = ({ variant = 'default', externalQuery, onOpenChange }: Ad
                         <Badge variant="secondary" className="text-xs">
                           {result.category}
                         </Badge>
-                        <span className="text-sm text-muted-foreground">
-                          ${result.price.toLocaleString()}
-                        </span>
                       </div>
                       {result.detail && (
                         <div className="text-xs text-muted-foreground mt-0.5">

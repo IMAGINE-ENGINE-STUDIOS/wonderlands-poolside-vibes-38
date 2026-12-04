@@ -74,7 +74,7 @@ const composeScreenScript = (contextLabel: string) => {
   if (title) parts.push(`You are looking at ${title}.`);
   if (ctx?.product) parts.push(`The piece open is the ${ctx.product}.`);
   else if (ctx?.category) parts.push(`This is the ${ctx.category} collection.`);
-  if (ctx?.price) parts.push(`It is priced at ${ctx.price}, turn-key.`);
+  void ctx;
 
   read?.prose.slice(0, 3).forEach((p) => parts.push(p));
   read?.values.slice(0, 4).forEach((v) => parts.push(`${v.label}: ${v.value}.`));

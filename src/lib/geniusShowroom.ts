@@ -99,7 +99,7 @@ export function resolveShowroomRequest(text: string): ShowroomResolution {
       handled: true,
       reply: product
         ? `Opening the quote tool on ${product.name}${money(product.price) ? ` at ${money(product.price)} turn-key` : ''}. Give me your name and email and everything in your selection prints as one itemized quote.`
-        : 'Opening the quote tool. Your name and email, then everything in your selection prints as one itemized quote — delivery and installation included.',
+        : 'Opening the quote tool. Your name and email, then everything in your selection prints as one itemized quote.',
       actions: showroomChips([{ label: 'My selection', type: 'branch', payload: "What's in my selection?" }]),
     };
   }

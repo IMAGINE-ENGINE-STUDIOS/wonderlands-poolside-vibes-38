@@ -95,7 +95,7 @@ const lanaiOptions: LanaiOption[] = [
       "Heavy-duty aluminum frame construction",
       "Complete roof framing with finished ceiling",
       "Adjustable motorized louver system",
-      "Premium hardware and professional installation",
+      "Premium hardware and professional finish",
       "Integrated weather sensors",
       "Lifetime warranty coverage",
       "White or black color options"
@@ -243,13 +243,11 @@ const LanaiSection = () => {
                   <h3 className="font-serif text-2xl sm:text-3xl font-light leading-[1.05] tracking-tight text-foreground mb-3">{lanai.name}</h3>
                   <div className="flex items-end justify-between gap-4 border-t border-border/60 pt-4 mb-3">
                     <div>
-                      <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Rate</p>
-                      <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">${lanai.basePrice}<span className="text-sm text-muted-foreground">/sq ft</span></p>
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground mb-3">{lanai.description}</p>
                   <div className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground border-t border-border/60 pt-3">
-                    Includes foundation &amp; complete roof installation
+                    Includes foundation &amp; complete roof
                   </div>
                 </div>
 
@@ -399,12 +397,11 @@ const LanaiSection = () => {
                       <div className="bg-muted p-4 rounded-none">
                         <div className="flex justify-between items-center mb-2">
                           <span className="font-semibold">Lanai ({squareFootage} sq ft)</span>
-                          <span className="text-xl font-bold text-primary">${calculatePrice().toLocaleString()}</span>
                         </div>
                         <div className="text-xs text-muted-foreground">
                           * Includes {lanaiExtras.foundationType === 'pavers' && lanaiExtras.paverOption 
                             ? `${lanaiExtras.paverOption}` 
-                            : 'concrete'} foundation and complete roof installation
+                            : 'concrete'} foundation and complete roof
                         </div>
                       </div>
                     )}
@@ -415,7 +412,7 @@ const LanaiSection = () => {
                       className="w-full rounded-none bg-foreground text-background text-[10px] uppercase tracking-[0.3em] hover:bg-foreground/90"
                       disabled={!squareFootage}
                     >
-                      Add to Cart - ${calculatePrice().toLocaleString()}
+                      Add to Cart
                     </Button>
                   </div>
                 )}

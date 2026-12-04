@@ -98,10 +98,6 @@ const PoolTilesSection = ({ onTileSelect, selectedTile: selectedTileProp, allowS
                     </p>
                     <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                       <div>
-                        <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Price</p>
-                        <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                          ${tile.price.toLocaleString()}
-                        </p>
                       </div>
                     </div>
                   </div>
@@ -146,12 +142,6 @@ const PoolTilesSection = ({ onTileSelect, selectedTile: selectedTileProp, allowS
                   </Badge>
                   <p className="text-foreground/80">{selectedTile.description}</p>
                   
-                  <div className="flex items-center gap-2">
-                    <DollarSign className="h-5 w-5 text-coral" />
-                    <span className="text-2xl font-bold text-foreground">
-                      ${selectedTile.price.toLocaleString()}
-                    </span>
-                  </div>
                   
                    <div className="flex gap-3">
                      {allowSelection && !selectedTileProp && selectedTile && (

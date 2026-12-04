@@ -58,7 +58,7 @@ export function runGeniusCartCommand(text: string, cart: GeniusCartAdapter | nul
       return cart.clear();
     case 'summary':
       if (!cart.items.length) return 'Your selection is empty so far. Say "add this" on anything you like.';
-      return `${cart.items.map((i) => i.name).join(', ')} — ${money(cart.total)} all in, delivery and installation included.`;
+      return `${cart.items.map((i) => i.name).join(', ')} — ${money(cart.total)} all in.`;
     case 'checkout':
       return cart.checkout();
   }

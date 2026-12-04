@@ -159,7 +159,7 @@ const FlipContentsRow: React.FC<FlipContentsRowProps> = ({
                 ink ? "text-white/75" : "text-muted-foreground"
               }`}
             >
-              {description || "Delivered and installed turnkey at your address."}
+              {description || "Delivered to your address."}
             </p>
           </div>
         </div>

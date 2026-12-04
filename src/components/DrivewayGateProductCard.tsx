@@ -88,7 +88,6 @@ const DrivewayGateProductCard = ({ gate }: { gate: DrivewayGateProps }) => {
               <div>
                 <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
                 <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                  ${(gate.basePrice * priceMultiplier).toLocaleString()}
                 </p>
                 <p className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground">Incl. installation</p>
               </div>
@@ -170,7 +169,7 @@ const DrivewayGateProductCard = ({ gate }: { gate: DrivewayGateProps }) => {
                   <SelectContent>
                     {gate.sizes.map((size) => (
                       <SelectItem key={size.dimensions} value={size.dimensions}>
-                        {size.dimensions} - ${size.price.toLocaleString()}
+                        {size.dimensions}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -191,30 +190,13 @@ const DrivewayGateProductCard = ({ gate }: { gate: DrivewayGateProps }) => {
                     {gate.addons[0].name}
                   </label>
                   <p className="text-sm text-muted-foreground mt-1">
-                    {gate.addons[0].description} (+${gate.addons[0].price.toLocaleString()})
+                    {gate.addons[0].description}
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="border-t pt-4 space-y-2">
-              <div className="flex justify-between text-sm">
-                <span>Gate ({selectedSize.dimensions})</span>
-                <span>${selectedSize.price.toLocaleString()}</span>
-              </div>
-              {includeOpener && (
-                <div className="flex justify-between text-sm">
-                  <span>{gate.addons[0].name}</span>
-                  <span>${gate.addons[0].price.toLocaleString()}</span>
-                </div>
-              )}
-              <div className="flex justify-between text-lg font-bold pt-2 border-t">
-                <span>Total</span>
-                <span className="text-primary">${totalPrice.toLocaleString()}</span>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Includes delivery and installation
-              </p>
               {gate.deliveryTime && (
                 <p className="text-sm font-medium text-green-600">
                   {gate.deliveryTime}
@@ -227,7 +209,7 @@ const DrivewayGateProductCard = ({ gate }: { gate: DrivewayGateProps }) => {
               size="lg"
               onClick={handleAddToCart}
             >
-              Add to Cart - ${totalPrice.toLocaleString()}
+              Add to Cart
             </Button>
           </div>
         </DialogContent>

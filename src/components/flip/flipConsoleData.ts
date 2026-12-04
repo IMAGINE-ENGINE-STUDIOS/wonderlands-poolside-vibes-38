@@ -25,17 +25,16 @@ const money = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 export const formatEntryPrice = (e: ConsoleEntry) => {
-  if (e.hidePrice) return "";
-  if (e.priceLabel) return e.priceLabel;
-  if (typeof e.price !== "number") return "";
-  const suffix = e.unit === "sqft" ? " / sq ft" : e.unit === "linear-ft" ? " / linear ft" : "";
-  return `${money(e.price)}${suffix}`;
+  /* Prices are not shown to visitors (display change only — the price
+     data itself is untouched and still drives quotes and the cart). */
+  void e;
+  return "";
 };
 
 /** Price line for surfaces that fall back to "On request" — price-hidden
  *  entries (Solar) print no price line at all, never "On request". */
 export const formatEntryPriceOrRequest = (e: ConsoleEntry) =>
-  e.hidePrice ? "" : formatEntryPrice(e) || "On request";
+  e.hidePrice || typeof e.price === "number" || e.priceLabel ? "" : "On request";
 
 const fromLookup = async (
   match: (category: string) => boolean,

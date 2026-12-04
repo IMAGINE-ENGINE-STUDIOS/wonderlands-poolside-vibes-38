@@ -231,34 +231,6 @@ const GilmerSpaCard = ({ spa, onRequestQuote }: GilmerSpaCardProps) => {
           </p>
         </div>
 
-        {/* Price */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <DollarSign className="h-4 w-4 sm:h-5 sm:w-5 text-teal" />
-            {spa.price > 0 ?
-            <div className="flex flex-col">
-                <span className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground">
-                  ${calculateTotalPrice().toLocaleString()}
-                </span>
-                {calculateTotalPrice() === spa.price &&
-              <span className="text-xs text-muted-foreground">Base Price (includes installation)</span>
-              }
-              </div> :
-
-            <span className="text-lg sm:text-xl font-semibold text-muted-foreground">Contact for Pricing</span>
-            }
-          </div>
-
-          {/* Final Price Summary */}
-          {(extras.heater || extras.jets || extras.pavers) && calculateTotalPrice() > spa.price &&
-          <div className="bg-primary/10 p-2 rounded-none">
-              <div className="flex justify-between items-center">
-                <span className="text-sm font-medium">Final Price:</span>
-                <span className="text-lg font-bold text-primary">${calculateTotalPrice().toLocaleString()}</span>
-              </div>
-            </div>
-          }
-        </div>
 
         {/* Basic Info */}
         <div className="text-sm text-muted-foreground space-y-1">
@@ -372,7 +344,6 @@ const GilmerSpaCard = ({ spa, onRequestQuote }: GilmerSpaCardProps) => {
                           <p className="font-medium text-sm">{heater.name}</p>
                           <p className="text-xs text-muted-foreground">{heater.description}</p>
                         </div>
-                        <span className="text-sm font-bold text-primary">+${heater.price.toLocaleString()}</span>
                       </div>
                     </button>
               )}
@@ -385,7 +356,7 @@ const GilmerSpaCard = ({ spa, onRequestQuote }: GilmerSpaCardProps) => {
           <div className="space-y-3">
                 <h4 className="font-semibold text-foreground flex items-center gap-2">
                   <Cpu size={16} />
-                  Pavers (from $50/sq ft)
+                  Pavers
                 </h4>
                 <div className="space-y-3">
                   <select
@@ -426,15 +397,6 @@ const GilmerSpaCard = ({ spa, onRequestQuote }: GilmerSpaCardProps) => {
                   placeholder="Enter square footage"
                   className="w-full" />
                 
-                      {extras.paverSurfaceArea && !isNaN(parseFloat(extras.paverSurfaceArea)) && (() => {
-                  const selectedPaver = paverOptions.find((p) => p.name === extras.paverOption);
-                  const pricePerSqFt = selectedPaver?.pricePerSqFt || 20;
-                  return (
-                    <p className="text-sm text-primary font-medium">
-                            Paver Cost: ${(parseFloat(extras.paverSurfaceArea) * pricePerSqFt).toLocaleString()} (${pricePerSqFt}/sq ft)
-                          </p>);
-
-                })()}
                     </div>
               }
                 </div>

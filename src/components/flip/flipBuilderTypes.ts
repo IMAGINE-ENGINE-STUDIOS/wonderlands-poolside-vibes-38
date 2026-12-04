@@ -179,7 +179,7 @@ export const LAYOUTS: LayoutPreset[] = [
         text({ text: "The year in water", x: 8, y: 12, w: 60, h: 6, style: "eyebrow", tone: "light" }),
         text({ text: "412", x: 8, y: 30, w: 60, h: 20, style: "stat", tone: "light" }),
         text({ text: "Properties completed", x: 8, y: 52, w: 60, h: 6, style: "caption", tone: "light" }),
-        text({ text: "Built, delivered and installed by our own crews.", x: 8, y: 80, w: 62, h: 10, style: "body", tone: "light" }),
+        text({ text: "Designed and delivered by Wonderlands World.", x: 8, y: 80, w: 62, h: 10, style: "body", tone: "light" }),
       ]),
   },
   {

@@ -36,7 +36,7 @@ export const FlipCustomerLetter: React.FC<{ categoryLabel?: string; modelName?: 
       </p>
 
       <p className="mt-3 text-[11.5px] leading-relaxed text-muted-foreground">
-        Our prices are written the way they should be read: the product as described, delivered and installed. Every pool
+        Our prices are written the way they should be read: the product as described, delivered. Every pool
         we set includes its salt water system, Pentair equipment package and LED lighting as standard — not as an
         upcharge discovered later. Additional features are quoted at the same rates you see in Wonderlands Studio, per
         square foot or per unit, so the estimate in your hands is the estimate on the contract.

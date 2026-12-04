@@ -104,13 +104,13 @@ const EditorialFeatureConfigurator: React.FC<EditorialFeatureConfiguratorProps> 
     if (!isChosen(value)) {
       if (feature.type === "selection" && feature.options?.length) {
         const paid = feature.options.filter((o) => o.price > 0).map((o) => o.price);
-        return paid.length ? `from ${money(Math.min(...paid))}` : "Included";
+        return paid.length ? "" : "Included";
       }
-      if (feature.type === "area" && feature.pricePerUnit) return `${money(feature.pricePerUnit)}/sq ft`;
-      if (feature.basePrice) return `+${money(feature.basePrice * priceMultiplier)}`;
+      if (feature.type === "area" && feature.pricePerUnit) return "";
+      if (feature.basePrice) return "";
       return "Optional";
     }
-    return price > 0 ? `+${money(price)}` : "Included";
+    return price > 0 ? "" : "Included";
   };
 
   const optionPlates = (feature: FeatureConfig) => {
@@ -149,7 +149,7 @@ const EditorialFeatureConfigurator: React.FC<EditorialFeatureConfiguratorProps> 
                   </div>
                   <p className="line-clamp-2 text-xs font-medium leading-tight text-foreground">{option.name}</p>
                   <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                    {option.price > 0 ? `+${money(option.price * priceMultiplier)}` : "Included"}
+                    {option.price > 0 ? "" : "Included"}
                   </p>
                 </button>
               </CarouselItem>
@@ -181,7 +181,7 @@ const EditorialFeatureConfigurator: React.FC<EditorialFeatureConfiguratorProps> 
           <div className="flex items-center justify-between gap-4 border border-border/60 p-3">
             <span className="text-sm text-muted-foreground">
               {feature.description ?? "Quantity"}
-              {feature.basePrice ? ` · ${money(feature.basePrice * priceMultiplier)} each` : ""}
+
             </span>
             <Input
               type="number"
@@ -200,7 +200,7 @@ const EditorialFeatureConfigurator: React.FC<EditorialFeatureConfiguratorProps> 
             <div className="flex items-center justify-between gap-4 border border-border/60 p-3">
               <span className="text-sm text-muted-foreground">
                 Square feet
-                {feature.pricePerUnit ? ` · ${money(feature.pricePerUnit)}/sq ft` : ""}
+
               </span>
               <Input
                 type="number"

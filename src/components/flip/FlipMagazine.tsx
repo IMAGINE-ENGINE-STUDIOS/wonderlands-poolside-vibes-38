@@ -55,7 +55,7 @@ const OPTION_GROUPS: Record<string, OptionGroup[]> = {
   pools: [
     { title: "Interior Finish", note: "How the water carries light", options: ["Sapphire Blue G3", "Aquamarine G3", "Ocean Blue G3", "Night Sky G3", "Shale Gray G3", "Lagoon Blue G2"] },
     { title: "Waterline & Coping", note: "The edge detail", options: ["Glass mosaic waterline", "Porcelain waterline", "Travertine coping — squared edge or bullnose", "Porcelain coping", "Coralina coping"] },
-    { title: "Deck & Surround", note: "The frame of the picture", options: ["Travertine pavers", "Porcelain pavers", "Coralina pavers — $25/sq ft", "Concrete deck — from $10/sq ft", "Artificial turf border"] },
+    { title: "Deck & Surround", note: "The frame of the picture", options: ["Travertine pavers", "Porcelain pavers", "Coralina pavers", "Concrete deck", "Artificial turf border"] },
     { title: "Water & Comfort", note: "Systems set on delivery day", options: ["Heat pump heater", "Gas heater", "Hydrotherapy jets", "Bubblers", "Spillover spa", "Rocky waterfall"] },
     { title: "Light & Control", note: "Evening character", options: ["Color LED spectrum lighting", "Automation & app control", "Salt system", "Variable speed pump", "Automatic cover"] },
     { title: "Enclosure", note: "Open air, refined", options: ["Mansard screen enclosure", "Gable screen enclosure", "4ft aluminum pool fence", "5ft aluminum pool fence", "Self-latching pool door"] },
@@ -1157,7 +1157,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
                 <div className="mt-4 h-px w-24 origin-left bg-white/50 animate-rule-draw" />
                 <p className="mt-4 max-w-md text-[12px] leading-relaxed text-white/75">
                   Latham and GlimmerGlass, printed side by side. Choose a house and the models
-                  follow in price order — engineered, delivered and installed turnkey at your address.
+                  follow in price order — engineered and delivered to your address.
                 </p>
               </div>
 
@@ -1374,7 +1374,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
           <div className="mt-3 h-px w-16 origin-left bg-foreground/40 animate-rule-draw" />
           <p className="mt-4 max-w-[38ch] text-[11px] leading-relaxed text-muted-foreground">
             {category.label} — the edition indexed by photograph. Every model is priced with delivery
-            and installation at your address.
+            to your address.
           </p>
 
           {lead ? (
@@ -1766,7 +1766,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
                       [o.note, o.priceLabel ? `Priced ${o.priceLabel}` : ""]
                         .filter(Boolean)
                         .join(" · ") ||
-                      `${g.title} — configured in the studio, installed with the product.`
+                      `${g.title} — configured in the studio.`
                     }
                     added={optAdded(g, o)}
                     onAdd={optAddable(o) ? () => addOptionFromMagazine(g, o) : undefined}

@@ -213,7 +213,7 @@ export function resolveGeniusRequest(text: string): GeniusResolution {
     if (controls && category) controls.openProduct(category.id, product.name);
     const bits = [
       `${product.name}${product.category ? ` — ${product.category}` : ''}.`,
-      price ? (perSqft ? `${price} per square foot, installed.` : `Turnkey from ${price}, delivery and installation included.`) : null,
+      null,
       (product as any).dimensions ? `Dimensions ${(product as any).dimensions}.` : null,
       (product as any).depth ? `Depth ${(product as any).depth}.` : null,
       controls && category ? 'I am opening its book now.' : 'Open its edition and I will read it to you.',

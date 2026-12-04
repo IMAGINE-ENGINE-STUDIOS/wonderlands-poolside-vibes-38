@@ -129,10 +129,6 @@ const PoolFinishesSection = () => {
                       </p>
                       <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                         <div>
-                          <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Upgrade</p>
-                          <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                            +${finish.price.toLocaleString()}
-                          </p>
                         </div>
                         <Button className="rounded-none text-[10px] uppercase tracking-[0.3em]" variant="outline" size="sm">
                           View Details
@@ -187,9 +183,6 @@ const PoolFinishesSection = () => {
                   
                   <div className="border-t pt-4">
                     <div className="flex justify-between items-center mb-4">
-                      <span className="text-2xl font-bold text-primary">
-                        +${selectedFinish.price.toLocaleString()}
-                      </span>
                       <Badge variant="secondary">Premium Finish</Badge>
                     </div>
                     

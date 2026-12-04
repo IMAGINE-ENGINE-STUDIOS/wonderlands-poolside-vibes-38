@@ -107,7 +107,7 @@ export const GeniusOrb: React.FC = () => {
           image: '/placeholder.svg',
           category: context.category || 'Other',
         });
-        return `${context.product} is in your selection — delivery and installation included.`;
+        return `${context.product} is in your selection.`;
       },
       remove: (name) => {
         const needle = name.toLowerCase();

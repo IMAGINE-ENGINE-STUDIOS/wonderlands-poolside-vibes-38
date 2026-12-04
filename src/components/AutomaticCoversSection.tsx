@@ -149,10 +149,6 @@ const AutomaticCoversSection = () => {
                     </h3>
                     <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                       <div>
-                        <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
-                        <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                          ${cover.price.toLocaleString()}
-                        </p>
                         <InstallationNote className="mt-2 !text-[9px]" />
                       </div>
                     </div>

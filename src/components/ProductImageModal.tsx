@@ -107,11 +107,6 @@ export const ProductImageModal = ({
               </DialogTitle>
             </DialogHeader>
             
-            {productPrice !== undefined && productPrice > 0 && (
-              <p className="text-xl font-semibold text-primary">
-                ${productPrice.toLocaleString()}
-              </p>
-            )}
             
             {productDescription && (
               <p className="text-sm text-muted-foreground">

@@ -53,7 +53,7 @@ export function explainProduct(product: PoolProductInfo, depth: 'short' | 'full'
     `${product.name}${product.brand ? ` by ${product.brand}` : ''} — ${product.category.toLowerCase()}.`,
     product.dimensions && product.dimensions !== 'Custom' ? `It measures ${product.dimensions}.` : null,
     product.depth && product.depth !== 'N/A' ? `Depth runs ${product.depth}.` : null,
-    price ? `Turn-key from ${price}, delivery and installation included.` : null,
+    null,
   ].filter(Boolean);
 
   if (depth === 'short') return head.join(' ');
@@ -74,7 +74,7 @@ export function summarizeMatches(query: string, limit = 4): string | null {
   const results = searchProducts(query).slice(0, limit);
   if (!results.length) return null;
   const list = results
-    .map((p) => `${p.name}${money(p.price) ? ` from ${money(p.price)}` : ''}`)
+    .map((p) => `${p.name}`)
     .join('; ');
   return `${results.length === 1 ? 'One match' : `${results.length} matches`}: ${list}. Say a name and I will walk you through it.`;
 }

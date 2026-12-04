@@ -267,10 +267,6 @@ const LandscapingSection = ({ compact = false }: { compact?: boolean }) => {
                       );
                     })()}
                     <div className="mt-auto border-t border-border/60 pt-4">
-                      <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Starting at</p>
-                      <p className="font-serif text-2xl font-light text-foreground">
-                        {formatPrice(plant.minPrice)}
-                      </p>
                       <Button size="sm" variant="outline" className="w-full mt-3 rounded-none text-[10px] uppercase tracking-[0.3em]">
                         {variantCount > 1 ? "View Options" : "View Sizes"}
                       </Button>
@@ -356,13 +352,7 @@ const LandscapingSection = ({ compact = false }: { compact?: boolean }) => {
                           <div className="font-serif text-2xl font-light text-foreground mt-1">
                             {t.callForQuote ? (
                               <span className="text-lg">Call one of our agents</span>
-                            ) : (
-                              <>
-                                ${t.price}
-                                {t.id === "luxury" ? "+" : ""}
-                                <span className="text-xs text-muted-foreground"> /sq ft</span>
-                              </>
-                            )}
+                            ) : null}
                           </div>
                           <div className="text-xs text-muted-foreground mt-1">{t.description}</div>
                         </button>
@@ -896,9 +886,6 @@ const LandscapingSection = ({ compact = false }: { compact?: boolean }) => {
                       >
                         <div className="flex-1">
                           <p className="font-semibold text-sm">{opt.size}</p>
-                          <p className="text-lg font-bold text-emerald-700">
-                            {formatPrice(opt.finalPrice)}
-                          </p>
                         </div>
                         <div className="flex items-center gap-1 border rounded-none">
                           <Button

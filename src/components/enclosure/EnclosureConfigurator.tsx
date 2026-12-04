@@ -410,11 +410,8 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
           </div>
           <div className="text-right shrink-0">
             <p className="quote-eyebrow">Estimated investment</p>
-            <p className="text-2xl sm:text-3xl font-semibold tracking-tight">
-              ${estimate.total.toLocaleString()}
-            </p>
             <p className="text-[11px] text-muted-foreground">
-              {config.areaSqFt ? `${config.areaSqFt.toLocaleString()} sq ft • $${estimate.pricePerSqFt.toFixed(2)}/sq ft` : 'Draw or enter an area'}
+              {config.areaSqFt ? `${config.areaSqFt.toLocaleString()} sq ft` : 'Draw or enter an area'}
             </p>
           </div>
         </div>
@@ -504,7 +501,7 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
                   {ENCLOSURE_ROOFS.map(r => (
                     <SelectItem key={r.id} value={r.id}>
                       {r.label}
-                      {r.pricePerSqFt > 0 ? ` (+$${r.pricePerSqFt}/sq ft)` : ''}
+                      {''}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -539,7 +536,7 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
                   {ENCLOSURE_SCREENS.map(s => (
                     <SelectItem key={s.id} value={s.id}>
                       {s.brand} — {s.label}
-                      {s.pricePerSqFt > 0 ? ` (+$${s.pricePerSqFt}/sq ft)` : ' (included)'}
+                      {s.pricePerSqFt > 0 ? '' : ' (included)'}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -684,7 +681,6 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
                   <p className="text-[11px] text-muted-foreground">{door.description}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-sm font-semibold">${door.price.toLocaleString()}</span>
                   <Button size="icon" variant="outline" className="h-7 w-7" onClick={() => setDoorQty(door.id, -1)}>
                     <Minus className="h-3 w-3" />
                   </Button>
@@ -716,10 +712,6 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
                   )}
                 </p>
                 <p className="text-[11px] text-muted-foreground">{addon.description}</p>
-                <p className="text-[11px] font-semibold mt-1">
-                  ${addon.price.toLocaleString()}
-                  {addon.pricing === 'sqft' ? ' / sq ft' : addon.pricing === 'linear-ft' ? ' / ft' : ' each'}
-                </p>
               </button>
             ))}
           </div>

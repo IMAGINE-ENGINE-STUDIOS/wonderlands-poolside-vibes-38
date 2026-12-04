@@ -148,14 +148,6 @@ const LinersSection = ({
                           </div>
 
                           <dl className="divide-y divide-border/60 border-y border-border/60 text-sm">
-                            <div className="flex items-baseline justify-between gap-4 py-2.5">
-                              <dt className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Installed</dt>
-                              <dd className="font-serif text-lg font-light text-foreground">${liner.price}/sqft</dd>
-                            </div>
-                            <div className="flex items-baseline justify-between gap-4 py-2.5">
-                              <dt className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Material</dt>
-                              <dd className="font-serif text-lg font-light text-foreground">${liner.originalPrice}/sheet</dd>
-                            </div>
                           </dl>
 
                           <Button onClick={e => {
@@ -187,21 +179,6 @@ const LinersSection = ({
                   </Badge>
                   <p className="text-sm sm:text-base text-foreground/80">{selectedLiner.description}</p>
                   
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <DollarSign className="h-4 w-4 sm:h-5 sm:w-5 text-teal flex-shrink-0" />
-                      <span className="text-lg sm:text-2xl font-bold text-foreground">
-                        ${selectedLiner.price}/sqft installed
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <DollarSign className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-teal flex-shrink-0" />
-                      <span className="text-base sm:text-lg font-semibold text-foreground/80">
-                        ${selectedLiner.originalPrice}/sheet material
-                      </span>
-                    </div>
-                  </div>
-
                   <Separator />
 
                   <div className="space-y-3 sm:space-y-4">
@@ -211,13 +188,13 @@ const LinersSection = ({
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="sqft" id="sqft" />
                           <Label htmlFor="sqft" className="cursor-pointer text-xs sm:text-sm">
-                            Per sqft (installed) - ${selectedLiner.price}/sqft
+                            Per sqft
                           </Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="sheet" id="sheet" />
                           <Label htmlFor="sheet" className="cursor-pointer text-xs sm:text-sm">
-                            Per sheet (material) - ${selectedLiner.originalPrice}/sheet
+                            Per sheet
                           </Label>
                         </div>
                       </RadioGroup>
@@ -237,14 +214,6 @@ const LinersSection = ({
                       />
                     </div>
 
-                    <div className="bg-muted/50 p-3 rounded-none">
-                      <div className="flex justify-between items-center">
-                        <span className="text-xs sm:text-sm font-medium">Total:</span>
-                        <span className="text-lg sm:text-xl font-bold text-primary">
-                          ${((unitType === 'sqft' ? selectedLiner.price : selectedLiner.originalPrice) * quantity).toFixed(2)}
-                        </span>
-                      </div>
-                    </div>
                   </div>
                   
                   <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">

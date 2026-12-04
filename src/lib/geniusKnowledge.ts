@@ -136,15 +136,15 @@ export function answerPriceQuestion(text: string): string | null {
   const sorted = [...list].sort((a, b) => a.price - b.price);
   const perSqft = category === 'Paver';
   const label = `${concrete ? 'concrete ' : fiberglass ? 'fiberglass ' : ''}${category.toLowerCase()}`;
-  const desc = (i: KnowledgeItem) => `${i.name}${i.brand ? ` by ${i.brand}` : ''} at ${money(i.price)}${perSqft ? '/sqft' : ''}${i.dimensions ? `, ${i.dimensions}` : ''}`;
+  const desc = (i: KnowledgeItem) => `${i.name}${i.brand ? ` by ${i.brand}` : ''}${i.dimensions ? `, ${i.dimensions}` : ''}`;
   if (under) {
     const cap = Number(under[1]) * (under[2] ? 1000 : 1);
     const hits = sorted.filter((i) => i.price <= cap).slice(0, 4);
     if (!hits.length) return `Nothing in our ${label} range sits under ${money(cap)} — the most accessible is the ${desc(sorted[0])}.`;
-    return `Under ${money(cap)}: ${hits.map(desc).join('; ')}. Delivery and installation included.`;
+    return `Under ${money(cap)}: ${hits.map(desc).join('; ')}.`;
   }
   const pick = cheap ? sorted.slice(0, 3) : sorted.slice(-3).reverse();
-  return `The ${cheap ? 'most accessible' : 'most premium'} ${label} is the ${desc(pick[0])}, delivery and installation included.${pick.length > 1 ? ` Close behind: ${pick.slice(1).map(desc).join('; ')}.` : ''}`;
+  return `The ${cheap ? 'most accessible' : 'most premium'} ${label} is the ${desc(pick[0])}.${pick.length > 1 ? ` Close behind: ${pick.slice(1).map(desc).join('; ')}.` : ''}`;
 }
 
 /* ---------------- Intent inference (search bar + Genius) — © Imagine Engine Studios Corp. ------------- */
@@ -197,8 +197,8 @@ export function answerIntent(raw: string): string | null {
     if (!list.length) return null;
     const sorted = [...list].sort((a, b) => areaOf(a.dimensions) - areaOf(b.dimensions));
     const pick = (small ? sorted : sorted.reverse()).slice(0, 3);
-    const desc = (i: KnowledgeItem) => `${i.name}${i.brand ? ` by ${i.brand}` : ''} (${i.dimensions}, ${money(i.price)})`;
-    return `Our ${small ? 'most compact' : 'largest'} ${category.toLowerCase()}s: ${pick.map(desc).join('; ')}. Delivery and installation included.`;
+    const desc = (i: KnowledgeItem) => `${i.name}${i.brand ? ` by ${i.brand}` : ''} (${i.dimensions})`;
+    return `Our ${small ? 'most compact' : 'largest'} ${category.toLowerCase()}s: ${pick.map(desc).join('; ')}.`;
   }
   return null;
 }

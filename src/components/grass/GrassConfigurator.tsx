@@ -191,9 +191,6 @@ const GrassConfigurator: React.FC<Props> = ({ initialGrassName, onTotalChange })
                       <p className="mt-1 font-mono text-xs text-muted-foreground">
                         {a.areaSqFt.toLocaleString()} sq ft · {a.perimeterFt.toLocaleString()} lf edge
                       </p>
-                      <p className="mt-1 text-xs font-semibold text-primary">
-                        {money(a.areaSqFt * getGrassPricePerSqFt(a.grassName))} turf
-                      </p>
                     </div>
                   ))}
                 </div>
@@ -270,14 +267,12 @@ const GrassConfigurator: React.FC<Props> = ({ initialGrassName, onTotalChange })
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs uppercase tracking-widest text-muted-foreground">Turnkey Investment</p>
-                    <p className="text-3xl font-semibold">{money(estimate.customerTotal)}</p>
                   </div>
                   <div className="text-right text-xs text-muted-foreground">
                     <p className="flex items-center justify-end gap-1">
                       <Ruler className="h-3 w-3" /> {estimate.areaSqFt.toLocaleString()} sq ft
                     </p>
                     <p>{estimate.perimeterFt.toLocaleString()} lf edge</p>
-                    {estimate.areaSqFt > 0 && <p>{money(estimate.pricePerSqFt)}/sq ft installed</p>}
                   </div>
                 </div>
 
@@ -289,7 +284,6 @@ const GrassConfigurator: React.FC<Props> = ({ initialGrassName, onTotalChange })
                           <span className="font-medium">{l.label}</span>
                           <span className="block text-[11px] text-muted-foreground">{l.detail}</span>
                         </span>
-                        <span className="shrink-0 font-mono text-sm">{money(l.retail)}</span>
                       </div>
                     ))}
                   </div>

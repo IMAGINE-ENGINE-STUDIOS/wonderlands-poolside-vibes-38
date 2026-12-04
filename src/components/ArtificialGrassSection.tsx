@@ -64,8 +64,6 @@ const ArtificialGrassSection = () => {
                   </h3>
                   <div className="flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                     <div>
-                      <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Rate</p>
-                      <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">${PRICE_PER_SQFT}<span className="text-sm text-muted-foreground">/sq ft</span></p>
                     </div>
                   </div>
                   <Button
@@ -112,10 +110,7 @@ const ArtificialGrassSection = () => {
               <div className="flex items-center justify-between p-4 rounded-none bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border border-green-200 dark:border-green-900">
                 <div>
                   <p className="text-xs text-muted-foreground">
-                    {sqft} sq ft × ${PRICE_PER_SQFT}
-                  </p>
-                  <p className="text-2xl font-bold text-green-700 dark:text-green-400">
-                    ${total.toLocaleString()}
+                    {sqft} sq ft
                   </p>
                 </div>
                 <Button className="rounded-none" onClick={handleRequestFullQuote} disabled={sqft <= 0}>

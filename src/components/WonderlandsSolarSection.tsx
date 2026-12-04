@@ -33,7 +33,7 @@ const WonderlandsSolarSection = () => {
           <EditorialSectionHeader
             eyebrow="Volume XVII — Energy"
             title="Wonderlands Solar"
-            description="Power the pool, the spa and the house from the roof above them. Solar arrays, home batteries, solar pool heating and EV charging — engineered, permitted and installed by Wonderlands World."
+            description="Power the pool, the spa and the house from the roof above them. Solar arrays, home batteries, solar pool heating and EV charging — engineered and permitted by Wonderlands World."
           />
 
           {/* Statement plate */}

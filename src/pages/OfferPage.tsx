@@ -104,19 +104,6 @@ const OfferPage = () => {
             <p className="text-muted-foreground text-lg mb-6 leading-relaxed">{promotion.description}</p>
           )}
 
-          <div className="flex items-baseline gap-3 mb-6 flex-wrap">
-            <span className="text-4xl font-bold text-[#0891b2]">${promotion.bundle_price.toLocaleString()}</span>
-            {promotion.original_price && (
-              <span className="text-xl text-muted-foreground line-through">
-                ${promotion.original_price.toLocaleString()}
-              </span>
-            )}
-            {savings > 0 && (
-              <span className="bg-green-500/10 text-green-700 dark:text-green-400 px-2 py-1 rounded text-sm font-semibold">
-                Save ${savings.toLocaleString()}
-              </span>
-            )}
-          </div>
 
           {items.length > 0 && (
             <div className="mb-8">

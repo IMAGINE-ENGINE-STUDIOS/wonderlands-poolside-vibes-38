@@ -804,14 +804,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
               <dd className="text-right text-foreground">{pool.depth}</dd>
             </div>
           )}
-          {pool.installationTimeWeeks && (
-            <div className="flex items-baseline justify-between gap-4 py-2.5">
-              <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                {extras.concreteConstruction ? 'Construction' : 'Installation'}
-              </dt>
-              <dd className="text-right text-foreground">{pool.installationTimeWeeks} weeks</dd>
-            </div>
-          )}
           {pool.warrantyYears && !extras.concreteConstruction && (
             <div className="flex items-baseline justify-between gap-4 py-2.5">
               <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Warranty</dt>
@@ -905,11 +897,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                           <p className="text-xs font-medium text-center line-clamp-2">{finish.name}</p>
                           <div className="mt-1 space-y-1">
                             <p className="text-xs text-primary text-center font-semibold">{finish.collection}</p>
-                            {finish.price && (
-                              <p className="text-xs text-foreground font-semibold text-center">
-                                +${finish.price.toLocaleString()}
-                              </p>
-                            )}
                           </div>
                         </div>
                       </div>
@@ -1077,11 +1064,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                         </div>
                         <div className="flex-1 flex flex-col justify-between min-h-0">
                           <p className="text-xs font-medium text-center line-clamp-2">{paver.name}</p>
-                          {paver.price > 0 && (
-                            <p className="text-xs text-primary font-semibold text-center mt-1">
-                              +${paver.price.toLocaleString()}
-                            </p>
-                          )}
                           <PaverDisplayLines info={paver.display} className="mt-1" />
                         </div>
                       </div>
@@ -1102,11 +1084,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                   onChange={(e) => setPaverSurfaceArea(e.target.value)}
                   className="mb-2"
                 />
-                {paverSurfaceArea && !isNaN(parseFloat(paverSurfaceArea)) && (
-                  <div className="text-xs text-green-600 font-medium">
-                    Calculated Cost: ${calculatePaverCost(paverSurfaceArea, extras.paverOption).toLocaleString()} ({paverSurfaceArea} sq ft × ${getPaverPricePerSqFt(extras.paverOption)}/sq ft)
-                  </div>
-                )}
               </div>
                 </div>
               </AccordionContent>
@@ -1152,9 +1129,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                         </div>
                         <div className="flex-1 flex flex-col justify-between min-h-0">
                           <p className="text-xs font-medium text-center line-clamp-2">{quality.name}</p>
-                          <p className="text-xs text-primary font-semibold text-center mt-1">
-                            ${quality.price}/sq ft
-                          </p>
                         </div>
                       </div>
                     </CarouselItem>
@@ -1179,18 +1153,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                   }
                   className="mb-2"
                 />
-                {extras.screenEnclosureArea > 0 && (
-                  <div className="text-xs text-green-600 font-medium">
-                    Calculated Cost: ${(() => {
-                      const quality = (extras.screenEnclosureQuality as 'standard' | 'deluxe' | 'premium') || 'standard';
-                      const pricePerSqFt = SCREEN_ENCLOSURE_PRICING[quality] || SCREEN_ENCLOSURE_PRICING.standard;
-                      return (extras.screenEnclosureArea * pricePerSqFt).toLocaleString();
-                    })()} ({extras.screenEnclosureArea} sq ft × ${(() => {
-                      const quality = (extras.screenEnclosureQuality as 'standard' | 'deluxe' | 'premium') || 'standard';
-                      return SCREEN_ENCLOSURE_PRICING[quality] || SCREEN_ENCLOSURE_PRICING.standard;
-                    })()}/sq ft)
-                  </div>
-                )}
               </div>
                 </div>
               </AccordionContent>
@@ -1245,7 +1207,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                               </div>
                               <div className="flex-1 flex flex-col justify-between min-h-0">
                                 <p className="text-xs font-medium text-center line-clamp-2">{heater.name}</p>
-                                <p className="text-xs text-coral font-semibold text-center mt-1">${heater.price.toLocaleString()}</p>
                               </div>
                             </div>
                           </CarouselItem>
@@ -1263,7 +1224,7 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                     <div className="flex items-center space-x-1">
                       <Zap size={16} className="text-orange" />
                       <span className="text-sm">
-                        Spa Jets (+${(getExtraPrice("jets") * extras.jetQuantity).toLocaleString()})
+                        Spa Jets
                       </span>
                     </div>
                   </label>
@@ -1351,7 +1312,7 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                           <div className="flex-1 text-left">
                             <div className="font-medium">{cover.surname}</div>
                             <div className="text-xs text-muted-foreground">
-                              {cover.price > 0 ? `$${cover.price.toLocaleString()}` : "No Cost"}
+                              {cover.price > 0 ? "" : "No Cost"}
                             </div>
                           </div>
                         </button>
@@ -1404,7 +1365,7 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                       <div className="flex items-center space-x-1">
                         <Shield size={16} className="text-coral" />
                         <span className="text-sm">
-                          Make it on Concrete (+${Math.round(getPoolPrice(pool) * 0.2).toLocaleString()})
+                          Make it on Concrete
                         </span>
                       </div>
                     </label>
@@ -1426,7 +1387,7 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                   <div className="flex items-center space-x-1">
                     <Waves size={16} className="text-stone-600" />
                     <span className="text-sm">
-                      Rocky Waterfalls (+${extras.rockyWaterfalls ? (rockyWaterfallsTypes.find(t => t.name === extras.rockyWaterfallsType)?.price || 17500).toLocaleString() : '0'})
+                      Rocky Waterfalls
                     </span>
                   </div>
                 </label>
@@ -1456,7 +1417,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                               </div>
                               <div className="flex-1 flex flex-col justify-between min-h-0">
                                 <p className="text-xs font-medium text-center line-clamp-2">{waterfall.name}</p>
-                                <p className="text-xs text-stone-600 font-semibold text-center mt-1">${waterfall.price.toLocaleString()}</p>
                               </div>
                             </div>
                           </CarouselItem>
@@ -1495,9 +1455,7 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                   <div className="flex items-center space-x-1">
                     <Sprout size={16} className="text-green-600" />
                     <span className="text-sm">
-                      Artificial Grass (+${extras.artificialGrass && extras.artificialGrassArea && !isNaN(parseFloat(extras.artificialGrassArea))
-                        ? (parseFloat(extras.artificialGrassArea) * ARTIFICIAL_GRASS_PRICE_PER_SQFT).toLocaleString()
-                        : '0'})
+                      Artificial Grass
                     </span>
                   </div>
                 </label>
@@ -1538,13 +1496,7 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                         min="0"
                         placeholder="sq ft"
                       />
-                      <span className="text-xs text-muted-foreground">${ARTIFICIAL_GRASS_PRICE_PER_SQFT}/sq ft</span>
                     </div>
-                    {extras.artificialGrassArea && !isNaN(parseFloat(extras.artificialGrassArea)) && parseFloat(extras.artificialGrassArea) > 0 && (
-                      <div className="text-xs text-green-600 font-medium">
-                        Total: ${(parseFloat(extras.artificialGrassArea) * ARTIFICIAL_GRASS_PRICE_PER_SQFT).toLocaleString()}
-                      </div>
-                    )}
                   </div>
                 )}
 
@@ -1598,7 +1550,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                                   {spa.brand === 'Glimmerglass' && (
                                     <p className="text-[10px] text-muted-foreground text-center">Glimmerglass</p>
                                   )}
-                                  <p className="text-xs text-primary font-semibold text-center mt-1">${spa.price.toLocaleString()}</p>
                                 </div>
                               </div>
                             </CarouselItem>
@@ -1647,7 +1598,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                                         </div>
                                         <div className="flex-1 flex flex-col justify-between min-h-0">
                                           <p className="text-xs font-medium text-center line-clamp-2">{finish.name}</p>
-                                          <p className="text-xs text-primary font-semibold text-center mt-1">+${finish.price.toLocaleString()}</p>
                                         </div>
                                       </div>
                                     </CarouselItem>
@@ -1700,7 +1650,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                               </div>
                               <div className="flex-1 flex flex-col justify-between min-h-0">
                                 <p className="text-xs font-medium text-center line-clamp-2">{ledge.name}</p>
-                                <p className="text-xs text-coral font-semibold text-center mt-1">${ledge.price.toLocaleString()}</p>
                               </div>
                             </div>
                           </CarouselItem>
@@ -1775,11 +1724,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                               </div>
                               <div className="flex-1 flex flex-col justify-between min-h-0">
                                 <p className="text-xs font-medium text-center line-clamp-2">{tile.name}</p>
-                                {tile.price > 0 && (
-                                  <p className="text-xs text-primary font-semibold text-center mt-1">
-                                    +${tile.price.toLocaleString()}
-                                  </p>
-                                )}
                               </div>
                             </div>
                           </CarouselItem>
@@ -2009,60 +1953,6 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
 
             </div>
 
-            {/* Final Price Display */}
-            <div className="mt-4 p-3 bg-gradient-to-r from-primary/10 to-teal/10 rounded-none border border-primary/30">
-              <div className="text-center">
-                <h5 className="text-sm font-medium text-muted-foreground">Total Configuration Price</h5>
-                <div className="space-y-1">
-                  <div className="text-sm text-muted-foreground line-through">
-                    $
-                    {(() => {
-                      // Calculate original price before discount
-                      let originalTotal = pool.price; // Original pool price before discount
-                      if (extras.concreteConstruction) originalTotal = originalTotal * 1.2;
-
-                      // Add all extras to original price
-                      const selectedFinish = finishOptions.find((finish) => finish.name === extras.finish);
-                      if (selectedFinish && selectedFinish.price) originalTotal += selectedFinish.price;
-                      if (extras.heater) {
-                        const selectedHeater = poolHeaters.find((heater) => heater.name === extras.heaterModel);
-                        if (selectedHeater) originalTotal += selectedHeater.price;
-                      }
-                      if (extras.jets) originalTotal += getExtraPrice("jets") * extras.jetQuantity;
-                      const linerOption = linerOptions.find((option) => option.name === extras.linerOption);
-                      if (linerOption && extras.linerOption !== "Standard Blue") originalTotal += 4500;
-                      const tileOption = tileOptions.find((option) => option.name === extras.tileOption);
-                      if (tileOption && extras.tiles) originalTotal += tileOption.price;
-                      const coverOption = coverOptions.find((option) => option.name === extras.coverOption);
-                      if (coverOption && extras.cover && coverOption.name !== "NO COVER")
-                        originalTotal += coverOption.price;
-                      const paverOption = paverOptions.find((option) => option.name === extras.paverOption);
-                      if (paverOption) originalTotal += paverOption.price;
-                      if (paverSurfaceArea && !isNaN(parseFloat(paverSurfaceArea))) {
-                        originalTotal += calculatePaverCost(paverSurfaceArea, extras.paverOption);
-                      }
-                      if (extras.spa) {
-                        const selectedSpa = spas.find((spa: any) => spa.model === extras.spaModel);
-                        if (selectedSpa) originalTotal += selectedSpa.price;
-                      }
-                      if (extras.tanningLedge) {
-                        const selectedLedge = tanningLedges.find(
-                          (ledge: any) => ledge.name === extras.tanningLedgeModel,
-                        );
-                        if (selectedLedge) originalTotal += selectedLedge.price;
-                      }
-                      if (extras.screenEnclosureArea > 0) {
-                        const pricePerSqFt = SCREEN_ENCLOSURE_PRICING[extras.screenEnclosureQuality as keyof typeof SCREEN_ENCLOSURE_PRICING] ?? SCREEN_ENCLOSURE_PRICING.standard;
-                        originalTotal += extras.screenEnclosureArea * pricePerSqFt;
-                      }
-                      // Apply project type multiplier
-                      return Math.round(originalTotal * priceMultiplier).toLocaleString();
-                    })()}
-                  </div>
-                  <div className="text-2xl font-bold text-foreground">${calculateTotalPrice().toLocaleString()}</div>
-                </div>
-              </div>
-            </div>
 
           </div>
         )}

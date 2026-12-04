@@ -58,11 +58,7 @@ export function DynamicFeatureRenderer({ productType, selectedExtras, onExtrasCh
               <span className="flex items-center gap-2 shrink-0">
                 {selectedOption && selectedOption.name !== 'None' ? (
                   <span className="text-xs font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
-                    {selectedOption.price > 0 ? `+${fmt(selectedOption.price)}` : 'Included'}
-                  </span>
-                ) : choices.some(o => o.price > 0) ? (
-                  <span className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
-                    from {fmt(Math.min(...choices.filter(o => o.price > 0).map(o => o.price)))}
+                    {selectedOption.price > 0 ? '' : 'Included'}
                   </span>
                 ) : null}
                 <ChevronDown
@@ -79,7 +75,7 @@ export function DynamicFeatureRenderer({ productType, selectedExtras, onExtrasCh
                     key: `${feature.id}-${option.name}-${idx}`,
                     name: option.name,
                     image: option.image,
-                    priceLabel: option.price > 0 ? `+$${option.price.toLocaleString()}` : 'Included',
+                    priceLabel: option.price > 0 ? '' : 'Included',
                     selected: selectedExtras[feature.id] === option.name,
                     onSelect: () =>
                       onExtrasChange({
@@ -227,7 +223,7 @@ export function DynamicFeatureRenderer({ productType, selectedExtras, onExtrasCh
                   key: f.id,
                   name: f.label,
                   image: f.image,
-                  priceLabel: f.basePrice ? `+${fmt(f.basePrice)}` : 'Included',
+                  priceLabel: f.basePrice ? '' : 'Included',
                   selected: !!selectedExtras[f.id],
                   onSelect: () => onExtrasChange({ ...selectedExtras, [f.id]: !selectedExtras[f.id] }),
                 }))}

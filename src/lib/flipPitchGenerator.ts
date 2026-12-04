@@ -91,7 +91,6 @@ export function generateFlipPitch({ context, branch, manifest, page }: PitchInpu
     parts.push(view.values.slice(0, 2).map((v) => `${v.label.toLowerCase()} ${v.value}`).join(', ') + '.');
   } else {
     if (heading) parts.push(`${heading}.`);
-    if (price) parts.push(`Turnkey from ${price}, delivery and installation included.`);
   }
 
   if (view?.options.length) {
@@ -119,7 +118,7 @@ export function generateActions(
   /* What the guest can choose right here, right now. */
   view?.options.slice(0, 3).forEach((o) => {
     actions.push({
-      label: o.price ? `${o.label} · ${o.price}` : o.label,
+      label: o.label,
       type: 'flip_option',
       payload: o.label,
     });

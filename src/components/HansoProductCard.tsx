@@ -59,10 +59,6 @@ const HansoProductCard = ({ line }: HansoProductCardProps) => {
 
             <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
               <div>
-                <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
-                <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                  ${(fromPrice * priceMultiplier).toLocaleString()}
-                </p>
                 {projectType === "commercial" && (
                   <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Commercial Rate</p>
                 )}
@@ -132,24 +128,21 @@ const HansoProductCard = ({ line }: HansoProductCardProps) => {
                     className={`border px-3 py-2 text-left ${i === sizeIdx ? "border-foreground bg-foreground/5" : "border-border/60"}`}
                   >
                     <span className="block text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{s.label}</span>
-                    <span className="block font-serif text-lg font-light text-foreground">
-                      ${(s.price * priceMultiplier).toLocaleString()}
-                    </span>
                   </button>
                 ))}
               </div>
               <div className="flex items-center justify-between border-t border-border/60 pt-3">
                 <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Selected size</span>
                 <span className="font-serif text-lg font-light text-foreground">
-                  {size.label} · ${(size.price * priceMultiplier).toLocaleString()}
+                  {size.label}
                 </span>
               </div>
               <div className="border-t border-border/60 pt-3">
                 <p className="text-[9px] uppercase tracking-[0.4em] text-muted-foreground mb-1">Good to know</p>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   {line.id === "hanso-awning"
-                    ? "The awning mounts to a wall, ceiling or soffit, and Wonderlands handles the delivery, the permits and the professional installation."
-                    : "Every Hansø pergola stands freestanding or wall mounted, and Wonderlands handles the delivery, the permits and the professional installation."}
+                    ? "The awning mounts to a wall, ceiling or soffit, and Wonderlands handles the delivery and the permits."
+                    : "Every Hansø pergola stands freestanding or wall mounted, and Wonderlands handles the delivery and the permits."}
                 </p>
               </div>
             </div>

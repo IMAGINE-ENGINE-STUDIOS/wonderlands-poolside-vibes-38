@@ -380,10 +380,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
           </h3>
           <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
             <div>
-              <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
-              <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                ${getTotalPoolPrice().toLocaleString()}
-              </p>
               <InstallationNote className="mt-2 !text-[9px]" />
               {projectType === 'commercial' && (
                 <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Commercial Rate</p>
@@ -405,10 +401,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
               <dd className="text-right text-foreground">{pool.depth}</dd>
             </div>
           )}
-          <div className="flex items-baseline justify-between gap-4 py-2.5">
-            <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Installation</dt>
-            <dd className="text-right text-foreground">{getInstallationTime()} weeks</dd>
-          </div>
           <div className="flex items-baseline justify-between gap-4 py-2.5">
             <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Warranty</dt>
             <dd className="text-right font-medium text-foreground">{pool.warranty}</dd>
@@ -507,11 +499,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                         </div>
                         <div className="flex-1 flex flex-col justify-between min-h-0">
                           <p className="text-xs font-medium text-center line-clamp-2">{paver.name}</p>
-                          {paver.pricePerSqFt > 0 && (
-                            <p className="text-xs text-primary font-semibold text-center mt-1">
-                              ${paver.pricePerSqFt}/sq ft
-                            </p>
-                          )}
                           <PaverDisplayLines info={paver.display} className="mt-1" />
                         </div>
                       </div>
@@ -537,11 +524,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                   }} 
                   className="mb-2" 
                 />
-                {options.paverSurfaceArea && !isNaN(parseFloat(options.paverSurfaceArea)) && (
-                  <div className="text-xs text-green-600 font-medium">
-                    Calculated Cost: ${(parseFloat(options.paverSurfaceArea) * (paverOptions.find(p => p.name === options.paverOption)?.pricePerSqFt || 20)).toLocaleString()} ({options.paverSurfaceArea} sq ft × ${paverOptions.find(p => p.name === options.paverOption)?.pricePerSqFt || 20}/sq ft)
-                  </div>
-                )}
               </div>
                 </div>
               </AccordionContent>
@@ -584,9 +566,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                         </div>
                         <div className="flex-1 flex flex-col justify-between min-h-0">
                           <p className="text-xs font-medium text-center line-clamp-2">{quality.name}</p>
-                          <p className="text-xs text-primary font-semibold text-center mt-1">
-                            ${quality.price}/sq ft
-                          </p>
                         </div>
                       </div>
                     </CarouselItem>
@@ -612,20 +591,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                   }}
                   className="mb-2"
                 />
-                {options.screenEnclosureArea > 0 && (
-                  <div className="text-xs text-green-600 font-medium">
-                    Calculated Cost: ${(() => {
-                      let pricePerSqFt = 22;
-                      if (options.screenEnclosureQuality === 'deluxe') pricePerSqFt = 24;
-                      if (options.screenEnclosureQuality === 'premium') pricePerSqFt = 26;
-                      return (options.screenEnclosureArea * pricePerSqFt).toLocaleString();
-                    })()} ({options.screenEnclosureArea} sq ft × ${(() => {
-                      if (options.screenEnclosureQuality === 'deluxe') return '24';
-                      if (options.screenEnclosureQuality === 'premium') return '26';
-                      return '22';
-                    })()}/sq ft)
-                  </div>
-                )}
               </div>
                 </div>
               </AccordionContent>
@@ -648,9 +613,7 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                       key: 'tiles',
                       name: 'Pool Tiles',
                       image: tileOptions[0]?.image,
-                      priceLabel: options.tiles
-                        ? `+$${(tileOptions.find(t => t.name === options.tileOption)?.price || 0).toLocaleString()}`
-                        : `from $${Math.min(...tileOptions.map(t => t.price || 0)).toLocaleString()}`,
+                      priceLabel: '',
                       selected: options.tiles,
                       onSelect: () => toggleOption('tiles'),
                     },
@@ -658,9 +621,7 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                       key: 'poolHeater',
                       name: 'Pool Heater',
                       icon: <Thermometer className="h-8 w-8 text-primary" />,
-                      priceLabel: options.poolHeater
-                        ? `+$${(heaterOptions.find(h => h.name === options.heaterModel)?.price || 0).toLocaleString()}`
-                        : `from $${Math.min(...heaterOptions.map(h => h.price)).toLocaleString()}`,
+                      priceLabel: '',
                       selected: options.poolHeater,
                       onSelect: () => toggleOption('poolHeater'),
                     },
@@ -668,9 +629,7 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                       key: 'rockyWaterfalls',
                       name: 'Rocky Waterfalls',
                       image: rockyWaterfallsTypes[0]?.image,
-                      priceLabel: options.rockyWaterfalls
-                        ? `+$${(rockyWaterfallsTypes.find(t => t.name === options.rockyWaterfallsType)?.price || 17500).toLocaleString()}`
-                        : `from $${Math.min(...rockyWaterfallsTypes.map(t => t.price)).toLocaleString()}`,
+                      priceLabel: '',
                       selected: options.rockyWaterfalls,
                       onSelect: () => toggleOption('rockyWaterfalls'),
                     },
@@ -678,9 +637,7 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                       key: 'addSpa',
                       name: 'Gilmer Spa',
                       image: gilmerSpaOptions[0]?.image,
-                      priceLabel: options.addSpa
-                        ? `+$${(gilmerSpaOptions.find(s => s.name === options.spaOption)?.price || 0).toLocaleString()}`
-                        : `from $${Math.min(...gilmerSpaOptions.map(s => s.price)).toLocaleString()}`,
+                      priceLabel: '',
                       selected: options.addSpa,
                       onSelect: () =>
                         setOptions((prev) => ({
@@ -695,7 +652,7 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                           key: 'concreteConstruction',
                           name: 'Make it on Concrete',
                           image: concreteDeckTexture,
-                          priceLabel: '+$15,000',
+                          priceLabel: '',
                           selected: options.concreteConstruction,
                           onSelect: () => toggleOption('concreteConstruction'),
                         }]
@@ -728,11 +685,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                               </div>
                               <div className="flex-1 flex flex-col justify-between min-h-0">
                                 <p className="text-xs font-medium text-center line-clamp-2">{tile.name}</p>
-                                {tile.price > 0 && (
-                                  <p className="text-xs text-primary font-semibold text-center mt-1">
-                                    +${tile.price.toLocaleString()}
-                                  </p>
-                                )}
                               </div>
                             </div>
                           </CarouselItem>
@@ -766,7 +718,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                               </div>
                               <div className="flex-1 flex flex-col justify-between min-h-0">
                                 <p className="text-xs font-medium text-center line-clamp-2">{heater.name}</p>
-                                <p className="text-xs text-coral font-semibold text-center mt-1">${heater.price.toLocaleString()}</p>
                               </div>
                             </div>
                           </CarouselItem>
@@ -809,7 +760,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                               </div>
                               <div className="flex-1 flex flex-col justify-between min-h-0">
                                 <p className="text-xs font-medium text-center line-clamp-2">{waterfall.name}</p>
-                                <p className="text-xs text-stone-600 font-semibold text-center mt-1">${waterfall.price.toLocaleString()}</p>
                               </div>
                             </div>
                           </CarouselItem>
@@ -866,7 +816,6 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                               </div>
                               <div className="flex-1 flex flex-col justify-between min-h-0">
                                 <p className="text-xs font-medium text-center line-clamp-2">{spa.name}</p>
-                                <p className="text-xs text-coral font-semibold text-center mt-1">${spa.price.toLocaleString()}</p>
                               </div>
                             </div>
                           </CarouselItem>
@@ -905,30 +854,12 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
             {/* Pricing Section */}
             <div className="space-y-4">
               <div className="bg-gradient-to-r from-primary/5 to-teal/5 rounded-none p-4 border border-primary/10">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium text-muted-foreground">Pool Base Price</span>
-                  <span className="text-lg font-bold text-foreground">${pool.price.toLocaleString()}</span>
-                </div>
                 
                 {calculateTotal() > 0 && (
                   <>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-muted-foreground">Selected Options</span>
-                      <span className="text-lg font-bold text-foreground">+${calculateTotal().toLocaleString()}</span>
-                    </div>
-                    <Separator className="my-2" />
                   </>
                 )}
                 
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Star className="h-4 w-4 text-primary" />
-                    <span className="text-base font-semibold text-foreground">Total Price</span>
-                  </div>
-                  <span className="text-2xl font-bold text-primary">
-                    ${(pool.price + calculateTotal()).toLocaleString()}
-                  </span>
-                </div>
               </div>
 
               <InstallationNote className="mb-2" />
@@ -1082,7 +1013,7 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
             ...(options.pavers && options.paverSurfaceArea && !isNaN(parseFloat(options.paverSurfaceArea)) ? [{
               name: `Paver Installation: ${options.paverOption}`, 
               price: parseFloat(options.paverSurfaceArea) * (paverOptions.find(p => p.name === options.paverOption)?.pricePerSqFt || 20),
-              description: `${options.paverSurfaceArea} sq ft at $${paverOptions.find(p => p.name === options.paverOption)?.pricePerSqFt || 20} per sq ft`,
+              description: `${options.paverSurfaceArea} sq ft`,
               category: 'pavers',
               image: paverOptions.find(p => p.name === options.paverOption)?.image || '/media/4511f6d7-594e-4c22-bd69-221e519f2f34.webp'
             }] : []),
@@ -1104,14 +1035,14 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
             ...(options.poolHeater ? [{ 
               name: `Pool Heater: ${options.heaterModel}`, 
               price: heaterOptions.find(h => h.name === options.heaterModel)?.price || 0,
-              description: 'Professional heater installation included',
+              description: 'Pool heater',
               category: 'heating'
             }] : []),
             ...(options.addSpa ? [{
               name: `Spa: ${options.spaOption || 'Gilmer Spa'}`,
               price: gilmerSpaOptions.find(s => s.name === options.spaOption)?.price || 0,
               image: gilmerSpaOptions.find(s => s.name === options.spaOption)?.image,
-              description: 'Gilmer Glass spa add-on (installed with pool)',
+              description: 'Gilmer Glass spa add-on',
               category: 'spa'
             }] : []),
             ...(options.concreteConstruction ? [{ 

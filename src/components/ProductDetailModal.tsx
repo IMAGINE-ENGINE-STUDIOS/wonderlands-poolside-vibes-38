@@ -64,14 +64,6 @@ const ProductDetailModal = ({ product, isOpen, onClose, onRequestQuote }: Produc
 
           {/* Product Information */}
           <div className="space-y-6">
-            {/* Price */}
-            <div className="flex items-center gap-3">
-              <DollarSign className="h-6 w-6 text-teal" />
-              <span className="text-3xl font-bold text-foreground">
-                ${product.price.toLocaleString()}
-              </span>
-            </div>
-
             <Separator />
 
             {/* Specifications */}

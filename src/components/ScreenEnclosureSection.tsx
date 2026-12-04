@@ -112,10 +112,6 @@ const ScreenEnclosureSection = () => {
                     </h3>
                     <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                       <div>
-                        <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Rate</p>
-                        <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                          ${enclosure.pricePerSqFt}<span className="text-sm">/sq ft</span>
-                        </p>
                       </div>
                     </div>
                   </div>
@@ -223,14 +219,7 @@ const ScreenEnclosureSection = () => {
                     
                     <div className="bg-muted/50 p-4 rounded-none">
                       <div className="flex items-center justify-between text-sm text-muted-foreground mb-1">
-                        <span>Rate: ${selectedEnclosure.pricePerSqFt}/sq ft</span>
                         <span>Area: {squareFootage} sq ft</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <DollarSign className="h-5 w-5 text-teal" />
-                        <span className="text-2xl font-bold text-foreground">
-                          ${calculatePrice(selectedEnclosure, squareFootage).toLocaleString()}
-                        </span>
                       </div>
                     </div>
                   </div>

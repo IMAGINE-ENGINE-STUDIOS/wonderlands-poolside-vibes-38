@@ -125,8 +125,6 @@ const PatioFencingSection = () => {
 
                   <div className="flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                     <div>
-                      <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Rate</p>
-                      <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">${fencing.pricePerLinearFt}<span className="text-sm text-muted-foreground">/linear ft</span></p>
                     </div>
                   </div>
 
@@ -178,7 +176,7 @@ const PatioFencingSection = () => {
                 {
                   num: "03",
                   title: "Full Assembly",
-                  text: "Professional installation included with standard spacing for a clean, uniform look."
+                  text: "Full assembly with standard spacing for a clean, uniform look."
                 }
               ].map((item) => (
                 <div
@@ -251,17 +249,10 @@ const PatioFencingSection = () => {
 
                     <div className="bg-muted/50 p-4 rounded-none">
                       <div className="flex items-center justify-between text-sm text-muted-foreground mb-1">
-                        <span>Rate: ${selectedFencing.pricePerLinearFt}/linear ft</span>
                         <span>Length: {linearFeet} linear ft</span>
                       </div>
                       <div className="text-xs text-muted-foreground mb-2">
                         Color: {getColorName()}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <DollarSign className="h-5 w-5 text-teal" />
-                        <span className="text-2xl font-bold text-foreground">
-                          ${calculatePrice(selectedFencing, linearFeet).toLocaleString()}
-                        </span>
                       </div>
                     </div>
                   </div>

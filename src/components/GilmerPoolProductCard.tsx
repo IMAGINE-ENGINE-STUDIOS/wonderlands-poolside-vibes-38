@@ -350,16 +350,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
             {pool.model}
           </CardTitle>
           <div className="md:text-right">
-            <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
-            <div className="font-serif text-3xl font-light text-foreground">
-              ${getTotalPoolPrice().toLocaleString()}
-            </div>
             <InstallationNote className="mt-2 !text-[9px]" />
-            {calculateExtrasTotal() > 0 && (
-              <div className="text-xs text-muted-foreground">
-                + ${calculateExtrasTotal().toLocaleString()} extras
-              </div>
-            )}
             {projectType === 'commercial' && (
               <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Commercial Rate</p>
             )}
@@ -462,7 +453,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                     <SelectContent>
                       {paverOptions.map((paver) => (
                         <SelectItem key={paver.name} value={paver.name}>
-                          {paver.name} (${paver.pricePerSqFt}/sq ft)
+                          {paver.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -483,11 +474,6 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                       placeholder="Enter sq ft"
                     />
                   </div>
-                  {extras.paverSurfaceArea && !isNaN(parseFloat(extras.paverSurfaceArea)) && (
-                    <div className="text-xs text-green-600 font-medium">
-                      Total: ${(parseFloat(extras.paverSurfaceArea) * (paverOptions.find(p => p.name === extras.paverOption)?.pricePerSqFt || 20)).toLocaleString()}
-                    </div>
-                  )}
                 </div>
               )}
             </div>
@@ -513,7 +499,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                     <SelectContent>
                       {screenEnclosureQualities.map((quality) => (
                         <SelectItem key={quality.name} value={quality.name}>
-                          {quality.name} (${quality.price.toLocaleString()}/1000 sq ft)
+                          {quality.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -553,7 +539,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                   <SelectContent>
                     {heaterOptions.map((heater) => (
                       <SelectItem key={heater.name} value={heater.name}>
-                        {heater.name} (+${heater.price.toLocaleString()})
+                        {heater.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -609,7 +595,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                   <SelectContent>
                     {coverOptions.map((cover) => (
                       <SelectItem key={cover.name} value={cover.name}>
-                        {cover.name} (+${cover.price.toLocaleString()})
+                        {cover.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -642,7 +628,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                 />
                 <div className="flex items-center space-x-1">
                   <Waves size={16} className="text-stone-600" />
-                  <span className="font-medium">Rocky Waterfalls (+${extras.rockyWaterfalls ? (rockyWaterfallsTypes.find(t => t.name === extras.rockyWaterfallsType)?.price || 17500).toLocaleString() : '0'})</span>
+                  <span className="font-medium">Rocky Waterfalls</span>
                 </div>
               </label>
               {extras.rockyWaterfalls && (
@@ -658,7 +644,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                     <SelectContent>
                       {rockyWaterfallsTypes.map((waterfall) => (
                         <SelectItem key={waterfall.name} value={waterfall.name}>
-                          {waterfall.name} (+${waterfall.price.toLocaleString()})
+                          {waterfall.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -702,7 +688,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                   <SelectContent>
                     {gilmerSpaOptions.map((spa) => (
                       <SelectItem key={spa.name} value={spa.name}>
-                        {spa.name} (+${spa.price.toLocaleString()})
+                        {spa.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -730,7 +716,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                   <SelectContent>
                     {gilmerTanningLedgeOptions.map((ledge) => (
                       <SelectItem key={ledge.name} value={ledge.name}>
-                        {ledge.name} (+${ledge.price.toLocaleString()})
+                        {ledge.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -780,13 +766,7 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
                       className="w-24 h-8"
                       placeholder="sq ft"
                     />
-                    <span className="text-xs text-muted-foreground">${ARTIFICIAL_GRASS_PRICE_PER_SQFT}/sq ft</span>
                   </div>
-                  {extras.artificialGrassArea && !isNaN(parseFloat(extras.artificialGrassArea)) && parseFloat(extras.artificialGrassArea) > 0 && (
-                    <div className="text-xs text-green-600 font-medium">
-                      Total: ${(parseFloat(extras.artificialGrassArea) * ARTIFICIAL_GRASS_PRICE_PER_SQFT).toLocaleString()}
-                    </div>
-                  )}
                 </div>
               )}
             </div>

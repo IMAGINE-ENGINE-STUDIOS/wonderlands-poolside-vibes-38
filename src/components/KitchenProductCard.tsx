@@ -88,13 +88,6 @@ const KitchenProductCard = ({ product }: KitchenProductCardProps) => {
               <div>
                 {priced ? (
                   <>
-                    <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">
-                      {perUnit ? "Price" : "From"}
-                    </p>
-                    <p className="font-serif text-2xl font-light text-foreground sm:text-3xl">
-                      {money((product.price ?? 0) * priceMultiplier, perUnit)}
-                      {unitSuffix}
-                    </p>
                     {projectType === "commercial" && (
                       <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                         Commercial Rate
@@ -165,16 +158,6 @@ const KitchenProductCard = ({ product }: KitchenProductCardProps) => {
                 selectedExtras={extras}
                 onExtrasChange={setExtras}
               />
-              {extrasTotal > 0 && (
-                <div className="flex items-center justify-between border-t border-border/60 pt-3">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                    Selected services
-                  </span>
-                  <span className="font-serif text-lg font-light text-foreground">
-                    +{money(extrasTotal)}
-                  </span>
-                </div>
-              )}
               <div className="border-t border-border/60 pt-3">
                 <p className="mb-1 text-[9px] uppercase tracking-[0.4em] text-muted-foreground">
                   The house standard

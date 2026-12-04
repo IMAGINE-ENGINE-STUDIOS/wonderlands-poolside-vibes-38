@@ -143,7 +143,7 @@ const buildItems = (f: FeatureConfig, ctx: StudioContext, prefix = ""): StudioOp
       out.push({
         label: prefix ? `${prefix}: ${name}` : name,
         price,
-        priceLabel: price > 0 ? `${money(price)}${unit}` : "Included",
+        priceLabel: price > 0 ? "" : "Included",
         unit: unitKind,
         image: o.image,
         color: o.color,
@@ -157,7 +157,7 @@ const buildItems = (f: FeatureConfig, ctx: StudioContext, prefix = ""): StudioOp
     out.push({
       label: prefix ? `${prefix}: ${f.label}` : f.label,
       price: base,
-      priceLabel: base > 0 ? `${money(base)}${unit}` : "Included",
+      priceLabel: base > 0 ? "" : "Included",
       unit: unitKind,
       image: f.image,
       note: f.description,

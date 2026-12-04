@@ -76,7 +76,7 @@ export const ITEMS: Item[] = [
     images: [lathamGilmerBanner, sapphireFinish],
     description:
       "Engineered fiberglass shells and custom concrete geometries, delivered turnkey. Every vessel is drawn around the house it belongs to — sightlines, sun path, and the way water holds the sky.",
-    notes: ["Latham & Glimmerglass shells", "Turnkey installation included", "3.5x design multiplier"],
+    notes: ["Latham & Glimmerglass shells", "3.5x design multiplier"],
   },
   {
     id: "saunas",
@@ -95,7 +95,7 @@ export const ITEMS: Item[] = [
     layout: "duo",
     images: [kitchenBanner, kitchenIslandAsset.url, kitchenGrayAsset.url],
     description:
-      "Outdoor kitchens built two ways: a Weston Stone block body with stainless fronts, or marine grade HDPE cabinetry, with granite tops in the same stone, brand grills, workstation sinks and copper hoods. Every line is priced on its own, with delivery and installation included.",
+      "Outdoor kitchens built two ways: a Weston Stone block body with stainless fronts, or marine grade HDPE cabinetry, with granite tops in the same stone, brand grills, workstation sinks and copper hoods. Every line is priced on its own.",
     notes: ["Stone block and stainless builds", "Granite tops with matching backsplash", "Grills, sinks, fridges and hoods"],
   },
   {
@@ -405,7 +405,7 @@ const BackFace: React.FC = () => (
     </p>
     <div className="h-px w-12 bg-current opacity-40" />
     <p className="max-w-xs text-[11px] leading-relaxed opacity-60">
-      Every discipline in this index is delivered turnkey, with installation at your home address included.
+      Every discipline in this index is delivered to your home address.
     </p>
   </div>
 );

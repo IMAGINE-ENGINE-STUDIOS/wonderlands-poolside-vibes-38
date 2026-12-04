@@ -1533,7 +1533,7 @@ const WonderlandsStudio = () => {
         const perSqFt = linerOption.price || 20;
         const linerTotal = sqft * perSqFt;
         extrasBreakdown.push({
-          name: `${linerOption.name} Liner (${sqft} sqft @ $${perSqFt}/sqft)`,
+          name: `${linerOption.name} Liner (${sqft} sqft)`,
           price: linerTotal,
           image: linerOption.image
         });
@@ -1552,7 +1552,7 @@ const WonderlandsStudio = () => {
       const pricePerSqFt = getPaverPricePerSqFt(selectedExtras.paverOption);
       const selectedPaver = paverTypes.find((p) => p.name === selectedExtras.paverOption);
       extrasBreakdown.push({
-        name: `${selectedExtras.paverOption} (${paverAreaStr} sq ft @ $${pricePerSqFt}/sqft)`,
+        name: `${selectedExtras.paverOption} (${paverAreaStr} sq ft)`,
         price: calculatePaverCost(paverAreaStr, selectedExtras.paverOption),
         image: selectedPaver?.image || '/media/08c51883-4e87-4344-b773-ec0a6d575b54.webp',
       });
@@ -1561,7 +1561,7 @@ const WonderlandsStudio = () => {
     // Add independent coping (unlinked from the deck)
     if (selectedCopingType && copingCost() > 0) {
       extrasBreakdown.push({
-        name: `${selectedCopingType.name} (${copingBandSqFt(selectedProduct)} sq ft @ $${selectedCopingType.basePrice}/sqft)`,
+        name: `${selectedCopingType.name} (${copingBandSqFt(selectedProduct)} sq ft)`,
         price: copingCost(),
         image: selectedCopingType.image || '/media/08c51883-4e87-4344-b773-ec0a6d575b54.webp',
       });
@@ -1640,7 +1640,7 @@ const WonderlandsStudio = () => {
       const grassArea = parseFloat(selectedExtras.artificialGrassArea);
       const grassOption = artificialGrassOptions.find(g => g.name === selectedExtras.artificialGrassColor);
       extrasBreakdown.push({
-        name: `Artificial Grass - ${selectedExtras.artificialGrassColor} (${grassArea} sq ft @ $${getGrassPricePerSqFt(selectedExtras.artificialGrassColor)}/sqft)`,
+        name: `Artificial Grass - ${selectedExtras.artificialGrassColor} (${grassArea} sq ft)`,
         price: calculateGrassCost(grassArea, selectedExtras.artificialGrassColor),
         image: grassOption?.image || ''
       });
@@ -1789,7 +1789,7 @@ const WonderlandsStudio = () => {
         const sqft = calculatePoolLinerArea(selectedProduct.dimensions);
         const perSqFt = linerOption.price || 20;
         extrasArray.push({
-          name: `${selectedExtras.linerOption} Liner (${sqft} sqft @ $${perSqFt}/sqft)`,
+          name: `${selectedExtras.linerOption} Liner (${sqft} sqft)`,
           key: 'liner',
           price: sqft * perSqFt
         });
@@ -2306,9 +2306,6 @@ const WonderlandsStudio = () => {
                               <h4 className="font-medium text-sm truncate">
                                 {product.model || product.name}
                               </h4>
-                              <p className="text-xs text-zinc-500">
-                                ${getProductPrice(product).toLocaleString()}
-                              </p>
                               {getProductCategoryLabel(product, activeTab) && <Badge variant="secondary" className="text-xs mt-1">
                                 {getProductCategoryLabel(product, activeTab)}
                               </Badge>}
@@ -2431,9 +2428,6 @@ const WonderlandsStudio = () => {
                             <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
                               {selectedProduct.model || selectedProduct.name}
                             </h1>
-                            <p className="mt-2 text-2xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50 sm:text-[28px]">
-                              ${getProductPrice(selectedProduct).toLocaleString()}
-                            </p>
                           </div>
                           <button
                             type="button"
@@ -2532,9 +2526,6 @@ const WonderlandsStudio = () => {
                                       <div className="cursor-pointer rounded-2xl border border-black/5 bg-white p-3 h-full transition-all duration-200 hover:shadow-md dark:border-white/10 dark:bg-zinc-900">
                                         <img loading="lazy" decoding="async" src={option.image} alt={option.name} className="w-full h-16 object-cover rounded" />
                                         <p className="text-xs font-medium mt-1 truncate">{option.name}</p>
-                                        <p className="text-sm font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                          ${option.price}/sq ft
-                                        </p>
                                         {option.category === 'sample' && <Badge variant="secondary" className="text-xs mt-1">Sample</Badge>}
                                       </div>
                                     </CarouselItem>)}
@@ -2580,9 +2571,6 @@ const WonderlandsStudio = () => {
                                       <div className="cursor-pointer rounded-2xl border border-black/5 bg-white p-3 h-full transition-all duration-200 hover:shadow-md dark:border-white/10 dark:bg-zinc-900">
                                         <img loading="lazy" decoding="async" src={option.image} alt={option.name} className="w-full h-16 object-cover rounded" />
                                         <p className="text-xs font-medium mt-1 truncate">{option.name}</p>
-                                        <p className="text-sm font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                          ${option.price.toLocaleString()}
-                                        </p>
                                         {option.category === 'sample' && <Badge variant="secondary" className="text-xs mt-1">Sample</Badge>}
                                       </div>
                                     </CarouselItem>)}
@@ -2628,9 +2616,6 @@ const WonderlandsStudio = () => {
                                       <div className="cursor-pointer rounded-2xl border border-black/5 bg-white p-3 h-full transition-all duration-200 hover:shadow-md dark:border-white/10 dark:bg-zinc-900">
                                         <img loading="lazy" decoding="async" src={option.image} alt={option.name} className="w-full h-16 object-cover rounded" />
                                         <p className="text-xs font-medium mt-1 truncate">{option.name}</p>
-                                        <p className="text-sm font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                          ${option.price.toLocaleString()}
-                                        </p>
                                         {option.category === 'sample' && <Badge variant="secondary" className="text-xs mt-1">Sample</Badge>}
                                       </div>
                                     </CarouselItem>)}
@@ -2676,9 +2661,6 @@ const WonderlandsStudio = () => {
                                       <div className="cursor-pointer rounded-2xl border border-black/5 bg-white p-3 h-full transition-all duration-200 hover:shadow-md dark:border-white/10 dark:bg-zinc-900">
                                         <img loading="lazy" decoding="async" src={option.image} alt={option.name} className="w-full h-16 object-cover rounded" />
                                         <p className="text-xs font-medium mt-1 truncate">{option.name}</p>
-                                        <p className="text-sm font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                          ${option.price.toLocaleString()}
-                                        </p>
                                         {option.category === 'sample' && <Badge variant="secondary" className="text-xs mt-1">Sample</Badge>}
                                       </div>
                                     </CarouselItem>)}
@@ -2724,9 +2706,6 @@ const WonderlandsStudio = () => {
                                       <div className="cursor-pointer rounded-2xl border border-black/5 bg-white p-3 h-full transition-all duration-200 hover:shadow-md dark:border-white/10 dark:bg-zinc-900">
                                         <img loading="lazy" decoding="async" src={option.image} alt={option.name} className="w-full h-16 object-cover rounded" />
                                         <p className="text-xs font-medium mt-1 truncate">{option.name}</p>
-                                        <p className="text-sm font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                          ${option.price.toLocaleString()}
-                                        </p>
                                         {option.category === 'sample' && <Badge variant="secondary" className="text-xs mt-1">Sample</Badge>}
                                       </div>
                                     </CarouselItem>)}
@@ -2800,11 +2779,6 @@ const WonderlandsStudio = () => {
                                 onChange={(e) => setSelectedExtras((prev: any) => ({ ...prev, categoryQuantity: e.target.value }))}
                                 className="w-40"
                               />
-                              <p className="text-sm tabular-nums text-zinc-500 dark:text-zinc-400">
-                                {qty > 0
-                                  ? `${qty.toLocaleString()} ${unitLabel(unit)} × $${getProductPrice(selectedProduct).toLocaleString()}/${unitLabel(unit)} = $${(qty * getProductPrice(selectedProduct)).toLocaleString()}`
-                                  : `$${getProductPrice(selectedProduct).toLocaleString()} per ${unitLabel(unit)}`}
-                              </p>
                             </div>
                           );
                         })()}
@@ -2838,7 +2812,7 @@ const WonderlandsStudio = () => {
                               </div>
                               <div className="flex gap-2">
                                 <Check className="h-4 w-4 shrink-0 text-zinc-400" />
-                                <span className="text-sm text-zinc-600 dark:text-zinc-400">Delivery, permits & professional installation</span>
+                                <span className="text-sm text-zinc-600 dark:text-zinc-400">Delivery & permits</span>
                               </div>
                               <div className="flex gap-2">
                                 <Check className="h-4 w-4 shrink-0 text-zinc-400" />
@@ -2981,11 +2955,6 @@ const WonderlandsStudio = () => {
                                     <div className="flex flex-col gap-0.5">
                                       <p className="text-xs font-medium text-center truncate">{finish.name}</p>
                                       <p className="text-[10px] uppercase tracking-[0.14em] text-zinc-400 text-center font-semibold truncate">{finish.collection}</p>
-                                      {finish.price && (
-                                        <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                          +${finish.price.toLocaleString()}
-                                        </p>
-                                      )}
                                     </div>
                                   </div>
                                 </CarouselItem>
@@ -3067,9 +3036,6 @@ const WonderlandsStudio = () => {
                                       {liner.type && liner.type !== "Standard" && (
                                         <p className="text-[10px] uppercase tracking-[0.14em] text-zinc-400 text-center font-semibold">{liner.type}</p>
                                       )}
-                                      <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                        +$4,500
-                                      </p>
                                     </div>
                                   </div>
                                 </CarouselItem>
@@ -3132,9 +3098,6 @@ const WonderlandsStudio = () => {
                                     </div>
                                     <div className="flex flex-col gap-0.5">
                                       <p className="text-xs font-medium text-center truncate">{tile.name}</p>
-                                      <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                        +${tile.price.toLocaleString()}
-                                      </p>
                                     </div>
                                   </div>
                                 </CarouselItem>
@@ -3191,9 +3154,6 @@ const WonderlandsStudio = () => {
                                       </div>
                                       <div className="flex flex-col gap-0.5">
                                         <p className="text-xs font-medium text-center truncate">{cover.name}</p>
-                                        <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                          +${cover.price.toLocaleString()}
-                                        </p>
                                       </div>
                                     </div>
                                   </CarouselItem>
@@ -3222,7 +3182,7 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center space-x-1">
                                 <Zap size={16} className="text-zinc-400" />
                                 <span className="text-sm font-semibold">
-                                  Spa Jets (+${(getExtraPrice('jets') * (selectedExtras.jetQuantity || 1)).toLocaleString()})
+                                  Spa Jets
                                 </span>
                               </div>
                             </label>
@@ -3319,9 +3279,6 @@ const WonderlandsStudio = () => {
                                           {spa.brand === 'Glimmerglass' && (
                                             <p className="text-[10px] text-zinc-500 dark:text-zinc-400 text-center">Glimmerglass</p>
                                           )}
-                                          <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                            +${spa.price.toLocaleString()}
-                                          </p>
                                         </div>
                                       </div>
                                     </CarouselItem>
@@ -3393,9 +3350,6 @@ const WonderlandsStudio = () => {
                                             </div>
                                             <div className="flex flex-col gap-0.5">
                                               <p className="text-xs font-medium text-center truncate">{finish.name}</p>
-                                              <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                                +${finish.price.toLocaleString()}
-                                              </p>
                                             </div>
                                           </div>
                                         </CarouselItem>
@@ -3455,9 +3409,6 @@ const WonderlandsStudio = () => {
                                       </div>
                                       <div className="flex flex-col gap-0.5">
                                         <p className="text-xs font-medium text-center truncate">{ledge.name}</p>
-                                        <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                          +${ledge.price.toLocaleString()}
-                                        </p>
                                       </div>
                                     </div>
                                   </CarouselItem>
@@ -3499,7 +3450,6 @@ const WonderlandsStudio = () => {
                                     </div>
                                     <div className="flex flex-col gap-0.5">
                                       <p className="text-xs font-medium text-center truncate">{tier.name}</p>
-                                      <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">+${tier.price.toLocaleString()}</p>
                                     </div>
                                   </div>
                                 </CarouselItem>
@@ -3544,11 +3494,7 @@ const WonderlandsStudio = () => {
                                 }
                               />
                               <span className="text-sm font-semibold">
-                                Artificial Grass (+${(
-                                  selectedExtras.artificialGrass
-                                    ? calculateGrassCost(selectedExtras.artificialGrassArea, selectedExtras.artificialGrassColor)
-                                    : 0
-                                ).toLocaleString()})
+                                Artificial Grass
                               </span>
                             </label>
                           </div>
@@ -3573,7 +3519,6 @@ const WonderlandsStudio = () => {
                                         </div>
                                         <div className="flex flex-col gap-0.5">
                                           <p className="text-xs font-medium text-center truncate">{grass.name}</p>
-                                          <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">${getGrassPricePerSqFt(grass.name)}/sq ft</p>
                                         </div>
                                       </div>
                                     </CarouselItem>
@@ -3594,13 +3539,6 @@ const WonderlandsStudio = () => {
                                   }
                                   className="h-9 mb-2"
                                 />
-                                {selectedExtras.artificialGrassArea &&
-                                  !isNaN(parseFloat(selectedExtras.artificialGrassArea)) &&
-                                  parseFloat(selectedExtras.artificialGrassArea) > 0 && (
-                                    <div className="text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                      Calculated Cost: ${calculateGrassCost(selectedExtras.artificialGrassArea, selectedExtras.artificialGrassColor).toLocaleString()} ({selectedExtras.artificialGrassArea} sq ft × ${getGrassPricePerSqFt(selectedExtras.artificialGrassColor)}/sq ft)
-                                    </div>
-                                  )}
                               </div>
                             </div>
                           )}
@@ -3645,9 +3583,6 @@ const WonderlandsStudio = () => {
                                     </div>
                                     <div className="flex flex-col gap-0.5">
                                       <p className="text-xs font-medium text-center truncate">{paver.name}</p>
-                                      <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                        {paver.name === "Concrete Deck" ? "$10/sq ft" : `$${getPaverPricePerSqFt(paver.name)}/sq ft`}
-                                      </p>
                                     </div>
                                   </div>
                                 </CarouselItem>
@@ -3686,14 +3621,6 @@ const WonderlandsStudio = () => {
                               }}
                               className="mb-2"
                             />
-                            {selectedExtras.paverSurfaceArea &&
-                              !isNaN(parseFloat(selectedExtras.paverSurfaceArea)) &&
-                              selectedExtras.paverOption &&
-                              selectedExtras.paverOption !== "Concrete Deck" && (
-                                <div className="text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                  Calculated Cost: ${calculatePaverCost(selectedExtras.paverSurfaceArea, selectedExtras.paverOption).toLocaleString()} ({selectedExtras.paverSurfaceArea} sq ft × ${getPaverPricePerSqFt(selectedExtras.paverOption)}/sq ft)
-                                </div>
-                              )}
                           </div>
                         </div>
 
@@ -3751,9 +3678,6 @@ const WonderlandsStudio = () => {
                                         </div>
                                         <div className="flex flex-col gap-0.5">
                                           <p className="text-xs font-medium text-center truncate">{coping.name}</p>
-                                          <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                            ${coping.basePrice}/sq ft
-                                          </p>
                                         </div>
                                       </div>
                                     </CarouselItem>
@@ -3762,11 +3686,6 @@ const WonderlandsStudio = () => {
                                 <CarouselPrevious className="left-0 animate-pulse" />
                                 <CarouselNext className="right-0 animate-pulse" />
                               </Carousel>
-                              {selectedCopingType && copingBandSqFt(selectedProduct) > 0 && (
-                                <div className="text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                  Calculated Cost: ${copingCost().toLocaleString()} (perimeter band ≈ {copingBandSqFt(selectedProduct)} sq ft × ${selectedCopingType.basePrice}/sq ft)
-                                </div>
-                              )}
                             </>
                           )}
                         </div>
@@ -3809,9 +3728,6 @@ const WonderlandsStudio = () => {
                                     </div>
                                     <div className="flex flex-col gap-0.5">
                                       <p className="text-xs font-medium text-center truncate">{quality.name}</p>
-                                      <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                        ${quality.price}/sq ft
-                                      </p>
                                     </div>
                                   </div>
                                 </CarouselItem>
@@ -3838,18 +3754,6 @@ const WonderlandsStudio = () => {
                               }}
                               className="mb-2"
                             />
-                            {selectedExtras.screenEnclosureArea > 0 && (
-                              <div className="text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                                Calculated Cost: ${(() => {
-                                  const quality = selectedExtras.screenEnclosureQuality as 'standard' | 'deluxe' | 'premium' || 'standard';
-                                  const pricePerSqFt = SCREEN_ENCLOSURE_PRICING[quality] || SCREEN_ENCLOSURE_PRICING.standard;
-                                  return (selectedExtras.screenEnclosureArea * pricePerSqFt).toLocaleString();
-                                })()} ({selectedExtras.screenEnclosureArea} sq ft × ${(() => {
-                                  const quality = selectedExtras.screenEnclosureQuality as 'standard' | 'deluxe' | 'premium' || 'standard';
-                                  return SCREEN_ENCLOSURE_PRICING[quality] || SCREEN_ENCLOSURE_PRICING.standard;
-                                })()}/sq ft)
-                              </div>
-                            )}
                           </div>
                         </div>
 
@@ -3868,7 +3772,7 @@ const WonderlandsStudio = () => {
                                   }
                                 />
                                 <span className="text-sm font-semibold">
-                                  Concrete Construction (+${selectedProduct ? Math.round(getProductPrice(selectedProduct) * 0.2).toLocaleString() : '0'})
+                                  Concrete Construction
                                 </span>
                               </label>
                             </div>
@@ -3982,9 +3886,6 @@ const WonderlandsStudio = () => {
                                           </div>
                                           <div className="flex flex-col gap-0.5">
                                             <p className="text-xs font-medium text-center truncate">{heater.name}</p>
-                                            <p className="text-sm font-medium text-center text-zinc-500 tabular-nums dark:text-zinc-400">
-                                              +${heater.price.toLocaleString()}
-                                            </p>
                                           </div>
                                         </div>
                                       </CarouselItem>
@@ -4008,9 +3909,6 @@ const WonderlandsStudio = () => {
                         checkout handlers and prices are unchanged, and
                         SurveyQuoteTool is untouched. */}
                     <div className="space-y-4 rounded-3xl border border-black/5 bg-white p-5 dark:border-white/10 dark:bg-zinc-900 sm:p-6">
-                      <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                        Price includes installation at your home address
-                      </p>
                       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
                         <Button onClick={handleQuoteRequest} className="h-11 flex-1 rounded-full bg-zinc-900 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200">
                           <Download className="mr-2 h-4 w-4" />
@@ -4083,9 +3981,6 @@ const WonderlandsStudio = () => {
                                 <div className="flex items-center justify-between text-xs">
                                   <span>{selectedExtras.spaModel} Spa</span>
                                   <div className="flex items-center gap-1">
-                                    <span className="text-muted-foreground">
-                                      +${(selectedSpa?.price || 0).toLocaleString()}
-                                    </span>
                                     <Button variant="ghost" size="sm" onClick={() => removeExtra('spa')} className="h-6 w-6 p-0">
                                       <X className="h-3 w-3" />
                                     </Button>
@@ -4098,9 +3993,6 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>{selectedExtras.spaFinish} Spa Finish</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-muted-foreground">
-                                    +${selectedExtras.spaFinishPrice.toLocaleString()}
-                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('spaFinish')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>
@@ -4114,9 +4006,6 @@ const WonderlandsStudio = () => {
                                 <div className="flex items-center justify-between text-xs">
                                   <span>{selectedExtras.tanningLedgeModel} Tanning Ledge</span>
                                   <div className="flex items-center gap-1">
-                                    <span className="text-muted-foreground">
-                                      +${(selectedLedge?.price || 0).toLocaleString()}
-                                    </span>
                                     <Button variant="ghost" size="sm" onClick={() => removeExtra('tanningLedge')} className="h-6 w-6 p-0">
                                       <X className="h-3 w-3" />
                                     </Button>
@@ -4130,9 +4019,6 @@ const WonderlandsStudio = () => {
                                 <div className="flex items-center justify-between text-xs">
                                   <span>{selectedExtras.finish} Finish</span>
                                   <div className="flex items-center gap-1">
-                                    <span className="text-muted-foreground">
-                                      +${selectedFinish.price.toLocaleString()}
-                                    </span>
                                     <Button variant="ghost" size="sm" onClick={() => removeExtra('finish')} className="h-6 w-6 p-0">
                                       <X className="h-3 w-3" />
                                     </Button>
@@ -4144,9 +4030,6 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>Pool Heater</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-muted-foreground">
-                                    +${(poolHeaters.find(h => h.name === selectedExtras.heaterModel)?.price || 0).toLocaleString()}
-                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('heater')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>
@@ -4157,9 +4040,6 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>{selectedExtras.coverOption}</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-muted-foreground">
-                                    +${(coverOptions.find(c => c.name === selectedExtras.coverOption)?.price || 0).toLocaleString()}
-                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('cover')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>
@@ -4170,9 +4050,6 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>Spa Jets ({selectedExtras.jetQuantity})</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-muted-foreground">
-                                    +${(getExtraPrice('jets') * selectedExtras.jetQuantity).toLocaleString()}
-                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('jets')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>
@@ -4183,9 +4060,6 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>Premium Tiles ({selectedExtras.tileOption})</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-muted-foreground">
-                                    +${getTileCost(selectedExtras.tileOption).toLocaleString()}
-                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('tiles')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>
@@ -4196,9 +4070,6 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>{selectedExtras.linerOption} Liner</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-muted-foreground">
-                                    +${(linerOptions.find(l => l.name === selectedExtras.linerOption)?.price || 4500).toLocaleString()}
-                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('liner')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>
@@ -4211,9 +4082,6 @@ const WonderlandsStudio = () => {
                                 <div className="flex items-center justify-between text-xs">
                                   <span>{selectedExtras.paverOption} ({paverArea} sqft)</span>
                                   <div className="flex items-center gap-1">
-                                    <span className="text-muted-foreground">
-                                      +${calculatePaverCost(paverArea, selectedExtras.paverOption).toLocaleString()}
-                                    </span>
                                     <Button variant="ghost" size="sm" onClick={() => removeExtra('pavers')} className="h-6 w-6 p-0">
                                       <X className="h-3 w-3" />
                                     </Button>
@@ -4225,9 +4093,6 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>Screen Enclosure ({selectedExtras.screenEnclosureArea} sqft)</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-muted-foreground">
-                                    +${(selectedExtras.screenEnclosureArea * (SCREEN_ENCLOSURE_PRICING[(selectedExtras.screenEnclosureQuality as 'standard' | 'deluxe' | 'premium') || 'standard'] || SCREEN_ENCLOSURE_PRICING.standard)).toLocaleString()}
-                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('screen')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>
@@ -4238,9 +4103,6 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>Concrete Construction</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-muted-foreground">
-                                    +${selectedProduct ? Math.round(getProductPrice(selectedProduct) * 0.2).toLocaleString() : '0'}
-                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('concrete')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>
@@ -4267,20 +4129,16 @@ const WonderlandsStudio = () => {
                       <div className="space-y-1.5 sm:space-y-2">
                         <div className="flex justify-between text-xs sm:text-sm">
                           <span>Pool ({poolBuilderData.area.toFixed(1)} sq ft)</span>
-                          <span>${poolBuilderData.breakdown?.poolCost.toLocaleString()}</span>
                         </div>
                         <div className="flex justify-between text-xs sm:text-sm">
                           <span>Deck Pavers ({poolBuilderData.deckArea?.toFixed(1)} sq ft)</span>
-                          <span>${poolBuilderData.breakdown?.deckCost.toLocaleString()}</span>
                         </div>
                         <div className="flex justify-between text-xs sm:text-sm">
                           <span>Coping ({poolBuilderData.perimeter.toFixed(1)} ft)</span>
-                          <span>${poolBuilderData.breakdown?.copingCost.toLocaleString()}</span>
                         </div>
                         {poolBuilderData.features.length > 0 && (
                           <div className="flex justify-between text-xs sm:text-sm">
                             <span>Features ({poolBuilderData.features.length})</span>
-                            <span>${poolBuilderData.breakdown?.featuresCost.toLocaleString()}</span>
                           </div>
                         )}
                         <Separator />
@@ -4298,19 +4156,6 @@ const WonderlandsStudio = () => {
                         </div>
                       )}
                       
-                      <div className="rounded-3xl border border-black/5 bg-white p-5 text-center dark:border-white/10 dark:bg-zinc-900 sm:p-6">
-                        <div className="text-xl sm:text-2xl font-bold">
-                          <span className="text-zinc-900 tabular-nums dark:text-zinc-50">
-                            ${Math.floor(poolBuilderData.breakdown?.total || 0).toLocaleString()}
-                          </span>
-                          <span className="text-zinc-900 tabular-nums dark:text-zinc-50">
-                            {((poolBuilderData.breakdown?.total || 0) % 1).toFixed(2).substring(1)}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                          Total Configuration Price
-                        </p>
-                      </div>
 
                       {/* Financing Options */}
                       <FinancingOptions 
@@ -4319,27 +4164,7 @@ const WonderlandsStudio = () => {
                         compact
                       />
                     </> : selectedProduct ? <>
-                      <div className="space-y-1.5 sm:space-y-2">
-                        <div className="flex justify-between text-xs sm:text-sm">
-                          <span>Base Price</span>
-                          <span>${selectedProduct.price.toLocaleString()}</span>
-                        </div>
-                        <Separator />
-                      </div>
                       
-                      <div className="rounded-3xl border border-black/5 bg-white p-5 text-center dark:border-white/10 dark:bg-zinc-900 sm:p-6">
-                        <div className="text-xl sm:text-2xl font-bold">
-                          <span className="text-zinc-900 tabular-nums dark:text-zinc-50">
-                            ${Math.floor(calculateTotalPrice()).toLocaleString()}
-                          </span>
-                          <span className="text-zinc-900 tabular-nums dark:text-zinc-50">
-                            {(calculateTotalPrice() % 1).toFixed(2).substring(1)}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                          Total Configuration Price
-                        </p>
-                      </div>
 
                       {/* Financing Options */}
                       <FinancingOptions 

@@ -304,10 +304,6 @@ const TanningLedgeProductCard = ({
 
           <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
             <div>
-              <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
-              <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                ${calculateTotalPrice().toLocaleString()}
-              </p>
             </div>
             {ledge.dimensions && (
               <p className="text-right text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
@@ -365,7 +361,7 @@ const TanningLedgeProductCard = ({
                         </div>
                         <div className="flex-1 flex flex-col justify-between min-h-0">
                           <p className="text-xs font-medium text-center line-clamp-2">{finish.name}</p>
-                          {finish.price > 0 && <p className="text-xs text-foreground font-medium text-center mt-1">+${finish.price.toLocaleString()}</p>}
+
                         </div>
                       </div>
                     </CarouselItem>)}
@@ -390,7 +386,7 @@ const TanningLedgeProductCard = ({
                         </div>
                         <div className="flex-1 flex flex-col justify-between min-h-0">
                           <p className="text-xs font-medium text-center line-clamp-2">{paver.name}</p>
-                          {paver.price > 0 && <p className="text-xs text-foreground font-medium text-center mt-1">+${paver.price.toLocaleString()}</p>}
+
                         </div>
                       </div>
                     </CarouselItem>)}
@@ -403,9 +399,7 @@ const TanningLedgeProductCard = ({
                   Paver Surface Area (sq ft)
                 </label>
                 <Input type="number" placeholder="Enter surface area for pavers" value={paverSurfaceArea} onChange={e => setPaverSurfaceArea(e.target.value)} className="mb-2" />
-                {paverSurfaceArea && !isNaN(parseFloat(paverSurfaceArea)) && <div className="text-xs text-green-600 font-medium">
-                    Calculated Cost: ${(parseFloat(paverSurfaceArea) * 15).toLocaleString()} ({paverSurfaceArea} sq ft × $15/sq ft)
-                  </div>}
+
               </div>
             </div>
 
@@ -418,10 +412,7 @@ const TanningLedgeProductCard = ({
                   <Checkbox checked={extras.heater} onCheckedChange={() => toggleExtra('heater')} className="data-[state=checked]:bg-foreground data-[state=checked]:border-foreground" />
                   <div className="flex items-center space-x-1">
                     <Thermometer size={16} className="text-muted-foreground" />
-                    <span className="text-sm">Add Heater (+${extras.heater ? (() => {
-                    const selectedHeater = ledgeHeaters.find(heater => heater.name === extras.heaterModel);
-                    return selectedHeater ? selectedHeater.price.toLocaleString() : '0';
-                  })() : '0'})</span>
+                    <span className="text-sm">Add Heater</span>
                   </div>
                 </label>
 
@@ -435,7 +426,6 @@ const TanningLedgeProductCard = ({
                           <img loading="lazy" decoding="async" src={heater.image} alt={heater.name} className="w-8 h-8 rounded object-cover" />
                           <div className="flex-1 text-left">
                             <div>{heater.name}</div>
-                            <div className="text-xs text-muted-foreground">${heater.price.toLocaleString()}</div>
                             {heater.description && <div className="text-xs text-muted-foreground">{heater.description}</div>}
                           </div>
                         </button>)}
@@ -447,7 +437,7 @@ const TanningLedgeProductCard = ({
                     <Checkbox checked={extras.jets} onCheckedChange={() => toggleExtra('jets')} />
                     <div className="flex items-center space-x-1">
                       <Zap size={16} className="text-muted-foreground" />
-                      <span className="text-sm">Jets (+${(getExtraPrice('jets') * extras.jetQuantity).toLocaleString()})</span>
+                      <span className="text-sm">Jets</span>
                     </div>
                   </label>
                   {extras.jets && <div className="flex items-center space-x-2">
@@ -536,13 +526,6 @@ const TanningLedgeProductCard = ({
               </div>
             </div>
             
-            {/* Final Price Display */}
-            <div className="mt-4 p-3 border-t border-border/60">
-              <div className="text-center">
-                <h5 className="text-sm font-medium text-muted-foreground">Total Configuration Price</h5>
-                <div className="text-2xl font-bold text-foreground">${calculateTotalPrice().toLocaleString()}</div>
-              </div>
-            </div>
 
             {/* Bottom Dashboard - Integrated Financing */}
             <div className="mt-4 p-4 border border-border/60">
@@ -555,11 +538,9 @@ const TanningLedgeProductCard = ({
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="text-center p-2 bg-white/50 rounded">
                       <div className="font-semibold">2 Years</div>
-                      <div className="text-muted-foreground">${(calculateTotalPrice() / 24).toLocaleString()}/mo</div>
                     </div>
                     <div className="text-center p-2 bg-white/50 rounded">
                       <div className="font-semibold">4 Years</div>
-                      <div className="text-muted-foreground">${(calculateTotalPrice() / 48).toLocaleString()}/mo</div>
                     </div>
                   </div>
                   

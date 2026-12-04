@@ -217,8 +217,7 @@ const FlipCart: React.FC<FlipCartProps> = ({ current, onQuote, onOpenChange }) =
               )}
               {!cartItems.length && !pending && (
                 <p className="py-10 text-[12px] leading-relaxed text-muted-foreground">
-                  Nothing selected yet. Add a model from any page of the magazine — every figure includes installation
-                  at your home address.
+                  Nothing selected yet. Add a model from any page of the magazine.
                 </p>
               )}
 
@@ -327,9 +326,6 @@ const FlipCart: React.FC<FlipCartProps> = ({ current, onQuote, onOpenChange }) =
                 <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground">Total — {count} items</p>
                 <p className="font-serif text-3xl font-light leading-none">{money(total)}</p>
               </div>
-              <p className="mt-2 text-[9px] uppercase tracking-[0.25em] text-muted-foreground">
-                Price includes installation at your home address
-              </p>
               <div className="mt-4 grid gap-2">
                 <button
                   onClick={() => {

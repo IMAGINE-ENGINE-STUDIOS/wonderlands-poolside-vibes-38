@@ -74,11 +74,9 @@ const FinancingOptions = ({ totalPrice, productName = "Product", compact = false
         <div className="grid grid-cols-2 gap-2 text-xs mb-3">
           <div className="text-center p-2 bg-background rounded-md border">
             <div className="font-semibold">24 mo</div>
-            <div className="text-primary font-bold">${calculateMonthly(24).toLocaleString()}</div>
           </div>
           <div className="text-center p-2 bg-background rounded-md border">
             <div className="font-semibold">48 mo</div>
-            <div className="text-primary font-bold">${calculateMonthly(48).toLocaleString()}</div>
           </div>
         </div>
         
@@ -125,7 +123,6 @@ const FinancingOptions = ({ totalPrice, productName = "Product", compact = false
         {[24, 36, 48, 60].map((months) => (
           <div key={months} className="text-center p-2 bg-background rounded border">
             <div className="font-semibold text-muted-foreground">{months} mo</div>
-            <div className="text-primary font-bold">${calculateMonthly(months).toLocaleString()}</div>
           </div>
         ))}
       </div>

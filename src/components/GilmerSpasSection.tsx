@@ -71,7 +71,7 @@ const GilmerSpasSection = () => {
                 {
                   num: "03",
                   title: "Fast Installation",
-                  text: "Quick and professional installation by certified experts"
+                  text: "Quick and professional delivery by certified experts"
                 }
               ].map((item) => (
                 <div

@@ -81,10 +81,6 @@ const SaunaProductCard = ({ sauna }: SaunaProductCardProps) => {
 
             <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
               <div>
-                <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
-                <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                  ${(sauna.price * priceMultiplier).toLocaleString()}
-                </p>
                 {projectType === 'commercial' && (
                   <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Commercial Rate</p>
                 )}
@@ -150,17 +146,11 @@ const SaunaProductCard = ({ sauna }: SaunaProductCardProps) => {
                 selectedExtras={extras}
                 onExtrasChange={setExtras}
               />
-              {extrasTotal > 0 && (
-                <div className="flex items-center justify-between border-t border-border/60 pt-3">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Selected options</span>
-                  <span className="font-serif text-lg font-light text-foreground">+${extrasTotal.toLocaleString()}</span>
-                </div>
-              )}
               <div className="border-t border-border/60 pt-3">
                 <p className="text-[9px] uppercase tracking-[0.4em] text-muted-foreground mb-1">Included at no extra cost</p>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Kiln-dried wood construction, heater with sauna stones, control unit, interior LED lighting,
-                  ergonomic benches, ventilation, delivery, permits and professional installation.
+                  ergonomic benches, ventilation, delivery and permits.
                 </p>
               </div>
             </div>

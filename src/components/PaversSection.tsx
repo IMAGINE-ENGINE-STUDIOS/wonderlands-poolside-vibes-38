@@ -48,7 +48,6 @@ const COLLECTIONS: CollectionDef[] = [
       "Slip-resistant surface texture",
       "Freeze-thaw resistant",
       "Easy maintenance and cleaning",
-      "Professional installation included",
     ],
   },
   {
@@ -78,7 +77,6 @@ const COLLECTIONS: CollectionDef[] = [
       "Versatile styling options",
       "Durable construction",
       "Weather-resistant finish",
-      "Professional installation",
     ],
   },
   {
@@ -93,7 +91,6 @@ const COLLECTIONS: CollectionDef[] = [
       "Stays cool underfoot",
       "Vein-cut and cross-cut finishes",
       "Premium pool coping match available",
-      "Professional installation included",
     ],
   },
   {
@@ -108,7 +105,6 @@ const COLLECTIONS: CollectionDef[] = [
       "Very low water absorption",
       "Stain and fade resistant",
       "Large-format calibrated pieces",
-      "Professional installation included",
     ],
   },
   {
@@ -123,7 +119,6 @@ const COLLECTIONS: CollectionDef[] = [
       "Ideal and Absolute finishes",
       "Rectified edges for tight joints",
       "High slip resistance rating",
-      "Professional installation included",
     ],
   },
 ];
@@ -219,7 +214,6 @@ const PaversSection = () => {
               <p className="text-xs font-medium truncate">
                 {stripPrefixes.reduce((label, prefix) => label.replace(prefix, ""), paver.name)}
               </p>
-              <p className="text-xs text-muted-foreground">${paver.basePrice}/sq ft</p>
               <PaverDisplayLines info={getPaverDisplayInfo(paver)} className="mt-1" />
             </div>
           </CarouselItem>
@@ -237,7 +231,7 @@ const PaversSection = () => {
           <EditorialSectionHeader
             eyebrow="Volume X — Stone"
             title="Premium Pool Pavers"
-            description="Every paver collection we install — concrete, travertine and large-format porcelain — configured for a complete hardscape."
+            description="Every paver collection — concrete, travertine and large-format porcelain — configured for a complete hardscape."
           />
 
           <ProductScrollRow className="mb-8">
@@ -270,10 +264,6 @@ const PaversSection = () => {
                     <p className="mt-3 text-sm text-muted-foreground">{collection.description}</p>
                     <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                       <div>
-                        <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
-                        <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                          ${collection.fromPrice}/sq ft
-                        </p>
                       </div>
                     </div>
                   </div>
@@ -310,17 +300,6 @@ const PaversSection = () => {
                       onChange={(e) => setSurfaceArea(e.target.value)}
                       className="rounded-none"
                     />
-                    {surfaceArea && !isNaN(parseFloat(surfaceArea)) && (
-                      <div className="text-sm">
-                        <div className="font-medium text-foreground">
-                          Total Cost: $
-                          {(parseFloat(surfaceArea) * collection.fromPrice).toLocaleString()}
-                        </div>
-                        <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                          Based on {surfaceArea} sq ft × ${collection.fromPrice}/sq ft
-                        </div>
-                      </div>
-                    )}
                   </div>
 
                   <InstallationNote className="mb-2" />
@@ -384,8 +363,7 @@ const PaversSection = () => {
                     />
                   </div>
                   <p className="mt-2 truncate text-xs font-medium">{paver.name}</p>
-                  <p className="text-xs text-muted-foreground">${paver.basePrice}/sq ft</p>
-                </button>
+                    </button>
               ))}
             </div>
 
@@ -407,11 +385,6 @@ const PaversSection = () => {
                 onChange={(e) => setSurfaceArea(e.target.value)}
                 className="rounded-none"
               />
-              {calculateTotalPrice() > 0 && (
-                <p className="text-sm font-medium text-foreground">
-                  Total: ${calculateTotalPrice().toLocaleString()} ({pricePerSqFt}/sq ft)
-                </p>
-              )}
             </div>
 
             <div className="flex gap-3">

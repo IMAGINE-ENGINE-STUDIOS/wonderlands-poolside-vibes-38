@@ -116,7 +116,7 @@ const deliveryLineFor = (categoryId: string, isSurface: boolean) => {
   if (categoryId === "artificial-grass") return "Turf supplied and installed; base, seams and drainage sized from the drawn lawn area.";
   if (categoryId === "finishes") return "Finish supplied and installed as the selected interior surface scope.";
   if (categoryId === "liners") return "Liner supplied and installed as the selected interior print and border scope.";
-  return isSurface ? "Supplied & installed by our crews" : "Turnkey — set at your address";
+  return isSurface ? "Supplied through Wonderlands World" : "Delivered to your address";
 };
 
 const includedLineFor = (categoryId: string) => {
@@ -130,7 +130,7 @@ const includedLineFor = (categoryId: string) => {
 const standardFeatureLinesFor = (categoryId: string, notes: string[] = []) => {
   const clean = notes.filter(Boolean);
   if (categoryId === "pavers") {
-    return [...clean, "Net paved area measured from the drawing board", "Installation included in the paver square-foot price", "Concrete or crushed-stone base priced from deck area"];
+    return [...clean, "Net paved area measured from the drawing board", "Concrete or crushed-stone base priced from deck area"];
   }
   if (categoryId === "artificial-grass") {
     return [...clean, "Net turf area measured from the drawing board", "Drainage base and seam direction", "Installed edging and infill scope"];
@@ -285,7 +285,7 @@ const FALLBACK_EXTRA =
   "Specification happens on site: measurements, levels, access and the way you intend to use the space. From there the drawing, the permit set and the price are produced together, so what you approve is what is built — no allowances, no revisions at invoice time.";
 
 const FALLBACK_STORY = {
-  lede: "Drawn to the property, priced as one contract, and installed turnkey by our own crews.",
+  lede: "Drawn to the property, priced as one contract, and designed by Wonderlands World.",
   body: "Every element in this catalogue is specified on a site visit, engineered where code requires it, and set by the same team that quoted it. Nothing is subcontracted away from the drawing you approve.",
   craft: "Surveyed, permitted, installed and tested in-house.",
   care: "Warranty registered on completion; one number to call.",

@@ -308,7 +308,7 @@ const HeaterSizeCalculator = ({ onSelectHeater, currentSelection }: HeaterSizeCa
                   )}
                 </h4>
                 <p className="text-xs text-muted-foreground">
-                  {recommendation.btu.toLocaleString()} BTU • ${recommendation.price.toLocaleString()}
+                  {recommendation.btu.toLocaleString()} BTU
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {recommendation.efficiency}

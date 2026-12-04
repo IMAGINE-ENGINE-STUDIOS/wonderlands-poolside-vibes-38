@@ -436,10 +436,6 @@ const SpaProductCard = ({
 
           <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
             <div>
-              <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
-              <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
-                ${calculateTotalPrice().toLocaleString()}
-              </p>
               {hasExtras}
             </div>
             {spa.dimensions && (
@@ -517,7 +513,7 @@ const SpaProductCard = ({
                         <p className="text-xs font-medium text-center">{finish.name}</p>
                         <div className="mt-1 space-y-0.5">
                           {finish.collection && <p className="text-[10px] text-primary text-center font-semibold">{finish.collection}</p>}
-                          {typeof finish.price === 'number' && <p className="text-[10px] text-foreground font-semibold text-center">+${finish.price.toLocaleString()}</p>}
+
                         </div>
                       </div>
                     </CarouselItem>)}
@@ -558,7 +554,7 @@ const SpaProductCard = ({
                               </div>}
                           </div>
                           <p className="text-xs font-medium text-center">{tile.name}</p>
-                          {tile.price > 0 && <p className="text-xs text-teal font-semibold text-center">+${tile.price.toLocaleString()}</p>}
+
                         </div>
                       </CarouselItem>)}
                   </CarouselContent>
@@ -598,7 +594,7 @@ const SpaProductCard = ({
                               </div>}
                           </div>
                           <p className="text-xs font-medium text-center">{liner.name}</p>
-                          {liner.price > 0 && <p className="text-xs text-secondary font-semibold text-center">+${liner.price.toLocaleString()}</p>}
+
                         </div>
                       </CarouselItem>)}
                   </CarouselContent>
@@ -637,7 +633,7 @@ const SpaProductCard = ({
                             <img loading="lazy" decoding="async" src={heater.image} alt={heater.name} className="w-full h-full object-cover" />
                           </div>
                           <p className="text-xs font-medium text-center">{heater.name}</p>
-                          <p className="text-xs text-teal font-semibold text-center">+${heater.price.toLocaleString()}</p>
+
                           <p className="text-[10px] text-muted-foreground text-center mt-1">{heater.description}</p>
                         </div>
                       </CarouselItem>)}
@@ -675,7 +671,7 @@ const SpaProductCard = ({
                         </div>
                         <p className="text-xs font-medium text-center">{paver.name}</p>
                         {paver.collection !== 'none' && <p className="text-[10px] text-secondary font-semibold text-center capitalize">{paver.collection}</p>}
-                        <p className="text-[10px] text-muted-foreground text-center mt-1">${getPaverPricePerSqFt(paver.name)}/sq ft</p>
+
                       </div>
                     </CarouselItem>)}
                 </CarouselContent>
@@ -687,9 +683,7 @@ const SpaProductCard = ({
                   Paver Surface Area (sq ft)
                 </label>
                 <Input type="number" placeholder="Enter surface area for pavers" value={paverSurfaceArea} onChange={e => setPaverSurfaceArea(e.target.value)} className="mb-2" />
-                {paverSurfaceArea && !isNaN(parseFloat(paverSurfaceArea)) && <div className="text-xs text-green-600 font-medium">
-                    Calculated Cost: ${calculatePaverCost(paverSurfaceArea, extras.paverOption).toLocaleString()} ({paverSurfaceArea} sq ft × ${getPaverPricePerSqFt(extras.paverOption)}/sq ft)
-                  </div>}
+
               </div>
             </div>
 
@@ -713,9 +707,6 @@ const SpaProductCard = ({
             }))}>
                     +
                   </Button>
-                  <span className="text-sm text-muted-foreground">
-                    +${(getExtraPrice('jets') * extras.jetQuantity).toLocaleString()}
-                  </span>
                 </div>
               </div>}
           </div>}

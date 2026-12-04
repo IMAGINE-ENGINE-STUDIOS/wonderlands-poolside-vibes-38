@@ -84,14 +84,6 @@ const SpaDetailModal = ({ spa, isOpen, onClose, onRequestQuote }: SpaDetailModal
 
           {/* Details Section */}
           <div className="space-y-6">
-            {/* Price */}
-            <div className="flex items-center gap-2">
-              <DollarSign className="h-6 w-6 text-teal" />
-              <span className="text-3xl font-bold text-foreground">
-                ${spa.price.toLocaleString()}
-              </span>
-            </div>
-
             {/* Specifications */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold flex items-center gap-2">

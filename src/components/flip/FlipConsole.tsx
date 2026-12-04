@@ -291,9 +291,6 @@ const FlipConsole: React.FC<FlipConsoleProps> = ({
 
           {/* Footer */}
           <div className="flex items-center justify-between gap-3 border-t border-border/60 px-4 py-3 md:px-6">
-            <p className="hidden text-[9px] uppercase tracking-[0.3em] text-muted-foreground sm:block">
-              Price includes installation at your home address
-            </p>
             <button
               onClick={() => onOpenSection(activeId)}
               className="group/btn inline-flex items-center gap-3 border border-foreground bg-foreground px-4 py-2.5 text-[10px] uppercase tracking-[0.3em] text-background transition-colors hover:bg-background hover:text-foreground"

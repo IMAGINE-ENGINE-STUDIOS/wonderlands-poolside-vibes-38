@@ -34,8 +34,7 @@ const AppianPaversSection = () => {
             Appian Collection Pavers
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Premium paver collection featuring authentic textures and rich colors. 
-            Priced at $20 per square foot for custom installations.
+            Premium paver collection featuring authentic textures and rich colors.
           </p>
         </div>
 
@@ -74,8 +73,6 @@ const AppianPaversSection = () => {
                   </p>
                   <div className="mt-4 flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                     <div>
-                      <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Base Price</p>
-                      <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">${paver.basePrice}/sq ft</p>
                     </div>
                   </div>
                 </div>
@@ -140,8 +137,6 @@ const AppianPaversSection = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <h4 className="font-semibold mb-2">Pricing</h4>
-                    <p className="text-sm text-muted-foreground mb-1">Base Price: ${selectedPaver.basePrice}/sq ft</p>
-                    <p className="text-sm text-muted-foreground">Custom pricing: $20/sq ft installed</p>
                   </div>
                   
                   <div>
