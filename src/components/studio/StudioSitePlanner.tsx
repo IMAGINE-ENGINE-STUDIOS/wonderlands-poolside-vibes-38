@@ -111,11 +111,11 @@ export const StudioSitePlanner: React.FC<Props> = ({
             ))}
           </div>
           <div className="mt-3 flex items-baseline justify-between border-t border-border/60 pt-3">
-            <span className="text-sm font-semibold">Turnkey total</span>
+            <span className="text-sm font-semibold">Plan total</span>
             <span className="text-lg font-semibold">{formatMoney(derived.estimate.total)}</span>
           </div>
           <p className="mt-2 text-[10px] text-muted-foreground">
-            All prices include delivery, installation and the product as described.
+            Every plan is drawn for your address, with each product as described.
           </p>
         </div>
       )}

@@ -78,7 +78,7 @@ const SCENES: Record<StudioSceneKey, Scene> = {
     alt: "Screen recording of a Wonderlands product card being configured — finishes, liner, pavers, enclosure and features with live pricing",
     eyebrow: "Live tool — Product configurator",
     title: "The option carousels",
-    caption: "Every finish, coping, paver, heater and enclosure priced on the card itself.",
+    caption: "Every finish, coping, paver, heater and enclosure chosen on the card itself.",
     position: "18% 40%",
   },
   quote: {

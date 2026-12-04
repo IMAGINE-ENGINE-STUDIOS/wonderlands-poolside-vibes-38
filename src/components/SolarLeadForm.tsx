@@ -103,7 +103,7 @@ const SolarLeadForm = () => {
         <p className="mt-4 max-w-xl text-[13px] leading-relaxed opacity-80">
           Your request for the <span className="font-medium">{submittedPackage}</span> is with our
           energy team. A Wonderlands specialist will reach out shortly with your shade study and
-          installed pricing. Want to talk sooner?
+          your pricing. Want to talk sooner?
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Button
@@ -144,7 +144,7 @@ const SolarLeadForm = () => {
         Start with a free shade study.
       </h3>
       <p className="mt-3 max-w-xl text-[13px] leading-relaxed opacity-75">
-        Tell us which package fits your home and our team will prepare installed pricing, incentive
+        Tell us which package fits your home and our team will prepare your pricing, incentive
         eligibility and a roof layout — no obligation.
       </p>
 

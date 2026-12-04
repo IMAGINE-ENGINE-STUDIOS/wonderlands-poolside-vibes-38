@@ -200,9 +200,6 @@ function StudioLandingCanvasInner<TProduct extends { image?: string; model?: str
                 <div className="mt-2 flex items-start gap-2">
                   <div className="flex-1 min-w-0">
                     <h4 className="font-medium text-sm truncate">{title}</h4>
-                    <p className="text-xs text-muted-foreground">
-                      ${getPrice(product).toLocaleString()}
-                    </p>
                     {label && (
                       <Badge variant="secondary" className="text-xs mt-1">
                         {label}

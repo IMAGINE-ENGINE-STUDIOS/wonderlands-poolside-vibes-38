@@ -189,7 +189,7 @@ export default function LandscapeStudio({ onTakeoff, onAgentLook, compact, onVie
             </div>
           ))}
           <div className="p-4 bg-foreground/5">
-            <div className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Plan installed</div>
+            <div className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Plan total</div>
             <div className="font-serif text-lg font-light text-foreground mt-1">{usd(takeoff.total)}</div>
           </div>
         </div>

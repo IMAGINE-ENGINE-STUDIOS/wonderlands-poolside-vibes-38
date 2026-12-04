@@ -146,9 +146,6 @@ const StudioProductSearch = ({ products, onSelect }: StudioProductSearchProps) =
                         <Badge variant="secondary" className="text-xs">
                           {item.category}
                         </Badge>
-                        <span className="text-sm text-muted-foreground">
-                          ${item.price.toLocaleString()}
-                        </span>
                       </div>
                     </div>
                   </div>
