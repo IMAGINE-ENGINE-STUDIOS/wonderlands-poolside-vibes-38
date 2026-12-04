@@ -805,7 +805,7 @@ export const FlipBoardCalculators: React.FC<{ categoryId: string; bare?: boolean
         {board.kind === "grass" && (
           <Row label="Rate card">
             <ul className="space-y-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              <li>Turf, base and install — from $25/sq ft</li>
+              <li>Turf and base — quoted by area</li>
               <li>Edging, drainage and infill priced from the drawn perimeter</li>
             </ul>
           </Row>
@@ -814,14 +814,14 @@ export const FlipBoardCalculators: React.FC<{ categoryId: string; bare?: boolean
         {/* What the client actually receives. The pool turn-key scope (salt
             system, pump, shell inspections) is only truthful on a vessel; other
             disciplines get the scope that applies to their own installation. */}
-        <Row label="Included turn-key, every project">
+        <Row label="Included in every project">
           <ul className="space-y-1">
             {(holdsWater
               ? TURNKEY_SCOPE
               : [
                   { label: "Permits & drawings", note: "Engineered drawings and county permitting" },
                   { label: "Site preparation", note: "Grading, base and clearances for the work" },
-                  { label: "Delivery & installation", note: "Our own crews, one contract" },
+                  { label: "Delivery", note: "Coordinated under one contract" },
                   { label: "Project management", note: "One point of contact to completion" },
                   { label: "Clean & handover", note: "Site cleared and the work walked with you" },
                 ]

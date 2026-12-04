@@ -55,7 +55,7 @@ export const ITEMS: Item[] = [
     layout: "editorial",
     images: [madrePerlaBanner, pacificRidgeBanner, wonderPalaceBanner],
     description:
-      "Our own collection: gunite shells poured to the property, finished in Pebble Tec, and delivered turnkey. Infinity edges, integrated spas, tanning ledges and zero-entry shallows — drawn without the limits of a mould.",
+      "Our own collection: gunite shells poured to the property, finished in Pebble Tec — each one an original. Infinity edges, integrated spas, tanning ledges and zero-entry shallows — drawn without the limits of a mould.",
     notes: ["Wonderlands custom concrete", "Pebble Tec interior finishes", "Integrated spas & tanning ledges"],
   },
   {
@@ -65,8 +65,8 @@ export const ITEMS: Item[] = [
     layout: "duo",
     images: [solarRoofArray, solarBatteryWall, solarPoolHeating],
     description:
-      "All-black arrays set flush to the tile, wall-mounted home batteries, solar pool heating and EV charging — engineered, permitted and installed so the pool runs on the roof above it.",
-    notes: ["Turnkey installed pricing", "Battery backup & net metering", "26–30% incentives"],
+      "All-black arrays set flush to the tile, wall-mounted home batteries, solar pool heating and EV charging — engineered and permitted, drawn so the pool runs on the roof above it.",
+    notes: ["Full proposal in writing", "Battery backup & net metering", "26–30% incentives"],
   },
   {
     id: "pools",
@@ -75,7 +75,7 @@ export const ITEMS: Item[] = [
     layout: "editorial",
     images: [lathamGilmerBanner, sapphireFinish],
     description:
-      "Engineered fiberglass shells and custom concrete geometries, delivered turnkey. Every vessel is drawn around the house it belongs to — sightlines, sun path, and the way water holds the sky.",
+      "Engineered fiberglass shells and custom concrete geometries, drawn as originals. Every vessel is drawn around the house it belongs to — sightlines, sun path, and the way water holds the sky.",
     notes: ["Latham & Glimmerglass shells", "3.5x design multiplier"],
   },
   {
@@ -156,7 +156,7 @@ export const ITEMS: Item[] = [
     images: [paversBanner, grassBanner],
     description:
       "Travertine, porcelain, and Coralina fields laid on compacted base with a defined coping edge. The deck is the frame of the picture.",
-    notes: ["Travertine & porcelain", "Coralina at $25/sqft", "Coping edge detailing"],
+    notes: ["Travertine & porcelain", "Coralina stone", "Coping edge detailing"],
   },
   {
     id: "flooring",
@@ -179,7 +179,7 @@ export const ITEMS: Item[] = [
     images: [grassBanner, landscapingBanner],
     description:
       "High-density turf with drainage base and hidden seams — permanently green, drawn to any patio geometry in the studio.",
-    notes: ["$25/sqft installed", "Drainage base system", "Drawing board layout"],
+    notes: ["Quoted by area", "Drainage base system", "Drawing board layout"],
   },
   {
     id: "landscaping",
@@ -234,7 +234,7 @@ export const ITEMS: Item[] = [
     ],
     description:
       "Printed liners with waterline borders and mosaic bands — a complete change of tone without touching the shell.",
-    notes: ["Waterline borders", "Mosaic band options", "Shell-safe installation"],
+    notes: ["Waterline borders", "Mosaic band options", "Shell-safe fitting"],
   },
 ];
 

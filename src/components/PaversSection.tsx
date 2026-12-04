@@ -62,7 +62,7 @@ const COLLECTIONS: CollectionDef[] = [
       "Superior slip resistance",
       "Weather-resistant finish",
       "Low maintenance surface",
-      "Expert installation service",
+      "Expert design service",
     ],
   },
   {

@@ -390,7 +390,7 @@ export function PoolDesignerHeader({
               <div className="px-4 pb-4">
                 <div className="rounded-[10px] bg-slate-50 border border-slate-100 px-3 py-2 flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  <span className="text-[11px] text-slate-500 leading-snug">Prices include installation and standard warranty</span>
+                  <span className="text-[11px] text-slate-500 leading-snug">Prices include standard warranty</span>
                 </div>
               </div>
             </div>

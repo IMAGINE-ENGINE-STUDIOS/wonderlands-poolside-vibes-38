@@ -132,7 +132,7 @@ const OPTION_GROUPS: Record<string, OptionGroup[]> = {
 };
 
 const fallbackGroups: OptionGroup[] = [
-  { title: "Specification", note: "Drawn to the property", options: ["Site measurement", "Permit drawings", "Turnkey installation", "Warranty registration"] },
+  { title: "Specification", note: "Drawn to the property", options: ["Site measurement", "Permit drawings", "Design consultation", "Warranty registration"] },
 ];
 
 const CATEGORY_INCLUDED_LINES: Record<string, [string, string][]> = {
@@ -166,7 +166,8 @@ const CATEGORY_INCLUDED_LINES: Record<string, [string, string][]> = {
   ],
   pavers: [
     ["Measured area", "Deck square footage calculated from the drawing board minus every non-paved zone"],
-    ["Installation", "Included in the paver square-foot price shown in the store"],
+    ["Scope", "Included in the paver square-foot figure for the project"],
+
     ["Base", "Concrete priced by square foot or crushed stone converted from square feet to tons"],
     ["Drainage", "Falls, thresholds and water paths checked before units are laid"],
     ["Finish", "Pattern, border, joints and edge restraints installed as selected"],
@@ -182,7 +183,7 @@ const CATEGORY_INCLUDED_LINES: Record<string, [string, string][]> = {
     ["Site & shade study", "Roof planes, azimuth and shading modelled before a panel is quoted"],
     ["Engineering", "Florida wind-load mounting details and electrical drawings"],
     ["Permit & interconnection", "County permit, utility interconnection and final inspection handled"],
-    ["Installation", "Array, inverter, battery, conduit and labour included in the written proposal"],
+    ["Equipment", "Array, inverter, battery and conduit included in the written proposal"],
     ["Handover", "Monitoring app set up, production baseline recorded, warranty registered"],
   ],
   finishes: [
@@ -293,8 +294,8 @@ const ServiceMemoir: React.FC<{ discipline?: string }> = ({ discipline }) => (
     <ul className="mt-6 grid gap-px overflow-hidden border-t border-border/60">
       {[
         ["Drawn first", "You see the plan, the dimensions and the price before a shovel moves."],
-        ["Built by us", "Our own crews and named brands — Latham, Belgard, Pentair, Harvia."],
-        ["Turnkey", "Delivery, installation and cleanup included in every quoted figure."],
+        ["Named brands", "The brands we design with — Latham, Belgard, Pentair, Harvia."],
+        ["One figure", "Delivery and cleanup included in every quoted figure."],
         ["Kept for life", "Written warranties, real service, one phone number after handover."],
       ].map(([t, d]) => (
         <li key={t} className="flex gap-4 border-b border-border/60 py-2.5">
@@ -375,7 +376,7 @@ Leaf.displayName = "Leaf";
 type Page = { key: string; render: () => React.ReactNode; tone?: "paper" | "cover" };
 
 /** Set small in the foot margin of any leaf that quotes a figure. */
-const PRICE_NOTE = "All prices include delivery, installation and the product as described.";
+const PRICE_NOTE = "All prices include delivery and the product as described.";
 const PRICED_LEAF = /price|product|option|feature|estimate|board|dossier|model/i;
 
 type Anchors = { index: number; features: number; code: number; gallery: number; estimate: number };
@@ -923,15 +924,15 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
               />
               <div className="mt-6 h-px w-20 bg-current opacity-50" />
               <p className="mt-6 max-w-sm text-[12px] leading-relaxed opacity-85">
-                Water, stone, shelter and verdure — one house, one composition. Every discipline drawn, priced and
-                installed turnkey at your address.
+                Water, stone, shelter and verdure — one house, one composition. Every discipline drawn and
+                designed for your address.
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-4 border-t border-white/25 pt-4">
               {[
                 ["16", "Disciplines"],
-                ["Turnkey", "Installation"],
+                ["One", "Platform"],
                 ["Florida", "Engineered"],
               ].map(([a, b]) => (
                 <div key={b}>
@@ -1319,7 +1320,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
       stats: [
         { value: String(products.length || "—"), label: "Models in this edition" },
         { value: products[0] ? formatEntryPrice(products[0]) || (products[0].hidePrice ? "—" : "On request") : "On request", label: "From" },
-        { value: "Turnkey", label: "Delivered & installed" },
+        { value: "Design", label: "Drawn on the platform" },
       ],
       lockup: "Wonderlands World — FLIP",
       caption: `${category.label} — Florida engineered`,
@@ -1516,7 +1517,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
         <div className="flex h-full w-full flex-col justify-between p-8 sm:p-10">
           <div>
             <Eyebrow>What is included</Eyebrow>
-            <h3 className="mt-2 font-serif text-3xl font-light leading-tight">Turnkey, to the last joint</h3>
+            <h3 className="mt-2 font-serif text-3xl font-light leading-tight">Complete, to the last joint</h3>
           </div>
           <ul className="mt-5 grid gap-0">
             {includedLinesForCategory(category.id).map(([k, v]) => (
@@ -1527,7 +1528,7 @@ const FlipMagazine: React.FC<{ variant?: "v4" | "v5" | "v6" | "v7" | "v8"; hideH
             ))}
           </ul>
           <p className="border-t border-border/50 pt-3 text-[10px] leading-relaxed text-muted-foreground">
-            Every figure in this edition includes delivery, installation and the product as described.
+            Every figure in this edition includes delivery and the product as described.
           </p>
         </div>
       ),

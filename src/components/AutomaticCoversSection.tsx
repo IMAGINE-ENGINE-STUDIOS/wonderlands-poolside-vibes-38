@@ -168,10 +168,6 @@ const AutomaticCoversSection = () => {
                       <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Warranty</dt>
                       <dd className="text-right text-foreground">{cover.warranty}</dd>
                     </div>
-                    <div className="flex items-baseline justify-between gap-4 py-2.5">
-                      <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Installation</dt>
-                      <dd className="text-right text-foreground">{cover.installation}</dd>
-                    </div>
                   </dl>
 
                   {/* Features */}
@@ -195,7 +191,7 @@ const AutomaticCoversSection = () => {
                   </div>
 
                   {/* Action Button */}
-                  <Button onClick={() => handleRequestQuote(cover)} className="w-full instant-quote-btn rounded-none text-[10px] uppercase tracking-[0.3em]" size="lg">Instant Quote with Installation</Button>
+                  <Button onClick={() => handleRequestQuote(cover)} className="w-full instant-quote-btn rounded-none text-[10px] uppercase tracking-[0.3em]" size="lg">Instant Quote</Button>
               </CardContent>
             </Card>)}
           </ProductScrollRow>

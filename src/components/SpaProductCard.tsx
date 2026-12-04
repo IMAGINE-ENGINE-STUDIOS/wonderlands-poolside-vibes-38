@@ -454,12 +454,6 @@ const SpaProductCard = ({
               <dd className="text-right text-foreground">{spa.depth}</dd>
             </div>
           )}
-          {spa.installationTimeWeeks && (
-            <div className="flex items-baseline justify-between gap-4 py-2.5">
-              <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Installation</dt>
-              <dd className="text-right text-foreground">{spa.installationTimeWeeks} weeks</dd>
-            </div>
-          )}
           <div className="flex items-baseline justify-between gap-4 py-2.5">
             <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Warranty</dt>
             <dd className="text-right font-medium text-foreground">Lifetime</dd>

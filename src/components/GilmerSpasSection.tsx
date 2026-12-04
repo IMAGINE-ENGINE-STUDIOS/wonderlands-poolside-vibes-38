@@ -70,7 +70,7 @@ const GilmerSpasSection = () => {
                 },
                 {
                   num: "03",
-                  title: "Fast Installation",
+                  title: "Fast Delivery",
                   text: "Quick and professional delivery by certified experts"
                 }
               ].map((item) => (

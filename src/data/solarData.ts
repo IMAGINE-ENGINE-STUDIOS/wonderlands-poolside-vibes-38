@@ -98,7 +98,7 @@ export const solarProducts: SolarProduct[] = [
     spec: "48 A · up to 44 miles per hour of charge",
     description:
       "A flush wall charger wired to the array so the car fills on sunlight rather than on the grid.",
-    highlights: ["Solar-priority charging", "Indoor or outdoor", "Installed and inspected"],
+    highlights: ["Solar-priority charging", "Indoor or outdoor", "Paired with the array"],
   },
   {
     id: "solar-inverter-upgrade",
@@ -125,7 +125,7 @@ export const SOLAR_INCLUDED: [string, string][] = [
   ["Site & shade study", "Roof planes, azimuth and shading modelled before a panel is quoted"],
   ["Engineering", "Florida wind-load mounting details and electrical drawings"],
   ["Permit & inspection", "County permit, utility interconnection and final inspection handled"],
-  ["Installation", "Array, inverter, battery, conduit and labour included in the price shown"],
+  ["Equipment", "Array, inverter, battery and conduit included in the price shown"],
   ["Handover", "Monitoring app set up, production baseline recorded, warranty registered"],
 ];
 

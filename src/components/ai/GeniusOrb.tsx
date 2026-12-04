@@ -417,7 +417,7 @@ export const GeniusOrb: React.FC = () => {
               <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {[
                   'Read me this spread',
-                  'What does this cost installed?',
+                  'What does this cost?',
                   'Make the pool 16 by 32',
                   'Add this to my selection',
                   'Book a consultation',

@@ -126,7 +126,7 @@ const WonderlandsSolarSection = () => {
                   </ul>
                   <div className="flex items-end justify-between gap-4 border-t border-border/60 pt-4">
                     <div>
-                      <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Installed</p>
+                      <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">Pricing</p>
                       <p className="font-serif text-2xl font-light text-foreground sm:text-3xl">On request</p>
                     </div>
                   </div>
@@ -143,7 +143,7 @@ const WonderlandsSolarSection = () => {
           </ProductScrollRow>
 
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Turnkey proposals include the shade study, engineering, county permit, utility
+            Every proposal includes the shade study, engineering, county permit, utility
             interconnection and final inspection. Pricing is provided in writing after the site survey.
           </p>
 

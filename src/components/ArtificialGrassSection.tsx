@@ -35,7 +35,7 @@ const ArtificialGrassSection = () => {
           <EditorialSectionHeader
           eyebrow="Volume XI — Verdure"
           title="Artificial Grass"
-          description="Premium turf — low maintenance, year-round green, installed to a single flawless plane."
+          description="Premium turf — low maintenance, year-round green, laid to a single flawless plane."
         />
 
           <ProductScrollRow className="mb-8">

@@ -133,7 +133,7 @@ const DISCIPLINES: Discipline[] = [
         features: [
           "Paver or concrete foundation included",
           "Aluminium frame construction",
-          "Complete roof framing and installation",
+          "Complete roof framing package",
           "Solid roof panels",
           "White or black colour options",
         ],

@@ -54,9 +54,9 @@ const lanaiOptions: LanaiOption[] = [
     features: [
       "Paver or concrete foundation included",
       "Durable aluminum frame construction",
-      "Complete roof framing and installation",
+      "Complete roof framing package",
       "Solid roof panels for complete weather protection",
-      "Basic hardware and installation",
+      "Basic hardware included",
       "5-year warranty coverage",
       "White or black color options"
     ],
@@ -73,9 +73,9 @@ const lanaiOptions: LanaiOption[] = [
     features: [
       "Paver or concrete foundation included",
       "Premium aluminum frame construction",
-      "Complete roof framing and installation",
+      "Complete roof framing package",
       "Tempered glass roof panels for natural light",
-      "Enhanced hardware and installation",
+      "Enhanced hardware included",
       "Integrated LED lighting system",
       "10-year warranty coverage",
       "White or black color options"
@@ -487,7 +487,7 @@ const LanaiSection = () => {
           totalPrice: calculatePrice(),
           includedFeatures: [
             `${lanaiExtras.foundationType === 'pavers' && lanaiExtras.paverOption ? lanaiExtras.paverOption : 'Concrete'} foundation`,
-            'Complete roof framing and installation',
+            'Complete roof framing package',
             selectedLanai?.id === 'premium' ? 'Finished ceiling' : 'Standard roof',
             `${lanaiExtras.color} frame color`
           ]

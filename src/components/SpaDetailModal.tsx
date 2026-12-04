@@ -109,15 +109,6 @@ const SpaDetailModal = ({ spa, isOpen, onClose, onRequestQuote }: SpaDetailModal
                     </div>
                   </div>
                 )}
-                {spa.installationTimeWeeks && (
-                  <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg">
-                    <Clock className="h-4 w-4 text-orange-500" />
-                    <div>
-                      <p className="text-xs text-muted-foreground">Installation</p>
-                      <p className="font-medium">{spa.installationTimeWeeks} weeks</p>
-                    </div>
-                  </div>
-                )}
                 <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg">
                   <Award className="h-4 w-4 text-green-500" />
                   <div>

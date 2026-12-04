@@ -28,7 +28,7 @@ const STEPS: { num: string; title: string; text: string; image: string; alt: str
   {
     num: "03",
     title: "Quote",
-    text: "Installed turnkey proposal, with incentives and net metering confirmed in writing.",
+    text: "A complete proposal in writing, with incentives and net metering confirmed.",
     image: solarPoolHeating,
     alt: "Solar pool heating collectors plumbed into the pump loop",
   },
@@ -95,7 +95,7 @@ const SolarEditorial: React.FC = () => {
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">
                 Power the pool, the spa and the house from the roof above them. We model
                 the roof, size the array and the battery to the way you actually live,
-                then hand back one installed price — permit, interconnection and
+                then hand back one complete proposal — permit, interconnection and
                 inspection included.
               </p>
 

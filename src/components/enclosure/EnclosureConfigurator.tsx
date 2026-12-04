@@ -405,7 +405,7 @@ const EnclosureConfigurator = ({ baseRatePerSqFt, onTotalChange, onProjectChange
             <p className="quote-eyebrow">Wonderlands World • Screen Enclosure Proposal</p>
             <h3 className="mt-1.5 text-xl sm:text-2xl font-semibold tracking-tight truncate">{typeLabel}</h3>
             <p className="text-xs text-muted-foreground mt-1">
-              Turnkey design, engineering, permitting and installation — prepared for your property in Florida.
+              Design, engineering and permitting — prepared for your property in Florida.
             </p>
           </div>
           <div className="text-right shrink-0">

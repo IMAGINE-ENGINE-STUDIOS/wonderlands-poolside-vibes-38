@@ -106,10 +106,6 @@ const SaunaProductCard = ({ sauna }: SaunaProductCardProps) => {
               <dd className="text-right text-foreground">{sauna.heaterPower}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-2.5">
-              <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Installation</dt>
-              <dd className="text-right text-foreground">{sauna.installationTime}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 py-2.5">
               <dt className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Warranty</dt>
               <dd className="text-right text-foreground">{sauna.warranty}</dd>
             </div>

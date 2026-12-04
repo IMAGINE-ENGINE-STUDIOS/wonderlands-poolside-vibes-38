@@ -87,7 +87,7 @@ export function ProductShowcase({
             <span className="ml-2 text-xs font-normal text-white/60">
               {extrasTotal > 0
                 ? `= $${product.price.toLocaleString()} base + $${extrasTotal.toLocaleString()} finish & options`
-                : "installed, Central Florida"}
+                : "Central Florida"}
             </span>
           </div>
           {finish && (

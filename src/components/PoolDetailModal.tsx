@@ -166,7 +166,7 @@ const PoolDetailModal = ({ pool, isOpen, onClose, onRequestQuote }: PoolDetailMo
             <div className="flex items-center gap-3">
               <Calendar className="h-5 w-5 text-orange" />
               <div>
-                <p className="font-semibold">Installation Timeline</p>
+                <p className="font-semibold">Delivery Timeline</p>
                 <p className="text-muted-foreground">2-4 weeks typical in Florida</p>
               </div>
             </div>

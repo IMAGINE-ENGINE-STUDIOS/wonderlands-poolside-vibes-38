@@ -89,7 +89,6 @@ const DrivewayGateProductCard = ({ gate }: { gate: DrivewayGateProps }) => {
                 <p className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground">From</p>
                 <p className="font-serif text-2xl sm:text-3xl font-light text-foreground">
                 </p>
-                <p className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground">Incl. installation</p>
               </div>
               {projectType === 'commercial' && (
                 <p className="text-right text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Commercial</p>

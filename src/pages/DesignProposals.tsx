@@ -34,7 +34,7 @@ type Proposal = {
 /* ---------- Shared Wonderlands content ---------- */
 const COLLECTION = [
   { name: "Maxima 16×35", line: "Wonderlands Fiberglass", blurb: "Deep-end diving with integrated sun shelf.", price: 84500, img: maximaPool },
-  { name: "Sunset Grove", line: "Signature Kit Pool", blurb: "Turnkey courtyard pool, 2-week install.", price: 62000, img: sunsetGrove },
+  { name: "Sunset Grove", line: "Signature Kit Pool", blurb: "Courtyard pool, drawn for compact lots.", price: 62000, img: sunsetGrove },
   { name: "Sapphire Lagoon", line: "Custom Wonderlands", blurb: "Curved coping, gradient finish, tanning ledge.", price: 128000, img: heroPool },
   { name: "Apollo 14", line: "Wonderlands Fiberglass", blurb: "Compact statement pool with bench seating.", price: 58000, img: luxuryPool },
 ];
@@ -772,7 +772,7 @@ const LinerCatalog = () => {
         <div>
           <div className="text-xs uppercase tracking-[0.3em] text-[#0891b2] mb-2">Wonderlands Liner Collection</div>
           <h4 className="text-4xl font-semibold tracking-tight text-neutral-900">Pick the surface of your pool.</h4>
-          <p className="text-neutral-500 mt-2 text-sm max-w-md">Every liner is glass-grade, installed at <b className="text-neutral-900">$20 / sqft</b>. Toggle the ones you like — build a quote with one tap.</p>
+          <p className="text-neutral-500 mt-2 text-sm max-w-md">Every liner is glass-grade. Toggle the ones you like — build a quote with one tap.</p>
         </div>
         <div className="flex gap-2">
           {filters.map((f) => (
@@ -796,7 +796,6 @@ const LinerCatalog = () => {
               <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
                 <div className="text-[10px] uppercase tracking-wider opacity-70">{l.type}</div>
                 <div className="text-lg font-semibold">{l.name}</div>
-                <div className="text-xs opacity-80 mt-0.5">$20/sqft installed</div>
               </div>
             </button>
           );
@@ -858,7 +857,7 @@ const PoolCompare = () => {
           <Row k="Size" v={p.size} />
           <Row k="Surface" v={`${p.sqft} sqft`} />
           <Row k="Depth" v={p.depth} />
-          <Row k="Install" v={`${p.weeks} weeks`} />
+          <Row k="Timeline" v={`${p.weeks} weeks`} />
           <Row k="Warranty" v={p.warranty} />
           <div>
             <div className="flex justify-between text-xs text-neutral-500 mb-1"><span>Investment</span><span>{formatUSD(p.price)}</span></div>
@@ -886,7 +885,7 @@ const PoolCompare = () => {
       <div className="mb-8">
         <div className="text-xs uppercase tracking-[0.3em] text-[#0891b2] mb-2">Head to head</div>
         <h4 className="text-4xl font-semibold tracking-tight text-neutral-900">Compare two Wonderlands pools.</h4>
-        <p className="text-neutral-500 mt-2 text-sm max-w-xl">Specs, footprint, install time and warranty — side by side. Configure either one in the Studio with a single click.</p>
+        <p className="text-neutral-500 mt-2 text-sm max-w-xl">Specs, footprint, timeline and warranty — side by side. Configure either one in the Studio with a single click.</p>
       </div>
       <div className="grid md:grid-cols-2 gap-6">
         <Card idx={a} setIdx={setA} side="left" />
@@ -970,7 +969,7 @@ const FinishPicker = () => {
           <div className="flex justify-between text-sm mb-2"><span className="text-white/60">Finish</span><span>{f.name}</span></div>
           <div className="flex justify-between text-sm mb-2"><span className="text-white/60">Coverage</span><span>{sqft} sqft</span></div>
           <div className="flex justify-between items-baseline mt-3 pt-3 border-t border-white/10">
-            <span className="text-white/60 text-sm">Installed</span>
+            <span className="text-white/60 text-sm">Total</span>
             <span className="text-3xl font-light" style={{ fontFamily: "Cormorant Garamond, serif" }}>{formatUSD(total)}</span>
           </div>
         </div>

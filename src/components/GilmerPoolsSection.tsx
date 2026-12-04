@@ -32,7 +32,7 @@ const GilmerPoolsSection = () => {
             <h3 className="text-xl font-bold text-foreground">Why Choose Gilmerglass Pools?</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Gilmer Glass Pools combine cutting-edge fiberglass technology with timeless design. Each pool comes with a
-              lifetime structural warranty, quick 8-week installation, and low-maintenance durability that saves you
+              lifetime structural warranty, delivery in as little as 8 weeks, and low-maintenance durability that saves you
               time and money for years to come.
             </p>
           </div>

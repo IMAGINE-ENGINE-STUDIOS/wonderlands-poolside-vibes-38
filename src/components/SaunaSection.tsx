@@ -24,8 +24,8 @@ const SaunaSection = () => {
             <p className="text-[9px] uppercase tracking-[0.4em] text-muted-foreground mb-2">Special Offer</p>
             <h3 className="font-serif text-xl font-light mb-2 text-foreground">Sauna Bundle Offers</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Add a sauna to your premium pool purchase (Astoria, Genesis, Claremont, or Extreme 38 models over $70,000) 
-              and get exclusive pricing or complimentary installation!
+              Add a sauna to your premium pool design (Astoria, Genesis, Claremont, or Extreme) 
+              and ask about our sauna bundle pricing!
             </p>
             <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               * Offer valid for eligible pool purchases. See product cards for details.

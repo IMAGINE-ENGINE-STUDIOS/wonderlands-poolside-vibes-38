@@ -165,7 +165,7 @@ export default function FlipIndexV6({ items, onOpen, calm = false }: Props) {
               Wonderlands World — The Expedition
             </p>
             <p className="mt-1 text-[8px] uppercase leading-relaxed tracking-[0.22em] text-white/45 sm:text-[9px] sm:tracking-[0.3em]">
-              {count} disciplines · drawn, priced, installed turnkey
+              {count} disciplines · drawn and designed on one platform
             </p>
           </div>
           <div className="hidden items-center gap-2 sm:flex">

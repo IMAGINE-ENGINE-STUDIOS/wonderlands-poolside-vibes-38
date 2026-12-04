@@ -237,10 +237,6 @@ const GilmerSpaCard = ({ spa, onRequestQuote }: GilmerSpaCardProps) => {
           {spa.dimensions && spa.dimensions !== "TBD" && <p>Size: {spa.dimensions}</p>}
           {spa.depth && spa.depth !== "TBD" && <p>Depth: {spa.depth}</p>}
           <div className="flex items-center gap-1">
-            <Clock className="h-3 w-3" />
-            <span>Installation: {spa.installationTimeWeeks} weeks</span>
-          </div>
-          <div className="flex items-center gap-1">
             <Award className="h-3 w-3" />
             <span className="font-bold text-primary">{spa.warranty}</span>
           </div>

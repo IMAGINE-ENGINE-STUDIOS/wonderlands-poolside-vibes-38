@@ -370,10 +370,6 @@ const GilmerPoolProductCard = ({ pool }: GilmerPoolCardProps) => {
             <dt className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground">Warranty</dt>
             <dd className="mt-1 text-sm text-foreground">{pool.warranty}</dd>
           </div>
-          <div className="py-3">
-            <dt className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground">Installation</dt>
-            <dd className="mt-1 text-sm text-foreground">{getInstallationTime()} weeks</dd>
-          </div>
         </dl>
       </CardHeader>
 
