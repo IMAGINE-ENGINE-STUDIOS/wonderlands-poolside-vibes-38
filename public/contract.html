@@ -957,7 +957,11 @@
   var saveTimer = null;
   function setSaveStatus(t){ if(saveStatusEl) saveStatusEl.textContent = t; }
   function saveDraft(finalFlag, editTriggered){
-    if(!draftId || draftIsFinal) return Promise.resolve(false);
+    // A draft saved as final before all three parties signed (the page
+    // offers "Finish & save now" right after the Client signs) must
+    // still save: the remaining signatures and passcode content edits
+    // are legitimate. Only a fully signed final draft refuses saves.
+    if(!draftId || (draftIsFinal && Object.keys(signedRoles).length >= 3 && !finalFlag)) return Promise.resolve(false);
     setSaveStatus('Saving…');
     return rpc('update_contract_draft', {
       p_id: draftId,
@@ -979,12 +983,12 @@
     });
   }
   function scheduleSave(){
-    if(!draftId || draftIsFinal) return;
+    if(!draftId || (draftIsFinal && Object.keys(signedRoles).length >= 3)) return;
     if(saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(function(){ saveDraft(false, true); }, 900);
   }
   doc.addEventListener('input', function(){
-    if(editing && draftId && !draftIsFinal) scheduleSave();
+    if(editing && draftId && !(draftIsFinal && Object.keys(signedRoles).length >= 3)) scheduleSave();
   });
 
   // ---- Admin passcode gate (Job 3) ----
@@ -1004,7 +1008,8 @@
       if(savedPc){ adminPasscode = savedPc; adminUnlocked = true; }
     } catch (e) { /* session storage unavailable: the gate simply asks again */ }
     editGateHook = function(){
-      if(draftIsFinal || adminUnlocked) return false;
+      if(adminUnlocked) return false;
+      if(draftIsFinal && Object.keys(signedRoles).length >= 3) return false;
       unlockBar.hidden = false;
       unlockMsg.textContent = 'Enter the admin passcode to modify this contract.';
       passcodeInput.focus();
