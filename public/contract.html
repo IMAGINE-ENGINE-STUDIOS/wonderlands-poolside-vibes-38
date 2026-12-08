@@ -78,6 +78,7 @@
   }
   @media (max-width:640px){ .page{ padding:30px 20px; } .siggrid{ grid-template-columns:1fr; } #accessBtn{ width:100%; min-height:64px; font-size:21px; padding:18px 20px; } .accessbanner-text{ font-size:16px; } }
 </style>
+<script src="html2pdf.bundle.min.js" defer></script>
 </head>
 <body>
 <div class="accessbanner" id="accessBanner" hidden>
@@ -561,6 +562,79 @@
     var t = (el.textContent || '').trim();
     return /^_+$/.test(t) ? '' : t;
   }
+  // ---- Signature emails: every signature emails the current signed
+  // copy to the client and to the company (standing behavior for every
+  // contract). The PDF is rendered from the document as it stands right
+  // after the signature; if PDF rendering is unavailable the signed
+  // standalone HTML is attached instead. Never blocks signing.
+  function sendSignatureEmail(role, signerName, doneCount){
+    try {
+      var R = roleSlots[role];
+      var label = R ? R.label : role;
+      var clientEmail = fieldText('clientEmail');
+      var recipients = [];
+      if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) recipients.push(clientEmail);
+      if(recipients.indexOf('sales@wonderlandsworld.com') < 0) recipients.push('sales@wonderlandsworld.com');
+      var clientName = fieldText('clientName') || 'Client';
+      var subject = agreementName + ' \u2014 signed by ' + label + ' (' + doneCount + ' of 3)';
+      var link = '';
+      try { link = shareLink(); } catch (e) { link = ''; }
+      var textMsg = label + ' ' + signerName + ' has signed the ' + agreementName + ' (' + doneCount + ' of 3 signatures). The current signed copy is attached.'
+        + (link ? '\n\nOpen the contract online: ' + link : '')
+        + '\n\nWonderlands World Experience LLC';
+      var htmlMsg = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1c2430;max-width:600px;">'
+        + '<p>' + escHtml(label + ' ' + signerName) + ' has signed the ' + escHtml(agreementName) + ' (' + doneCount + ' of 3 signatures).</p>'
+        + '<p>The current signed copy is attached.</p>'
+        + (link ? '<p><a href="' + link + '">Open the contract online</a></p>' : '')
+        + '<p>Wonderlands World Experience LLC</p></div>';
+      var fileSlug = agreementName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      var pdfName = fileSlug + '-signed-' + doneCount + '-of-3.pdf';
+      var notify = function(attachments){
+        return fetch(SB_URL + '/functions/v1/send-notification', {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            channels: ['email'],
+            recipientType: 'client',
+            recipientName: clientName,
+            recipientEmail: recipients[0],
+            recipientEmails: recipients,
+            subject: subject,
+            message: textMsg,
+            htmlContent: htmlMsg,
+            attachments: attachments
+          })
+        }).then(function(r){ return r.json().catch(function(){ return null; }); })
+          .then(function(j){
+            if(!j || j.success === false) msg('Signature saved. The automatic email copy could not be sent.');
+          })
+          .catch(function(){ msg('Signature saved. The automatic email copy could not be sent.'); });
+      };
+      var htmlFallback = function(){
+        try {
+          var b64 = btoa(unescape(encodeURIComponent(cleanCopy())));
+          return notify([{ filename: fileSlug + '-signed-' + doneCount + '-of-3.html', content: b64 }]);
+        } catch (e) { return notify([]); }
+      };
+      if(window.html2pdf){
+        window.html2pdf().set({
+          margin: [0.4, 0.4, 0.4, 0.4],
+          filename: pdfName,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
+        }).from(doc).outputPdf('datauristring').then(function(uri){
+          var b64 = String(uri).split(',')[1] || '';
+          if(b64) return notify([{ filename: pdfName, content: b64 }]);
+          return htmlFallback();
+        }).catch(function(){ htmlFallback(); });
+      } else {
+        htmlFallback();
+      }
+    } catch (e) { /* the signature itself is already saved */ }
+  }
+
   function saveSignedContract(name, sig){
     var warn = 'Warning: the signed copy could not be saved. Please use Print / Save PDF now to keep your copy.';
     try {
@@ -830,9 +904,11 @@
       persistProgress();
       refreshFinish();
       saveDraft(false, false);
+      sendSignatureEmail(role, name, doneCount);
       return;
     }
     finalize();
+    sendSignatureEmail(role, name, doneCount);
   }
   document.getElementById('applySig').addEventListener('click', applySignature);
   if(finishBtn) finishBtn.addEventListener('click', finalize);
