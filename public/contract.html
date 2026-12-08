@@ -621,7 +621,7 @@
     if(opt){ opt.disabled = true; opt.textContent = roleSlots[role].label + ' \u2014 already signed'; }
   }
   function refreshRoleGate(){
-    var ready = !!chosenRole() && !signed && !draftIsFinal;
+    var ready = !!chosenRole() && !signed && !(draftIsFinal && Object.keys(signedRoles).length >= 3);
     var applyBtn = document.getElementById('applySig');
     if(applyBtn) applyBtn.disabled = !ready;
     var typedBtn = document.getElementById('typedBtn');
@@ -1121,7 +1121,7 @@
     var roleEl = document.getElementById('signerRole');
     if(roleEl) roleEl.value = '';
     var doneCount = Object.keys(signedRoles).length;
-    if(draftIsFinal || doneCount >= 3){
+    if(doneCount >= 3){
       signed = true;
       doc.contentEditable = 'false';
       editBtn.disabled = true;
@@ -1130,14 +1130,18 @@
       document.getElementById('clearPad').disabled = true;
       document.getElementById('typedBtn').disabled = true;
       if(finishBtn) finishBtn.disabled = true;
-    } else if(doneCount > 0){
+    } else if(doneCount > 0 || draftIsFinal){
+      // A draft finalized early (e.g. "Finish & save now" right after the
+      // Client signed) is NOT fully signed while a role is still blank:
+      // signing stays open for the remaining roles and the passcode edit
+      // route stays available; the document hard-locks at 3 of 3.
       pill.textContent = 'SIGNING — ' + doneCount + ' OF 3';
       msg('Signing in progress — ' + doneCount + ' of 3 parties already signed.');
       refreshFinish();
     }
     applyCustomerState();
     refreshRoleGate();
-    if(draftIsFinal || doneCount >= 3){
+    if(doneCount >= 3){
       var aBtn = document.getElementById('accessBtn');
       var aText = document.getElementById('accessText');
       if(aBtn) aBtn.textContent = 'View the signed contract';
