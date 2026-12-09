@@ -1,7 +1,10 @@
 /**
  * CustomerAccount — homeowner dashboard at /account (replaces ConsumerDashboard).
  * Real data only: the user's quotes, orders and invoices (RLS-scoped, matched
- * by user_id or email). `previewUserId`/`previewEmail` let a platform admin
+ * by user_id or email), plus the customer's own gallery folder in the
+ * "My files" chapter (CustomerFilesPanel, token scoped), so project
+ * tracking and project files live on this one surface.
+ * `previewUserId`/`previewEmail` let a platform admin
  * view any customer read-only from /admin/preview/account.
  */
 import React, { useEffect, useState } from 'react';
@@ -15,12 +18,14 @@ import EditorialShell, { Panel, StatTile, EmptyState, Skeleton, money } from '@/
 import ConsumerPreferences from '@/components/ConsumerPreferences';
 import PromotionsBanner from '@/components/PromotionsBanner';
 import { MeetingsPanel } from '@/components/live/MeetingsPanel';
+import CustomerFilesPanel from '@/components/gallery/CustomerFilesPanel';
 
 const CHAPTERS = [
   { key: 'home', label: 'Welcome' },
   { key: 'quotes', label: 'My quotes' },
   { key: 'orders', label: 'Orders & tracking' },
   { key: 'invoices', label: 'Invoices & payments' },
+  { key: 'files', label: 'My files' },
   { key: 'offers', label: 'Offers' },
   { key: 'meetings', label: 'Meetings' },
   { key: 'addresses', label: 'Addresses & preferences' },
@@ -54,7 +59,7 @@ const CustomerAccount: React.FC<Props> = ({ previewUserId, previewEmail, preview
   const date = (d: string) => new Date(d).toLocaleDateString();
 
   const body = () => {
-    if (!data && tab !== 'offers' && tab !== 'addresses' && tab !== 'meetings') return <div className="grid gap-4 sm:grid-cols-3"><Skeleton /><Skeleton /><Skeleton /></div>;
+    if (!data && tab !== 'offers' && tab !== 'addresses' && tab !== 'meetings' && tab !== 'files') return <div className="grid gap-4 sm:grid-cols-3"><Skeleton /><Skeleton /><Skeleton /></div>;
     switch (tab) {
       case 'meetings':
         return <MeetingsPanel />;
@@ -87,10 +92,12 @@ const CustomerAccount: React.FC<Props> = ({ previewUserId, previewEmail, preview
               <Link to={`/invoice/${i.id}`} className="text-sm underline">View</Link>
             </li>))}</ul>
         ) : <EmptyState title="No invoices" body="Invoices sent to you will appear here, ready to pay." />}</Panel>;
+      case 'files':
+        return <Panel kicker="Chapter 05" title="My files"><CustomerFilesPanel /></Panel>;
       case 'offers':
-        return <Panel kicker="Chapter 05" title="Offers"><PromotionsBanner /></Panel>;
+        return <Panel kicker="Chapter 06" title="Offers"><PromotionsBanner /></Panel>;
       case 'addresses':
-        return <Panel kicker="Chapter 06" title="Addresses & preferences"><ConsumerPreferences /></Panel>;
+        return <Panel kicker="Chapter 07" title="Addresses & preferences"><ConsumerPreferences /></Panel>;
       default:
         return (
           <div className="space-y-6">
@@ -112,7 +119,7 @@ const CustomerAccount: React.FC<Props> = ({ previewUserId, previewEmail, preview
     <EditorialShell
       eyebrow={actAsAdmin ? 'Customer dashboard — admin acting' : previewUserId ? 'Customer preview' : 'My account'}
       title={`Welcome, ${name}`}
-      subtitle="Your quotes, orders and invoices in one place."
+      subtitle="Your quotes, orders, invoices and files in one place."
       chapters={CHAPTERS} active={tab} onSelect={setTab}
       actions={!previewUserId && <Button variant="outline" size="sm" onClick={() => signOut()}><LogOut className="h-4 w-4 sm:mr-2" /><span className="hidden sm:inline">Sign out</span></Button>}
     >{body()}</EditorialShell>
