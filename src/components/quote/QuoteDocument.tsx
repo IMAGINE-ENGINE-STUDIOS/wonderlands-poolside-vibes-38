@@ -91,8 +91,16 @@ export function getPoolModelImages(model?: string | null, mainImage?: string): s
     // none of the asset files can be trusted as views of this product —
     // the gallery is the main image only. When the exact asset IS the
     // main (Enchantment 9.17), its genuine variants still show.
+    // Hardening (founder, 2026-12-15): if NO exact-name asset exists at
+    // all, the variant files are unanchored — there is no identity check
+    // tying them to the product the customer selected (Axiom 14 Deluxe,
+    // Axiom 16 and Maxima carried variant files with no anchor file) —
+    // so they are not shown either. Main only when in doubt: a variant
+    // is admitted only when it is anchored by the model's own exact
+    // asset being the main image.
     const exact = matches.find((m) => m.rank === 0);
-    if (exact && mainImage && exact.url !== mainImage) return out.slice(0, 4);
+    if (!exact) return out.slice(0, 4);
+    if (mainImage && exact.url !== mainImage) return out.slice(0, 4);
     matches.sort((a, b) => a.rank - b.rank).forEach((m) => push(m.url));
   }
   return out.slice(0, 4);
