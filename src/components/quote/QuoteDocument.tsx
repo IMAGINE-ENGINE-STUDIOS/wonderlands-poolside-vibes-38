@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Phone, Mail } from "lucide-react";
 import ImageCard from "../ImageCard";
 import { OptimizedImage } from "../OptimizedImage";
@@ -227,6 +228,12 @@ export interface QuoteDocumentProps {
   saunaSelected: boolean;
   setSaunaSelected: React.Dispatch<React.SetStateAction<boolean>>;
   isEditMode: boolean;
+  /** Edit Mode unlock shown at the TOP of the document (the bottom
+   *  Controller Panel box is the standing one). Optional: consumers that
+   *  do not pass these (AdminQuoteBuilder) render no top box. */
+  passcodeInput?: string;
+  onPasscodeInputChange?: (value: string) => void;
+  onEnterEditMode?: (code?: string) => void;
   discipline: string;
   disciplineCfg: DisciplineConfig | null;
   displayPool: any;
@@ -275,6 +282,9 @@ const QuoteDocument = (props: QuoteDocumentProps) => {
     saunaSelected,
     setSaunaSelected,
     isEditMode,
+    passcodeInput,
+    onPasscodeInputChange,
+    onEnterEditMode,
     discipline,
     disciplineCfg,
     displayPool,
@@ -355,6 +365,44 @@ const QuoteDocument = (props: QuoteDocumentProps) => {
 
   return (
             <div className="space-y-6 bg-white text-gray-900 p-6 quote-force-light" data-quote-content>
+            {/* Edit Mode unlock at the TOP of the document as well as in the
+                Controller Panel at the bottom (gate construction of WW lane
+                bf3ee1e onto the Filing-41 structure: the lane's block rode
+                its monolith SurveyQuoteTool; here the document is
+                QuoteDocument, so the same box renders here from the same
+                passcode state and handler, passed as props by
+                SurveyQuoteTool). The bottom box is unchanged; entering the
+                passcode in either enables Edit Mode. Shown only when the
+                consumer passes the handler and Edit Mode is off. */}
+            {!isEditMode && onEnterEditMode && (
+              <div className="flex flex-wrap items-center gap-2 no-print print:hidden">
+                <Input
+                  type="password"
+                  placeholder="Passcode"
+                  value={passcodeInput ?? ""}
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  autoComplete="off"
+                  spellCheck={false}
+                  onChange={(e) => {
+                    onPasscodeInputChange?.(e.target.value);
+                    if (e.target.value.trim().toUpperCase() === "WONDERMAGIC") onEnterEditMode(e.target.value);
+                  }}
+                  className="h-9 text-base w-[220px] border-gray-300 focus:border-orange-400 focus:ring-orange-400"
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); onEnterEditMode(); } }}
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => onEnterEditMode()}
+                  className="h-9 px-3 text-xs shrink-0 border border-orange-200 text-orange-600 hover:text-orange-700 hover:bg-orange-50"
+                >
+                  Edit
+                </Button>
+                <span className="text-xs text-muted-foreground">Enter the passcode to edit this quote</span>
+              </div>
+            )}
             <div className="bg-white border-2 border-orange-400 rounded-lg overflow-hidden">
               
               {/* Header with Logo */}
