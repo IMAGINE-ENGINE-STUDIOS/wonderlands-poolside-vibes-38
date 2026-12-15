@@ -47,7 +47,6 @@ const saunaCatalog = [
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/products/Barrel_Canopy_Vienna_glass_door_white_bg.jpg', alt: 'Vienna 2 Person Canopy Barrel Sauna view 1' },
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/AH-fathers-day-AC-square_61.png', alt: 'Vienna 2 Person Canopy Barrel Sauna view 2' },
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/products/Barrel_Canopy_Vienna_glass_door.jpg', alt: 'Vienna 2 Person Canopy Barrel Sauna view 3' },
-      { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Almost_Heaven_Saunas_-_Shendandoah_-_Josh_Ciardullo_-_6_optimized_1000.png', alt: 'Vienna 2 Person Canopy Barrel Sauna view 4' },
     ],
     capacity: '2 persons',
     heaterPower: '6.0kW KIP electric',
@@ -284,9 +283,7 @@ const saunaCatalog = [
     image: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/products/Barrel_Canopy_Grandview_wood_Burn.jpg',
     media: [
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/products/Barrel_Canopy_Grandview_wood_Burn.jpg', alt: 'Grandview 4-6 Person Canopy Barrel Sauna view 1' },
-      { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Almost_Heaven_Huntington_Canopy_Barrel__Slanted_Roof.jpg', alt: 'Grandview 4-6 Person Canopy Barrel Sauna view 2' },
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/products/Barrel_Canopy_Grandview_whiteBG.jpg', alt: 'Grandview 4-6 Person Canopy Barrel Sauna view 3' },
-      { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Almost_Heaven_Saunas_-_Shendandoah_-_Josh_Ciardullo_-_6_optimized_1000.png', alt: 'Grandview 4-6 Person Canopy Barrel Sauna view 4' },
     ],
     capacity: '4-6 persons',
     heaterPower: '10.5kW Virta electric',
@@ -611,7 +608,6 @@ const saunaCatalog = [
     media: [
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Kumma.75DoorClosedLQ.jpg', alt: 'Kuuma 4-6 Person Classic Barrel Sauna — Harvia Collection view 1' },
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/KummaSideLQ.jpg', alt: 'Kuuma 4-6 Person Classic Barrel Sauna — Harvia Collection view 2' },
-      { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Almost_Heaven_Sauna_Evander_6_Person_Sauna_6.png', alt: 'Kuuma 4-6 Person Classic Barrel Sauna — Harvia Collection view 3' },
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Screenshot_2025-10-10_125517.png', alt: 'Kuuma 4-6 Person Classic Barrel Sauna — Harvia Collection view 4' },
     ],
     capacity: '4-6 persons',
@@ -695,7 +691,6 @@ const saunaCatalog = [
     media: [
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Almost_Heaven_Magnus_Sauna.jpg', alt: 'Magnus 6 Person Canopy Barrel Sauna — Harvia Collection view 1' },
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Almost_Heaven_Magnus_Sauna_Side.jpg', alt: 'Magnus 6 Person Canopy Barrel Sauna — Harvia Collection view 2' },
-      { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Almost_Heaven_Sauna_Evander_6_Person_Sauna_6.png', alt: 'Magnus 6 Person Canopy Barrel Sauna — Harvia Collection view 3' },
       { type: 'image' as const, url: 'https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Screenshot_2025-10-10_151050.png', alt: 'Magnus 6 Person Canopy Barrel Sauna — Harvia Collection view 4' },
     ],
     capacity: '6 persons',
