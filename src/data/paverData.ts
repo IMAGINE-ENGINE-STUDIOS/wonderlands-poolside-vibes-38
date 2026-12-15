@@ -345,11 +345,29 @@ export const calculatePaverArea = (poolLength: number, poolWidth: number, deckWi
   return deckArea;
 };
 
-// Helper function to calculate price for pavers based on pool dimensions and deck width
-export const calculatePaverPrice = (poolLength: number, poolWidth: number, deckWidth: number): number => {
+// Fallback rate when no paver is named (or the name matches no catalog
+// entry): the Catalina standard rate — the flat rate this helper charged
+// for every paver before it resolved each paver's own rate.
+export const DEFAULT_PAVER_RATE_PER_SQFT = 20;
+
+// Resolve a paver's own $/sq ft rate from the catalog above, by product
+// name or id (or from a PaverType entry directly) — the same lookup
+// getPaverPricePerSqFt performs for the Studio in src/utils/paverPricing.ts,
+// mirrored here because paverPricing imports this module, so the data
+// module cannot import it back.
+export const getPaverRatePerSqFt = (paver?: string | PaverType | null): number => {
+  if (!paver) return DEFAULT_PAVER_RATE_PER_SQFT;
+  if (typeof paver !== 'string') return paver.basePrice;
+  const entry = paverTypes.find(p => p.name === paver) ?? paverTypes.find(p => p.id === paver);
+  return entry?.basePrice ?? DEFAULT_PAVER_RATE_PER_SQFT;
+};
+
+// Helper function to calculate price for pavers based on pool dimensions and deck width.
+// Prices at the selected paver's own rate (see getPaverRatePerSqFt); with no
+// paver named it keeps the previous flat Catalina rate.
+export const calculatePaverPrice = (poolLength: number, poolWidth: number, deckWidth: number, paver?: string | PaverType | null): number => {
   const paverArea = calculatePaverArea(poolLength, poolWidth, deckWidth);
-  const pricePerSqFt = 20; // Default paver price per square foot (Catalina)
-  return paverArea * pricePerSqFt;
+  return paverArea * getPaverRatePerSqFt(paver);
 };
 
 // Original helper function for paver types
