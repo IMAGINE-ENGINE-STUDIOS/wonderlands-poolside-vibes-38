@@ -310,7 +310,7 @@ export const copingTypes: PaverType[] = [
     description: 'Premium natural stone pool edge coping — squared edge standard',
     basePrice: 32.2,
     category: 'coping',
-    image: '/media/d7541cc8-f254-4f85-b6ee-f636a8726dcc.webp',
+    image: '/media/belgard-folder/grava-coping/01.jpg',
     colors: [
       { name: 'Bluestone', hex: '#4682B4', priceModifier: 1.0 },
       { name: 'Limestone', hex: '#E5E4E2', priceModifier: 1.05 },
@@ -324,7 +324,7 @@ export const copingTypes: PaverType[] = [
     description: 'Ceramic or porcelain tile coping for pool edges — squared edge standard',
     basePrice: 18.4,
     category: 'coping',
-    image: '/media/d8c4a7c6-4bbe-481d-8a47-5d7feecb1861.webp',
+    image: '/media/belgard-folder/unico-coping/01.jpg',
     colors: [
       { name: 'Ocean Blue', hex: '#4169E1', priceModifier: 1.0 },
       { name: 'Pearl White', hex: '#F8F8FF', priceModifier: 1.05 },
