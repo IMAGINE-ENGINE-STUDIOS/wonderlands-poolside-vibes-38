@@ -58,7 +58,10 @@ const poolAssetUrls = import.meta.glob("/src/assets/pools/**/*.webp", {
   query: "?url",
   import: "default",
 }) as Record<string, string>;
-const GALLERY_VARIANT_SUFFIXES = ["new", "main", "gallery", "specs", "installed", "perspective", "optimized", "pool"];
+// "optimized" is deliberately NOT a gallery variant: every
+// *-optimized.webp asset on file is a proven unrelated pool (the
+// Enchantment 9.21 card showed three different pools this way).
+const GALLERY_VARIANT_SUFFIXES = ["new", "main", "gallery", "specs", "installed", "perspective", "pool"];
 const slugifyModelName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 export function getPoolModelImages(model?: string | null, mainImage?: string): string[] {
   const out: string[] = [];
@@ -81,6 +84,15 @@ export function getPoolModelImages(model?: string | null, mainImage?: string): s
         if (variantIdx >= 0) matches.push({ url, rank: 1 + variantIdx });
       }
     }
+    // Anchor rule: the bare exact-name asset is the identity check for
+    // the model's whole asset set. If it exists but is NOT the main image
+    // the product actually carries (Enchantment 9.21 / 9.24: their
+    // src/assets files depict different pools from their /media mains),
+    // none of the asset files can be trusted as views of this product —
+    // the gallery is the main image only. When the exact asset IS the
+    // main (Enchantment 9.17), its genuine variants still show.
+    const exact = matches.find((m) => m.rank === 0);
+    if (exact && mainImage && exact.url !== mainImage) return out.slice(0, 4);
     matches.sort((a, b) => a.rank - b.rank).forEach((m) => push(m.url));
   }
   return out.slice(0, 4);
@@ -807,7 +819,7 @@ const QuoteDocument = (props: QuoteDocumentProps) => {
                                     'Cambridge Pavers': '/media/8033278d-a737-4b1d-84bf-fd0ac9126406.webp'
                                   };
                                   const paverInfo = getPaverDisplayInfoByName(selectedPaverName);
-                                  const paverImage = paverInfo?.faceImage || paverItem.image || paverImages[selectedPaverName] || paverImages['Premier Pavers'];
+                                  const paverImage = paverInfo?.cardImage || paverInfo?.faceImage || paverItem.image || paverImages[selectedPaverName] || paverImages['Premier Pavers'];
                                   
                                   return (
                                     <div className="border-b border-teal-300 dark:border-gray-600 pb-4">
@@ -1126,11 +1138,14 @@ const QuoteDocument = (props: QuoteDocumentProps) => {
                           {(() => {
                     // Enclosure line items are technical scope rows — no product photo
                     if (extras?.enclosure) return null;
-                    // Paver line: show the chosen paver's own unit face first
-                    if (paverInfo?.faceImage) {
+                    // Paver line: the product's wide field photo first, then
+                    // the line's own image; the unit face is a narrow portrait
+                    // cut (Catalina Grana Amaretto's is 192x384) and comes
+                    // last — rendered full-width it collapses into a sliver.
+                    if (paverInfo?.cardImage || item.image || paverInfo?.faceImage) {
                       return <div className="mb-3">
                                  <ImageUploadOverlay imageKey={`extra-img-${index}`} isEditMode={isEditMode} imageOverrides={imageOverrides} onImageOverride={handleImageOverride} cropSettings={imageCropSettings} onCropChange={handleCropChange}>
-                                   <ImageCard src={imageOverrides[`extra-img-${index}`] || paverInfo.faceImage} alt={displayName} className="w-full h-auto max-h-60 rounded-md border border-coral-200" objectFit="contain" enableZoom={false} />
+                                   <ImageCard src={imageOverrides[`extra-img-${index}`] || paverInfo?.cardImage || item.image || paverInfo?.faceImage} alt={displayName} className="w-full h-auto max-h-60 rounded-md border border-coral-200" objectFit="contain" enableZoom={false} />
                                  </ImageUploadOverlay>
                                </div>;
                     }

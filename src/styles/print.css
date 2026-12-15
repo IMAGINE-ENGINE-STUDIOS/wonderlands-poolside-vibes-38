@@ -85,7 +85,10 @@
 }
 
 @media print {
-  body > *:not(.print-clone) {
+  /* Only when a print clone is actually on the page: without one this
+     rule blanks every print in the app (the clone mechanism was removed
+     from the quote tool on 2026-11-19, but this rule stayed behind). */
+  body:has(> .print-clone) > *:not(.print-clone) {
     display: none !important;
   }
 
