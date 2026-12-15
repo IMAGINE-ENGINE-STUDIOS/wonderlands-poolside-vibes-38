@@ -282,7 +282,7 @@ export const copingTypes: PaverType[] = [
     description: 'Bullnose coping — rounded, hand-finished edge; squared edge also available, both standard',
     basePrice: 20.7,
     category: 'coping',
-    image: '/media/d5b2276b-16a9-47bc-99e3-92567972fe5a.webp',
+    image: '/media/belgard-folder/bullnose-coping/01.jpg',
     colors: [
       { name: 'White', hex: '#FFFFFF', priceModifier: 1.0 },
       { name: 'Cream', hex: '#F5F5DC', priceModifier: 1.05 },
