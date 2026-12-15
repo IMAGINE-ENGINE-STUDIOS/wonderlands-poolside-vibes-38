@@ -99,7 +99,7 @@ const core: KitchenProduct[] = [
     group: "Appliances",
     kind: "appliance",
     unit: "each",
-    image: IMG.island,
+    image: '/media/kitchen/lynx-30-grill.jpg',
     meta: "30 in · Trident infrared sear burner · Rotisserie",
     description:
       "A 30 inch built in grill with one Trident infrared burner and one ceramic burner, a rotisserie backburner and 840 square inches of cooking surface. It seats in a 30 inch grill base.",
@@ -121,7 +121,7 @@ const core: KitchenProduct[] = [
     group: "Appliances",
     kind: "appliance",
     unit: "each",
-    image: IMG.detail,
+    image: '/media/kitchen/alfresco-alxe30sz.jpg',
     meta: "30 in · Sear Zone model at the same held price",
     description:
       "A 30 inch built in grill from Alfresco. The Sear Zone model, ALXE-30SZ, is held at the same price as the plain ALXE-30, so the line carries the stronger grill for the same money.",
@@ -138,7 +138,7 @@ const core: KitchenProduct[] = [
     group: "Appliances",
     kind: "appliance",
     unit: "each",
-    image: IMG.indigo,
+    image: '/media/kitchen/newair-ab850.jpg',
     meta: "Glass front · Outdoor rated · Freestanding in its covered bay",
     description:
       "A compact outdoor beverage center with a glass front, freestanding in its covered bay under the counter. 17 inches wide, 25.5 high, 18.75 deep.",
@@ -154,7 +154,7 @@ const core: KitchenProduct[] = [
     group: "Appliances",
     kind: "appliance",
     unit: "each",
-    image: IMG.detail,
+    image: '/media/kitchen/kraus-kore-30.jpg',
     meta: "30 in · Workstation ledge · 16 gauge T-304 stainless",
     description:
       "One large modern workstation sink with an integrated ledge. A bamboo cutting board and a roll up rack slide over the bowl, so washing boards and preparing food happens right over the sink. The kit includes the bottom grid, the cutting board, the roll up rack, the drain assembly and the strainer.",
@@ -176,7 +176,7 @@ const core: KitchenProduct[] = [
     group: "Appliances",
     kind: "appliance",
     unit: "each",
-    image: IMG.sarasota,
+    image: '/media/kitchen/zline-copper-hood-30.jpg',
     meta: "30 in · 400 CFM four speed motor · Outdoor approved",
     description:
       "A 30 inch hand hammered copper vent hood with a four speed motor at 400 CFM, baffle filters and two LED lights. 46.5 inches tall in total with its chimney, which is cut to size on site.",
@@ -199,7 +199,7 @@ const core: KitchenProduct[] = [
     group: "Stainless fronts",
     kind: "front",
     unit: "each",
-    image: IMG.indigo,
+    image: '/media/kitchen/vevor-double-door.jpg',
     meta: "30 by 21 in · Cutout 27 by 18 in · Brushed stainless",
     description:
       "A vented double door in brushed stainless, 30 by 21 inches. In the sample build one sits below the grill and one below the sink.",
@@ -215,7 +215,7 @@ const core: KitchenProduct[] = [
     group: "Stainless fronts",
     kind: "front",
     unit: "each",
-    image: IMG.indigo,
+    image: '/media/kitchen/vevor-double-drawer.jpg',
     meta: "29.5 by 10 in · Cutout 27.1 by 7.5 in · Brushed stainless",
     description:
       "A wide horizontal double drawer in brushed stainless, 29.5 by 10 inches, seated beside the sink in the sample build.",
@@ -232,7 +232,7 @@ const core: KitchenProduct[] = [
     group: "Stainless fronts",
     kind: "front",
     unit: "each",
-    image: IMG.indigo,
+    image: '/media/kitchen/vevor-door-drawer-combo.jpg',
     meta: "32.5 in · Two stacked drawers, one door, paper towel rack",
     description:
       "A door and drawer combo in brushed stainless, 32.5 inches: two stacked drawers, one door and a paper towel rack, on a 30.7 by 20 inch cutout.",
