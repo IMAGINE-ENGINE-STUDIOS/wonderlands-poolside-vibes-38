@@ -1222,12 +1222,12 @@ const QuoteDocument = (props: QuoteDocumentProps) => {
                       itemImage = poolHeaterImg;
                     } else if (item.name.includes('Cover')) {
                       const coverImages = {
-                        'Eclipse Automatic Cover': '/media/1fd97401-223a-4a79-bf65-e7734138513e.webp',
-                        'CS3000 Safety Cover': '/media/5d870105-61a5-4d79-a200-33c70c5ac38f.webp',
-                        'Infinity 4000 Smart Cover': '/media/695627f9-9391-4b1c-babd-a352309fd232.webp',
-                        'Atom Loop-Loc Cover': '/media/91acd1a8-9997-4d59-8c6d-a8635810989b.webp'
+                        'Eclipse Automatic Cover': '/media/covers/eclipse.jpg',
+                        'CS3000 Safety Cover': '/media/covers/cs3000.jpg',
+                        'Infinity 4000 Smart Cover': '/media/covers/infinity-4000.jpg',
+                        'Atom Loop-Loc Cover': '/media/covers/atom.jpg'
                       };
-                      itemImage = coverImages[item.name] || '/media/1fd97401-223a-4a79-bf65-e7734138513e.webp';
+                      itemImage = coverImages[item.name] || '/media/covers/eclipse.jpg';
                     } else if (item.name.includes('Spa')) {
                       itemImage = '/media/46c5f140-bd7e-4a4d-9a19-1f15b078b899.webp';
                     } else if (item.name.includes('Tanning Ledge')) {

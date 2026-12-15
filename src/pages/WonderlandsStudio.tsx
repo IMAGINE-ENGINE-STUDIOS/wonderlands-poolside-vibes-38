@@ -253,25 +253,25 @@ const coverOptions = [{
   name: 'Eclipse',
   color: '#2F4F4F',
   price: 27000, // Updated price
-  image: "/media/1fd97401-223a-4a79-bf65-e7734138513e.webp",
+  image: "/media/covers/eclipse.jpg",
   category: 'cover'
 }, {
   name: 'CS3000',
   color: '#2F4F4F',
   price: 30000, // Updated price
-  image: "/media/5d870105-61a5-4d79-a200-33c70c5ac38f.webp",
+  image: "/media/covers/cs3000.jpg",
   category: 'cover'
 }, {
   name: 'Infinity 4000',
   color: '#2F4F4F',
   price: 32000,
-  image: "/media/695627f9-9391-4b1c-babd-a352309fd232.webp",
+  image: "/media/covers/infinity-4000.jpg",
   category: 'cover'
 }, {
   name: 'Atom',
   color: '#2F4F4F',
   price: 25000, // Updated price
-  image: "/media/91acd1a8-9997-4d59-8c6d-a8635810989b.webp",
+  image: "/media/covers/atom.jpg",
   category: 'cover'
 }];
 

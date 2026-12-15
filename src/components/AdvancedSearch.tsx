@@ -361,10 +361,10 @@ const AdvancedSearch = ({ variant = 'default', externalQuery, onOpenChange }: Ad
 
     // Pool Covers
     const coverData = [
-      { id: 'eclipse', name: 'Eclipse Automatic Cover', category: 'Cover', price: 27000, image: '/media/1fd97401-223a-4a79-bf65-e7734138513e.webp', keywords: ['cover', 'covers', 'automatic', 'pool cover', 'automatic cover', 'eclipse'] },
-      { id: 'cs3000', name: 'CS3000 Automatic Cover', category: 'Cover', price: 30000, image: '/media/5d870105-61a5-4d79-a200-33c70c5ac38f.webp', keywords: ['cover', 'covers', 'automatic', 'pool cover', 'automatic cover', 'cs3000'] },
-      { id: 'infinity-4000', name: 'Infinity 4000 Cover', category: 'Cover', price: 32000, image: '/media/695627f9-9391-4b1c-babd-a352309fd232.webp', keywords: ['cover', 'covers', 'automatic', 'pool cover', 'automatic cover', 'infinity'] },
-      { id: 'atom', name: 'Atom Automatic Cover', category: 'Cover', price: 25000, image: '/media/91acd1a8-9997-4d59-8c6d-a8635810989b.webp', keywords: ['cover', 'covers', 'automatic', 'pool cover', 'automatic cover', 'atom'] },
+      { id: 'eclipse', name: 'Eclipse Automatic Cover', category: 'Cover', price: 27000, image: '/media/covers/eclipse.jpg', keywords: ['cover', 'covers', 'automatic', 'pool cover', 'automatic cover', 'eclipse'] },
+      { id: 'cs3000', name: 'CS3000 Automatic Cover', category: 'Cover', price: 30000, image: '/media/covers/cs3000.jpg', keywords: ['cover', 'covers', 'automatic', 'pool cover', 'automatic cover', 'cs3000'] },
+      { id: 'infinity-4000', name: 'Infinity 4000 Cover', category: 'Cover', price: 32000, image: '/media/covers/infinity-4000.jpg', keywords: ['cover', 'covers', 'automatic', 'pool cover', 'automatic cover', 'infinity'] },
+      { id: 'atom', name: 'Atom Automatic Cover', category: 'Cover', price: 25000, image: '/media/covers/atom.jpg', keywords: ['cover', 'covers', 'automatic', 'pool cover', 'automatic cover', 'atom'] },
       { id: 'safety-cover', name: 'Safety Pool Cover', category: 'Cover', price: 1800, image: '/media/c20921ab-8964-417b-9ca5-069eea4976b7.webp', keywords: ['cover', 'covers', 'safety', 'pool cover', 'safety cover'] },
       { id: 'solar-cover', name: 'Solar Pool Cover', category: 'Cover', price: 800, image: '/media/c5cd2f96-d31a-446b-943b-6dd1620f6521.webp', keywords: ['cover', 'covers', 'solar', 'pool cover', 'solar cover'] }
     ];

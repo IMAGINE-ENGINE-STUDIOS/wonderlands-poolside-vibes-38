@@ -303,10 +303,10 @@ export const poolProductLookup: Record<string, PoolProductInfo> = {
   // ============================================
   // POOL COVERS
   // ============================================
-  "eclipse automatic cover": { name: "Eclipse Automatic Cover", dimensions: "Custom", depth: "N/A", price: 27000, image: "/media/1fd97401-223a-4a79-bf65-e7734138513e.webp", category: "Cover" },
-  "cs3000 automatic cover": { name: "CS3000 Automatic Cover", dimensions: "Custom", depth: "N/A", price: 30000, image: "/media/5d870105-61a5-4d79-a200-33c70c5ac38f.webp", category: "Cover" },
-  "infinity 4000 cover": { name: "Infinity 4000 Cover", dimensions: "Custom", depth: "N/A", price: 32000, image: "/media/695627f9-9391-4b1c-babd-a352309fd232.webp", category: "Cover" },
-  "atom automatic cover": { name: "Atom Automatic Cover", dimensions: "Custom", depth: "N/A", price: 25000, image: "/media/91acd1a8-9997-4d59-8c6d-a8635810989b.webp", category: "Cover" },
+  "eclipse automatic cover": { name: "Eclipse Automatic Cover", dimensions: "Custom", depth: "N/A", price: 27000, image: "/media/covers/eclipse.jpg", category: "Cover" },
+  "cs3000 automatic cover": { name: "CS3000 Automatic Cover", dimensions: "Custom", depth: "N/A", price: 30000, image: "/media/covers/cs3000.jpg", category: "Cover" },
+  "infinity 4000 cover": { name: "Infinity 4000 Cover", dimensions: "Custom", depth: "N/A", price: 32000, image: "/media/covers/infinity-4000.jpg", category: "Cover" },
+  "atom automatic cover": { name: "Atom Automatic Cover", dimensions: "Custom", depth: "N/A", price: 25000, image: "/media/covers/atom.jpg", category: "Cover" },
 };
 
 // Helper function to find product info by name

@@ -92,8 +92,8 @@ export const studioLanai: StudioCategoryItem[] = [
 
 /** Automatic Covers — fixed prices (matches AutomaticCoversSection) */
 export const studioCovers: StudioCategoryItem[] = [
-  { name: 'Eclipse', price: 27000, image: '/media/1fd97401-223a-4a79-bf65-e7734138513e.webp', description: 'High-grade PVC safety cover, 10-year warranty' },
-  { name: 'CS3000', price: 30000, image: '/media/5d870105-61a5-4d79-a200-33c70c5ac38f.webp', description: 'Multi-layer vinyl hybrid cover, 15-year warranty' },
-  { name: 'Infinity 4000', price: 32000, image: '/media/695627f9-9391-4b1c-babd-a352309fd232.webp', description: 'Premium composite cover, 20-year warranty' },
-  { name: 'Atom', price: 25000, image: '/media/91acd1a8-9997-4d59-8c6d-a8635810989b.webp', description: 'Insulated thermal cover, 12-year warranty' },
+  { name: 'Eclipse', price: 27000, image: '/media/covers/eclipse.jpg', description: 'High-grade PVC safety cover, 10-year warranty' },
+  { name: 'CS3000', price: 30000, image: '/media/covers/cs3000.jpg', description: 'Multi-layer vinyl hybrid cover, 15-year warranty' },
+  { name: 'Infinity 4000', price: 32000, image: '/media/covers/infinity-4000.jpg', description: 'Premium composite cover, 20-year warranty' },
+  { name: 'Atom', price: 25000, image: '/media/covers/atom.jpg', description: 'Insulated thermal cover, 12-year warranty' },
 ];

@@ -321,7 +321,7 @@ const QuoteDetailPage = () => {
                           return (
                             <div className="mb-3">
                               <OptimizedImage 
-                                src="/media/1fd97401-223a-4a79-bf65-e7734138513e.webp" 
+                                src="/media/covers/eclipse.jpg" 
                                 alt={option.name} 
                                 className="w-full h-20 rounded-md border border-orange-200 object-cover"
                                 sizeConfig="quoteImage"
