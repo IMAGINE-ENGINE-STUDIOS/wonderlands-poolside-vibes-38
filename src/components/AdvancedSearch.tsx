@@ -35,6 +35,7 @@ import pacificRidgeImage from '@/assets/pools/wonderlands/pacific-ridge-new.webp
 import wonderPalaceImage from '@/assets/pools/wonderlands/wonderpalace.webp';
 import cancunDeluxeImage from '@/assets/pools/latham/cancun-deluxe.webp';
 import enchantment917SearchImage from '@/assets/pools/latham/enchantment-917.webp';
+import synergySearchImage from '@/assets/pools/latham/synergy.webp';
 
 // Import banner images for sections
 import saunaBanner from "@/assets/banners/sauna-banner.webp";
@@ -253,7 +254,7 @@ const AdvancedSearch = ({ variant = 'default', externalQuery, onOpenChange }: Ad
       { id: 'laguna', name: 'Laguna', category: 'Pool', price: 64543, image: '/media/ee464b25-683d-4367-a208-2159c2bd13f3.webp', keywords: ['pool', 'deluxe', 'laguna', '14x30'] },
       { id: 'laguna-deluxe', name: 'Laguna Deluxe', category: 'Pool', price: 74419, image: '/media/laguna-deluxe-pool.webp', keywords: ['pool', 'deluxe', 'laguna', '14x35'] },
       { id: 'coronado', name: 'Coronado', category: 'Pool', price: 78750, image: '/media/c7c3ab88-34ab-47d4-bf6c-38893a5b13f2.webp', keywords: ['pool', 'premium', 'coronado', '16x32'] },
-      { id: 'synergy', name: 'Synergy', category: 'Pool', price: 80763, image: '/wonderlands-branding/1c6556f8-0571-434d-a877-e5152aee1726.webp', keywords: ['pool', 'premium', 'synergy', '16x36'] },
+      { id: 'synergy', name: 'Synergy', category: 'Pool', price: 80763, image: synergySearchImage, keywords: ['pool', 'premium', 'synergy', '16x36'] },
     ];
 
     // GLIMMERGLASS POOLS - Use imported data from gilmerPools (has correct image imports)

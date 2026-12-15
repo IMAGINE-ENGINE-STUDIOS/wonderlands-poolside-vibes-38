@@ -262,9 +262,7 @@ export const gilmerPools = [
     price: 66500,
     image: "/media/gilmer-extreme-27.webp",
     media: [
-      { type: 'image' as const, url: "/media/gilmer-extreme-27.webp", alt: "Extreme 27 main view" },
-      { type: 'image' as const, url: "/media/gilmer-extreme-38.webp", alt: "Extreme 27 side view" },
-      { type: 'image' as const, url: "/media/c7c3ab88-34ab-47d4-bf6c-38893a5b13f2.webp", alt: "Extreme 27 installed" }
+      { type: 'image' as const, url: "/media/gilmer-extreme-27.webp", alt: "Extreme 27 main view" }
     ],
     warranty: "Life Warranty",
     brand: "Glimmerglass",

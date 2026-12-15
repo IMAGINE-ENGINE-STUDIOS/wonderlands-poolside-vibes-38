@@ -1056,7 +1056,7 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                           }}
                         >
                           <OptimizedImage
-                            src={paver.display?.faceImage ?? paver.image}
+                            src={paver.display?.cardImage ?? paver.display?.faceImage ?? paver.image}
                             alt={paver.name}
                             className="w-full h-full object-cover"
                             sizeConfig="thumbnail"

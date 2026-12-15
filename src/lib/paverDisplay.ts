@@ -42,6 +42,15 @@ export interface PaverDisplayInfo {
   faceImage: string | null;
   /** The catalog swatch image for this color, when one was printed. */
   swatchImage: string | null;
+  /**
+   * The image for CARD-SIZE renders (Studio cards, quote sections): the
+   * store record's own field photo of this exact product, full resolution.
+   * Never the per-unit face: a single unit cut can be a narrow portrait
+   * (e.g. Catalina Grana Amaretto's first face is 192×384), which renders
+   * as a thin vertical sliver in a wide card. Unit faces belong only in
+   * small fixed tiles that preserve their proportions.
+   */
+  cardImage: string | null;
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
@@ -132,6 +141,7 @@ export function getPaverDisplayInfo(paver: PaverType): PaverDisplayInfo {
     faceImages,
     faceImage: faceImages[0] ?? null,
     swatchImage: appAssetUrl(swatch?.image) ?? null,
+    cardImage: paver.image ?? appAssetUrl(swatch?.image) ?? faceImages[0] ?? null,
   };
   cache.set(paver.id, info);
   return info;

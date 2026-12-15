@@ -206,7 +206,7 @@ const PaversSection = () => {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={getPaverDisplayInfo(paver).faceImage ?? paver.image}
+                  src={getPaverDisplayInfo(paver).cardImage ?? getPaverDisplayInfo(paver).faceImage ?? paver.image}
                   alt={paver.name}
                   className="w-full h-full object-cover"
                 />
@@ -357,7 +357,7 @@ const PaversSection = () => {
                     <img
                       loading="lazy"
                       decoding="async"
-                      src={getPaverDisplayInfo(paver).faceImage ?? paver.image}
+                      src={getPaverDisplayInfo(paver).cardImage ?? getPaverDisplayInfo(paver).faceImage ?? paver.image}
                       alt={paver.name}
                       className="h-full w-full object-cover"
                     />

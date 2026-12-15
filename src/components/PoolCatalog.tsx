@@ -40,6 +40,7 @@ import capeCod12Image from "@/assets/pools/latham/cape-cod.webp";
 // Pool model images - synchronized with Wonderlands Studio (with cache-busting)
 const astoriaImage = "/media/c7c3ab88-34ab-47d4-bf6c-38893a5b13f2.webp?v=1";
 import enchantment917Image from "@/assets/pools/latham/enchantment-917.webp";
+import synergyImage from "@/assets/pools/latham/synergy.webp";
 const enchantment921Image = "/media/63844c0c-04e6-4628-ad09-1b98c9283cf0.webp?v=1";
 const enchantment924Image = "/media/749a82f6-561b-4f6b-982b-d343dfac9565.webp?v=1";
 const tuscan1120Image = "/media/579d34e1-ef64-4134-bf8b-dff4980bb17a.webp";
@@ -865,7 +866,7 @@ const pools: Pool[] = [
   model: "Synergy",
   price: 80763,
   category: 'premium',
-  image: "/wonderlands-branding/1c6556f8-0571-434d-a877-e5152aee1726.webp",
+  image: synergyImage,
   dimensions: "16′ × 36′",
   depth: "3′ 6″ – 6′",
   installationTimeWeeks: 16,

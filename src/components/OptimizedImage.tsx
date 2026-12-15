@@ -1,12 +1,6 @@
 import * as React from 'react';
 const { useState, useEffect } = React;
 import { getImageConfig, generateSrcSet } from '@/utils/imageOptimization';
-import olympia12Webp from '@/assets/pools/latham/olympia-12-optimized.webp';
-import olympia14Webp from '@/assets/pools/latham/olympia-14-optimized.webp';
-import enchantment921Webp from '@/assets/pools/latham/enchantment-921-optimized.webp';
-import enchantment924Webp from '@/assets/pools/latham/enchantment-924-optimized.webp';
-import enchantment917Webp from '@/assets/pools/latham/enchantment-917-optimized.webp';
-import heroPoolWebp from '@/assets/hero/hero-pool-optimized.webp';
 
 interface OptimizedImageProps {
   src: string;
@@ -80,29 +74,12 @@ export const OptimizedImage = ({
     return src;
   };
 
-  // Generate WebP path from PNG path for certain large images
-  const getAutoWebPSrc = (originalSrc: string) => {
-    if (originalSrc.includes('/media/')) {
-      const filename = originalSrc.split('/').pop()?.replace('.png', '');
-      // Map specific high-impact images to optimized WebP versions
-        const webpMappings: Record<string, string> = {
-          '0aa90de6-b1eb-43a4-91ec-10c05388c900': olympia12Webp,
-          'd707c6e1-8471-404f-9312-bd6773152617': olympia14Webp,
-          '63844c0c-04e6-4628-ad09-1b98c9283cf0': enchantment921Webp,
-          '749a82f6-561b-4f6b-982b-d343dfac9565': enchantment924Webp,
-          'd7541cc8-f254-4f85-b6ee-f636a8726dcc': enchantment917Webp,
-          '7a94e712-7683-4a26-8a1c-c6974e320b5a': heroPoolWebp,
-          'ff4b7b6f-f7a9-4e18-969d-3c3f2a35e471': heroPoolWebp // Use optimized WebP for new hero image
-        };
-      
-      if (filename && webpMappings[filename]) {
-        return webpMappings[filename];
-      }
-    }
-    return webpSrc;
-  };
-
-  const finalWebPSrc = webpSrc || getAutoWebPSrc(src);
+  // No automatic source substitution: the src a product carries IS its own
+  // photo, at its original resolution. (The previous auto-map swapped five
+  // pool mains and the hero for 800px "optimized" files that depicted
+  // DIFFERENT pools — the quote then printed a low-res photo of the wrong
+  // product. Removed 2026-12-15, Slice C.)
+  const finalWebPSrc = webpSrc;
 
   if (supportsWebP === null) {
     // Loading state - show a placeholder with proper dimensions

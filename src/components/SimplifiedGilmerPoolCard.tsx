@@ -491,7 +491,7 @@ const SimplifiedGilmerPoolCard = ({ pool }: SimplifiedGilmerPoolCardProps) => {
                       >
                         <div className="w-full h-16 rounded-none mb-2 overflow-hidden flex-shrink-0">
                           <OptimizedImage
-                            src={paver.display?.faceImage ?? paver.image}
+                            src={paver.display?.cardImage ?? paver.display?.faceImage ?? paver.image}
                             alt={paver.name}
                             className="w-full h-full object-cover"
                             loading="lazy"
