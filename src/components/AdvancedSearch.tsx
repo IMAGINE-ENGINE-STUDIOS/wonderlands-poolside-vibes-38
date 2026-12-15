@@ -243,8 +243,8 @@ const AdvancedSearch = ({ variant = 'default', externalQuery, onOpenChange }: Ad
       { id: 'olympia-16', name: 'Olympia 16', category: 'Pool', price: 93363, image: '/media/olympia-pool.webp', keywords: ['pool', 'premium', 'olympia', '16x40'] },
       
       // Axiom Series
-      { id: 'axiom-12-deluxe', name: 'Axiom 12 Deluxe', category: 'Pool', price: 69213, image: '/media/d5b2276b-16a9-47bc-99e3-92567972fe5a.webp', keywords: ['pool', 'standard', 'axiom', 'deluxe', '12x28'] },
-      { id: 'axiom-14', name: 'Axiom 14', category: 'Pool', price: 80500, image: '/media/d5b2276b-16a9-47bc-99e3-92567972fe5a.webp', keywords: ['pool', 'deluxe', 'axiom', '14x32'] },
+      { id: 'axiom-12-deluxe', name: 'Axiom 12 Deluxe', category: 'Pool', price: 69213, image: '/media/axiom-12-deluxe.webp', keywords: ['pool', 'standard', 'axiom', 'deluxe', '12x28'] },
+      { id: 'axiom-14', name: 'Axiom 14', category: 'Pool', price: 80500, image: '/media/axiom-14.webp', keywords: ['pool', 'deluxe', 'axiom', '14x32'] },
       { id: 'axiom-14-deluxe', name: 'Axiom 14 Deluxe', category: 'Pool', price: 87413, image: productImages.axiom14DeluxeMain, keywords: ['pool', 'deluxe', 'axiom', 'spa', '14x30'] },
       { id: 'axiom-16', name: 'Axiom 16', category: 'Pool', price: 94500, image: productImages.axiom16Main, keywords: ['pool', 'premium', 'axiom', '16x35'] },
       

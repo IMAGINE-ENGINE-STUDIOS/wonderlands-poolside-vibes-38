@@ -29,6 +29,8 @@ import wonderPalaceImage from "@/assets/pools/wonderlands/wonderpalace.webp";
 
 // Import Axiom 14 Deluxe images
 import axiom14DeluxeMain from "@/assets/pools/latham/axiom-14-deluxe-main.webp";
+import axiom12DeluxeMain from "@/assets/pools/latham/axiom-12-deluxe-main.webp";
+import axiom14Main from "@/assets/pools/latham/axiom-14-main.webp";
 import axiom14DeluxeSpecs from "@/assets/pools/latham/axiom-14-deluxe-specs.webp";
 import axiom14DeluxeGallery1 from "@/assets/pools/latham/axiom-14-deluxe-gallery-1.webp";
 import axiom16Main from "@/assets/pools/latham/axiom-16-main.webp";
@@ -723,7 +725,7 @@ const pools: Pool[] = [
   model: "Axiom 12 Deluxe",
   price: 69213,
   category: 'standard',
-  image: "/media/d5b2276b-16a9-47bc-99e3-92567972fe5a.webp",
+  image: axiom12DeluxeMain,
   dimensions: "12′ × 28′",
   depth: "3′ 6″ – 6′",
   installationTimeWeeks: 16,
@@ -737,7 +739,7 @@ const pools: Pool[] = [
   model: "Axiom 14",
   price: 80500,
   category: 'deluxe',
-  image: "/media/d5b2276b-16a9-47bc-99e3-92567972fe5a.webp",
+  image: axiom14Main,
   dimensions: "14′ × 32′",
   depth: "3′ 6″ – 6′",
   installationTimeWeeks: 16,
@@ -905,7 +907,7 @@ const spas: Spa[] = [{
   model: "Regal",
   price: 16363,
   category: 'deluxe',
-  image: "/media/31da0c59-77d4-4fa1-838b-cb525acd404b.webp",
+  image: "/media/latham-spas/regal.webp",
   dimensions: "7′ × 7′",
   depth: "3′ 2″",
   features: ["Therapeutic Jets", "Easy Controls", "Energy Efficient"],
@@ -927,7 +929,7 @@ const spas: Spa[] = [{
   model: "Royal",
   price: 16363,
   category: 'standard',
-  image: "/media/62676335-6a09-4389-9a8a-cba74d583c53.webp",
+  image: "/media/latham-spas/royal.webp",
   dimensions: "6′ × 8′",
   depth: "3′",
   features: ["Modern Design", "Durable Construction", "Low Maintenance"],
@@ -949,7 +951,7 @@ const spas: Spa[] = [{
   model: "Shasta",
   price: 13213,
   category: 'standard',
-  image: "/media/1a143a47-5e78-46a8-8172-426b7644bea8.webp",
+  image: "/media/latham-spas/shasta.webp",
   dimensions: "7′ diameter",
   depth: "3′",
   features: ["Circular Design", "Compact Footprint", "Easy Entry"],

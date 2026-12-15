@@ -19,6 +19,8 @@ import wonderPalaceImage from '@/assets/pools/wonderlands/wonderpalace.webp';
 
 // Import Latham/Axiom pool images
 import axiom14DeluxeMain from '@/assets/pools/latham/axiom-14-deluxe-main.webp';
+import axiom12DeluxeMain from '@/assets/pools/latham/axiom-12-deluxe-main.webp';
+import axiom14Main from '@/assets/pools/latham/axiom-14-main.webp';
 import axiom16Main from '@/assets/pools/latham/axiom-16-main.webp';
 import enchantment917LookupImage from '@/assets/pools/latham/enchantment-917.webp';
 import synergyLookupImage from '@/assets/pools/latham/synergy.webp';
@@ -194,8 +196,8 @@ export const poolProductLookup: Record<string, PoolProductInfo> = {
   // ============================================
   // LATHAM FIBERGLASS POOLS - Axiom Series
   // ============================================
-  "axiom 12 deluxe": { name: "Axiom 12 Deluxe", dimensions: "12' × 28'", depth: "3'6\" - 6'", price: 69213, image: "/media/d5b2276b-16a9-47bc-99e3-92567972fe5a.webp", category: "Pool", brand: "Latham" },
-  "axiom 14": { name: "Axiom 14", dimensions: "14' × 32'", depth: "3'6\" - 6'", price: 80500, image: "/media/d5b2276b-16a9-47bc-99e3-92567972fe5a.webp", category: "Pool", brand: "Latham" },
+  "axiom 12 deluxe": { name: "Axiom 12 Deluxe", dimensions: "12' × 28'", depth: "3'6\" - 6'", price: 69213, image: axiom12DeluxeMain, category: "Pool", brand: "Latham" },
+  "axiom 14": { name: "Axiom 14", dimensions: "14' × 32'", depth: "3'6\" - 6'", price: 80500, image: axiom14Main, category: "Pool", brand: "Latham" },
   "axiom 14 deluxe": { name: "Axiom 14 Deluxe", dimensions: "14' × 30'", depth: "4'6\" - 5'6\"; Spa 3'", price: 87413, image: axiom14DeluxeMain, category: "Pool", brand: "Latham" },
   "axiom 16": { name: "Axiom 16", dimensions: "16' × 35'", depth: "4'6\" - 6'6\"", price: 94500, image: axiom16Main, category: "Pool", brand: "Latham" },
 
