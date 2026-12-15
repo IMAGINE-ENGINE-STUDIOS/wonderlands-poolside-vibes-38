@@ -133,22 +133,22 @@ const spas: FeatureOption[] = [
 ];
 
 const poolHeaters: FeatureOption[] = [
-  { name: 'Pentair MasterTemp 125 (125K BTU)', price: 3450, image: "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp" },
-  { name: 'Pentair MasterTemp 250 (250K BTU)', price: 5520, image: "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp" },
-  { name: 'Pentair MasterTemp 400 (400K BTU)', price: 7245, image: "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp" },
-  { name: 'Pentair UltraTemp 90 Heat Pump', price: 7762, image: "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp" },
-  { name: 'Pentair UltraTemp 110 Heat Pump', price: 9488, image: "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp" },
-  { name: 'Pentair UltraTemp 140 Heat Pump', price: 11212, image: "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp" }
+  { name: 'Pentair MasterTemp 125 (125K BTU)', price: 3450, image: "/media/pentair/mastertemp-125.webp" },
+  { name: 'Pentair MasterTemp 250 (250K BTU)', price: 5520, image: "/media/pentair/mastertemp.webp" },
+  { name: 'Pentair MasterTemp 400 (400K BTU)', price: 7245, image: "/media/pentair/mastertemp.webp" },
+  { name: 'Pentair UltraTemp 90 Heat Pump', price: 7762, image: "/media/pentair/ultratemp.webp" },
+  { name: 'Pentair UltraTemp 110 Heat Pump', price: 9488, image: "/media/pentair/ultratemp.webp" },
+  { name: 'Pentair UltraTemp 140 Heat Pump', price: 11212, image: "/media/pentair/ultratemp.webp" }
 ];
 
 const spaHeaters: FeatureOption[] = [
-  { name: 'Pentair MasterTemp 125 (125K BTU)', price: 3450, image: "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp" },
-  { name: 'Pentair UltraTemp 90 Heat Pump', price: 7762, image: "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp" }
+  { name: 'Pentair MasterTemp 125 (125K BTU)', price: 3450, image: "/media/pentair/mastertemp-125.webp" },
+  { name: 'Pentair UltraTemp 90 Heat Pump', price: 7762, image: "/media/pentair/ultratemp.webp" }
 ];
 
 const ledgeHeaters: FeatureOption[] = [
-  { name: 'Pentair MasterTemp 125 (125K BTU)', price: 3450, image: azureBlueFinish },
-  { name: 'Pentair UltraTemp 90 Heat Pump', price: 7762, image: azureBlueFinish }
+  { name: 'Pentair MasterTemp 125 (125K BTU)', price: 3450, image: "/media/pentair/mastertemp-125.webp" },
+  { name: 'Pentair UltraTemp 90 Heat Pump', price: 7762, image: "/media/pentair/ultratemp.webp" }
 ];
 
 const finishOptions: FeatureOption[] = getProductsByCategory('finish').map(finish => ({

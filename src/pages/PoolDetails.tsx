@@ -75,32 +75,32 @@ interface PoolExtras {
 const poolHeaters = [{
   name: 'Pentair MasterTemp 125 (125K BTU)',
   price: 3450,
-  image: '/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp',
+  image: '/media/pentair/mastertemp-125.webp',
   description: 'Compact high-efficiency gas heater for pools up to 15,000 gallons'
 }, {
   name: 'Pentair MasterTemp 250 (250K BTU)',
   price: 5520,
-  image: '/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp',
+  image: '/media/pentair/mastertemp.webp',
   description: 'Mid-size high-performance gas heater for medium pools'
 }, {
   name: 'Pentair MasterTemp 400 (400K BTU)',
   price: 7245,
-  image: '/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp',
+  image: '/media/pentair/mastertemp.webp',
   description: 'High-capacity gas heater for large pools and quick heating'
 }, {
   name: 'Pentair UltraTemp 90 Heat Pump',
   price: 7762,
-  image: '/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp',
+  image: '/media/pentair/ultratemp.webp',
   description: 'Energy-efficient heat pump for pools up to 20,000 gallons'
 }, {
   name: 'Pentair UltraTemp 110 Heat Pump',
   price: 9488,
-  image: '/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp',
+  image: '/media/pentair/ultratemp.webp',
   description: 'High-efficiency heat pump for medium to large pools'
 }, {
   name: 'Pentair UltraTemp 140 Heat Pump',
   price: 11212,
-  image: '/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp',
+  image: '/media/pentair/ultratemp.webp',
   description: 'Premium heat pump for large pools with maximum efficiency'
 }];
 

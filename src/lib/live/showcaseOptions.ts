@@ -148,6 +148,8 @@ const POOL_HEATERS: Array<[string, number, string]> = [
   ["Pentair UltraTemp 140 Heat Pump", 11212, "Premium heat pump for large pools with maximum efficiency"],
 ];
 
+const heaterImage = (name: string) => name.includes("UltraTemp") ? "/media/pentair/ultratemp.webp" : name.includes("MasterTemp 125") ? "/media/pentair/mastertemp-125.webp" : name.includes("MasterTemp") ? "/media/pentair/mastertemp.webp" : HEATER_IMAGE;
+
 const heaterOptions = (list: Array<[string, number, string]>): ShowcaseOption[] =>
   list.map(([name, price, description]) => ({
     id: `heater-${slug(name)}`,
@@ -155,7 +157,7 @@ const heaterOptions = (list: Array<[string, number, string]>): ShowcaseOption[] 
     description,
     price,
     unit: "flat" as const,
-    image: HEATER_IMAGE,
+    image: heaterImage(name),
   }));
 
 /** Spa heaters, brand-split exactly as the two spa cards split them. */

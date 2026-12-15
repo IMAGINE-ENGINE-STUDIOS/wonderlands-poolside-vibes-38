@@ -13,7 +13,7 @@ import { quoteLineImage, CUSTOM_POOL_IMAGE } from "@/lib/design/sceneQuoteCatalo
 import { getPaverDisplayInfoByName, paverDisplaySummary } from "@/lib/paverDisplay";
 import type { SolarQuoteInputs, SolarQuoteLine } from "@/lib/solar/solarQuote";
 
-const poolHeaterImg = "/media/34a72b4b-56fe-42f6-b7cc-5ace54914636.webp";
+const poolHeaterImg = "/media/pentair/mastertemp.webp";
 import fenceQuoteImage from "@/assets/fencing/fence-quote-image.webp";
 import aluminumPanelImage from "@/assets/fencing/aluminum-panel-2.webp";
 import grassLightGreen from "@/assets/turf/grass-light-green.avif";
