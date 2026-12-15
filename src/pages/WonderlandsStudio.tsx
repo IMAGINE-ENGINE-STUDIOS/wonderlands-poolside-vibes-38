@@ -1141,6 +1141,17 @@ const WonderlandsStudio = () => {
     return band > 0 ? Math.round(selectedCopingType.basePrice * band) : 0;
   };
 
+  // Concrete Construction is priced by the shared feature config
+  // (src/config/productFeatures.ts) — one flat charge, the same figure the
+  // Quote Atelier, the FLIP editorial and the product cards read.
+  // Never a percentage of the base price.
+  const getConcreteConstructionPrice = (product: any): number => {
+    if (!product) return 0;
+    const feature = getProductFeatures((product.type || 'pool') as ProductType)
+      .find(f => f.id === 'concreteConstruction');
+    return feature ? calculateFeaturePrice(feature, true, selectedExtras) : 0;
+  };
+
   const calculateTotalPrice = () => {
     if (!selectedProduct) return 0;
 
@@ -1581,7 +1592,7 @@ const WonderlandsStudio = () => {
 
     // Add concrete construction if selected
     if (selectedExtras.concreteConstruction) {
-      const concreteMarkup = Math.round(getProductPrice(selectedProduct) * 0.2);
+      const concreteMarkup = getConcreteConstructionPrice(selectedProduct);
       extrasBreakdown.push({
         name: 'Concrete Construction',
         price: concreteMarkup,
@@ -1837,7 +1848,7 @@ const WonderlandsStudio = () => {
 
     // Add concrete construction if selected
     if (selectedExtras.concreteConstruction) {
-      const concreteMarkup = Math.round(getProductPrice(selectedProduct) * 0.2);
+      const concreteMarkup = getConcreteConstructionPrice(selectedProduct);
       extrasArray.push({
         name: 'Concrete Construction',
         key: 'concreteConstruction',
@@ -3772,13 +3783,13 @@ const WonderlandsStudio = () => {
                                   }
                                 />
                                 <span className="text-sm font-semibold">
-                                  Concrete Construction
+                                  Concrete Construction (+${getConcreteConstructionPrice(selectedProduct).toLocaleString()})
                                 </span>
                               </label>
                             </div>
                             {selectedExtras.concreteConstruction && (
                               <p className="text-xs text-zinc-500 dark:text-zinc-400 ml-2">
-                                Premium concrete construction for enhanced durability and longevity. (+20% of pool price)
+                                Premium concrete construction for enhanced durability and longevity.
                               </p>
                             )}
                           </div>
@@ -4103,6 +4114,9 @@ const WonderlandsStudio = () => {
                               <div className="flex items-center justify-between text-xs">
                                 <span>Concrete Construction</span>
                                 <div className="flex items-center gap-1">
+                                  <span className="text-muted-foreground">
+                                    +${getConcreteConstructionPrice(selectedProduct).toLocaleString()}
+                                  </span>
                                   <Button variant="ghost" size="sm" onClick={() => removeExtra('concrete')} className="h-6 w-6 p-0">
                                     <X className="h-3 w-3" />
                                   </Button>

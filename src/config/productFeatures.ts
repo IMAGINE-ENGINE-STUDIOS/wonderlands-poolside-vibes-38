@@ -333,7 +333,8 @@ export const PRODUCT_FEATURES: Record<ProductType, FeatureConfig[]> = {
       label: 'Concrete Construction',
       type: 'boolean',
       icon: 'Building',
-      basePrice: 15000
+      basePrice: 15000,
+      pricingModifier: base => base
     }
   ],
   'spa': [
@@ -413,7 +414,8 @@ export const PRODUCT_FEATURES: Record<ProductType, FeatureConfig[]> = {
       label: 'Concrete Construction',
       type: 'boolean',
       icon: 'Building',
-      basePrice: 15000
+      basePrice: 15000,
+      pricingModifier: base => base
     }
   ],
   // Saunas — options, pricing and imagery sourced from Almost Heaven Saunas
@@ -749,7 +751,8 @@ export const PRODUCT_FEATURES: Record<ProductType, FeatureConfig[]> = {
       label: 'Concrete Construction',
       type: 'boolean',
       icon: 'Building',
-      basePrice: 15000
+      basePrice: 15000,
+      pricingModifier: base => base
     }
   ],
   'cover': [
