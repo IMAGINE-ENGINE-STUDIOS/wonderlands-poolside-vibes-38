@@ -51,6 +51,27 @@ interface Invoice {
   sent_at: string | null;
 }
 
+// Invoices are created by two writers with different line-item shapes:
+// InvoiceGenerator stores { rate, amount }, this page stores
+// { unit_price, total }. Normalise every item to carry BOTH pairs on load,
+// so totals, the edit form and the save path agree — before this, saving an
+// edit on a generator-created invoice recalculated every line as 0 and
+// overwrote subtotal/tax/total with 0.
+const normalizeLineItem = (item: any): LineItem => {
+  const quantity = Number(item?.quantity) || 0;
+  const unit_price =
+    item?.unit_price != null
+      ? Number(item.unit_price)
+      : item?.rate != null
+        ? Number(item.rate)
+        : quantity > 0 && item?.amount != null
+          ? Number(item.amount) / quantity
+          : 0;
+  const total =
+    item?.total != null ? Number(item.total) : item?.amount != null ? Number(item.amount) : quantity * unit_price;
+  return { ...item, description: item?.description || "", quantity, unit_price, total };
+};
+
 // Helper function to calculate totals from line items
 const calculateTotals = (lineItems: LineItem[], discountAmount: number, taxRate: number) => {
   const subtotal = lineItems.reduce((sum, item) => {
@@ -96,7 +117,9 @@ const InvoiceDetailPage = () => {
       if (!data) throw new Error("Invoice not found");
       const invoiceData = {
         ...data,
-        line_items: Array.isArray(data.line_items) ? data.line_items : JSON.parse(data.line_items as string),
+        line_items: (Array.isArray(data.line_items) ? data.line_items : JSON.parse(data.line_items as string)).map(
+          normalizeLineItem
+        ),
         // Calculate due date as 15 days after invoice date if not set
         due_date:
           data.due_date ||
@@ -238,7 +261,13 @@ const InvoiceDetailPage = () => {
         editedInvoice.tax_rate || 0
       );
 
-      const { error } = await supabase
+      // .select() is load-bearing: when RLS excludes the row (the editor is
+      // not a main admin and not the invoice's creator — e.g. the passcode
+      // editor on a shared /invoice/:id link), PostgREST returns success
+      // with ZERO rows updated and no error. Without reading the rows back,
+      // the save showed "updated successfully" while nothing persisted and
+      // the edits were silently lost.
+      const { data: updatedRows, error } = await supabase
         .from("invoices")
         .update({
           invoice_number: editedInvoice.invoice_number,
@@ -248,7 +277,7 @@ const InvoiceDetailPage = () => {
           customer_email: editedInvoice.customer_email,
           customer_phone: editedInvoice.customer_phone,
           customer_address: editedInvoice.customer_address,
-          line_items: JSON.parse(JSON.stringify(editedInvoice.line_items)),
+          line_items: JSON.parse(JSON.stringify(editedInvoice.line_items.map(normalizeLineItem))),
           subtotal: subtotal,
           tax_rate: editedInvoice.tax_rate || 0,
           tax_amount: taxAmount,
@@ -259,8 +288,14 @@ const InvoiceDetailPage = () => {
           payment_status: editedInvoice.payment_status,
           sent_at: editedInvoice.sent_at,
         })
-        .eq("id", invoiceId);
+        .eq("id", invoiceId)
+        .select("id");
       if (error) throw error;
+      if (!updatedRows || updatedRows.length === 0) {
+        throw new Error(
+          "Your changes were NOT saved: this account does not have permission to edit this invoice. Sign in with the account that created it (or a main admin account) and try again."
+        );
+      }
       toast({
         title: "Success",
         description: "Invoice updated successfully",
