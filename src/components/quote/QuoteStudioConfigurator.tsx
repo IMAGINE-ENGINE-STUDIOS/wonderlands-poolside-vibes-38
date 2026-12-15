@@ -135,21 +135,42 @@ const QuoteStudioConfigurator: React.FC<Props> = ({
 
   const extras = React.useMemo<ConfiguredExtra[]>(
     () =>
-      Object.entries(selected).map(([groupTitle, sel]) => {
-        const group = groups.find((g) => g.title === groupTitle);
-        const lineTotal = sel.price * (sel.unit ? sel.qty : 1);
-        return {
-          name: `${groupTitle}: ${sel.label}`,
-          price: lineTotal,
-          key: groupTitle,
-          quantity: sel.unit ? sel.qty : undefined,
-          selectedOption: sel.label,
-          image: sel.image,
-          options: group?.items
-            .filter((i) => i.price > 0)
-            .map((i) => ({ name: `${groupTitle}: ${i.label}`, price: i.price })),
-        };
-      }),
+      Object.entries(selected)
+        /* Measurement-only unit lines (the paver "Installation Area" feature
+           is priced $0/sq ft by design — the money lives on the material
+           line, whose quantity IS this measurement) must not be emitted as
+           extras: as a $0 line whose name contains "sq ft" it is the line
+           the quote's Paver Deck card picks up, so the card read
+           "Total Cost: $0" next to a correctly priced paver. */
+        .filter(([, sel]) => !(sel.unit && sel.price === 0))
+        .map(([groupTitle, sel]) => {
+          const group = groups.find((g) => g.title === groupTitle);
+          const lineTotal = sel.price * (sel.unit ? sel.qty : 1);
+          return {
+            /* `price` is the LINE TOTAL (rate × measurement). It must not
+               also carry the measurement as `quantity`: the shared cart
+               math (ShoppingCartProvider.getCartTotal, FlipCart) multiplies
+               price × quantity whenever quantity is present, which billed
+               the square footage twice — 216 sq ft of pavers came out at
+               $4,752 × 216 = $1,026,432. The measurement therefore rides
+               in the line name instead, exactly as the Studio prints it. */
+            name: sel.unit
+              ? `${groupTitle}: ${sel.label} (${sel.qty} ${sel.unit === "sqft" ? "sq ft" : "units"} @ $${sel.price}/${sel.unit === "sqft" ? "sq ft" : "each"})`
+              : `${groupTitle}: ${sel.label}`,
+            price: lineTotal,
+            key: groupTitle,
+            selectedOption: sel.label,
+            image: sel.image,
+            options: group?.items
+              .filter((i) => i.price > 0)
+              .map((i) => ({
+                name: `${groupTitle}: ${i.label}`,
+                /* Swap options carry the same line total at the current
+                   measurement, never the bare $/sq ft rate. */
+                price: i.price * (i.unit ? sel.qty : 1),
+              })),
+          };
+        }),
     [selected, groups],
   );
 
