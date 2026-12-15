@@ -200,6 +200,19 @@ const InvoiceGenerator = ({ isOpen, onClose, quotationId, onCreated }: InvoiceGe
     return data;
   };
 
+  // A stalled request must never wedge the action buttons: without a bound,
+  // a save whose RPC/insert never settles leaves `loading`/`sending` true
+  // forever and Save Draft / Save & Send stay disabled for the whole session
+  // (the founder's "none of the buttons work, I cannot produce an invoice").
+  const SAVE_TIMEOUT_MS = 20000;
+  const withTimeout = <T,>(p: PromiseLike<T>, label: string): Promise<T> =>
+    Promise.race([
+      Promise.resolve(p),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error(`${label} timed out. Please check your connection and try again.`)), SAVE_TIMEOUT_MS)
+      ),
+    ]);
+
   const handleSave = async (sendEmail: boolean = false) => {
     try {
       if (sendEmail) {
@@ -209,7 +222,7 @@ const InvoiceGenerator = ({ isOpen, onClose, quotationId, onCreated }: InvoiceGe
       }
 
       const { subtotal, taxAmount, total, discountAmount } = calculateTotals();
-      const invoiceNumber = await generateInvoiceNumber();
+      const invoiceNumber = await withTimeout(generateInvoiceNumber(), "Invoice number request");
 
       const invoiceData = {
         invoice_number: invoiceNumber,
@@ -235,27 +248,36 @@ const InvoiceGenerator = ({ isOpen, onClose, quotationId, onCreated }: InvoiceGe
         created_by: user?.id,
       };
 
-      const { data: invoice, error } = await supabase
-        .from('invoices')
-        .insert([invoiceData])
-        .select()
-        .single();
+      const { data: invoice, error } = await withTimeout(
+        supabase
+          .from('invoices')
+          .insert([invoiceData])
+          .select()
+          .single(),
+        "Invoice save"
+      );
 
       if (error) throw error;
 
       if (sendEmail) {
-        await supabase.functions.invoke('send-invoice-email', {
-          body: {
-            invoiceId: invoice.id,
-            customerEmail: formData.customerEmail,
-            customerName: formData.customerName,
-          },
-        });
+        await withTimeout(
+          supabase.functions.invoke('send-invoice-email', {
+            body: {
+              invoiceId: invoice.id,
+              customerEmail: formData.customerEmail,
+              customerName: formData.customerName,
+            },
+          }),
+          "Invoice email"
+        );
 
-        await supabase
-          .from('invoices')
-          .update({ sent_at: new Date().toISOString() })
-          .eq('id', invoice.id);
+        await withTimeout(
+          supabase
+            .from('invoices')
+            .update({ sent_at: new Date().toISOString() })
+            .eq('id', invoice.id),
+          "Invoice sent stamp"
+        );
       }
 
       toast({
