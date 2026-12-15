@@ -426,8 +426,7 @@ const SurveyQuoteTool = ({
       setIsProcessing(false);
     }
   };
-  // "Print" now produces the same PDF as Download (exact colours, no browser print dialog).
-  const handlePrintQuote = () => { void handleDownloadPDF(); };
+  const handlePrintQuote = () => { window.print(); };
 
   /** One line-item list for invoice + email, built from the quote AS EDITED
    *  (passcode price/name overrides, custom items, hidden sections respected). */
