@@ -56,8 +56,21 @@ if (typeof window !== "undefined") {
     // prevented the session simply continues on the current build.
     if (typeof document !== "undefined" && document.body?.dataset?.quoteOpen === "true") return;
     try {
+      // Once per BUILD, not merely once per 20 seconds (founder, 2026-12-15:
+      // on a heavy shipping day the time-box alone looped her — deploy after
+      // deploy, plus the edge flapping between generations, re-armed the
+      // reload every time she had spent ~a minute re-configuring, so the
+      // Studio reloaded under her again and again and no product could be
+      // configured). The reload is now keyed to the entry build that is
+      // actually running: one automatic reload per build cures that build's
+      // deploy skew; a second failure on the SAME build never reloads again
+      // (the error stays prevented and the session continues), and a
+      // genuinely new build re-arms exactly one reload.
+      const entrySrc = document.querySelector('script[type="module"][src]')?.getAttribute("src") || "dev";
+      if (sessionStorage.getItem("wl_preload_reloaded_for") === entrySrc) return;
       const last = Number(sessionStorage.getItem("wl_preload_reloaded_at") || 0);
       if (Date.now() - last < 20000) return; // just reloaded — a loop, let it surface
+      sessionStorage.setItem("wl_preload_reloaded_for", entrySrc);
       sessionStorage.setItem("wl_preload_reloaded_at", String(Date.now()));
       window.location.reload();
     } catch { /* storage unavailable — the error is prevented; a manual refresh cures */ }
