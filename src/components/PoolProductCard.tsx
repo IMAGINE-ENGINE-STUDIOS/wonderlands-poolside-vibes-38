@@ -43,6 +43,7 @@ import { getPaverDisplayInfo } from "@/lib/paverDisplay";
 import { PaverDisplayLines } from "./PaverDisplayDetails";
 import { getPaverPricePerSqFt, calculatePaverCost, formatPaverCostDisplay, SCREEN_ENCLOSURE_PRICING } from "@/utils/paverPricing";
 import { useProjectType } from "@/contexts/ProjectTypeContext";
+import { getProductFeatures, calculateFeaturePrice, type ProductType } from "@/config/productFeatures";
 import { supabase } from "@/integrations/supabase/client";
 import aquamarineFinish from "@/assets/finishes/aquamarine-g3.webp";
 import oceanBlueFinish from "@/assets/finishes/ocean-blue-g3.webp";
@@ -503,12 +504,22 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
       return prev;
     });
   };
+  // Concrete Construction is priced by the shared feature config
+  // (src/config/productFeatures.ts) — one flat charge, the same figure the
+  // Wonderlands Studio, the Quote Atelier and the FLIP editorial read.
+  // Never a percentage of the pool price.
+  const getConcreteConstructionPrice = (): number => {
+    const feature = getProductFeatures(((pool as any)?.type || 'pool') as ProductType)
+      .find(f => f.id === 'concreteConstruction');
+    return feature ? calculateFeaturePrice(feature, true, extras) : 0;
+  };
+
   const calculateTotalPrice = () => {
     let total = getPoolPrice(pool);
 
-    // Add 20% markup for concrete construction
+    // Add concrete construction (flat charge from the shared config)
     if (extras.concreteConstruction) {
-      total = total * 1.2;
+      total += getConcreteConstructionPrice();
     }
 
     // Add finish price if not default
@@ -630,9 +641,9 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
       });
     }
 
-    // Add concrete construction markup to cart if selected
+    // Add concrete construction to cart if selected (flat charge from the shared config)
     if (extras.concreteConstruction) {
-      const concreteMarkup = Math.round(getPoolPrice(pool) * 0.2);
+      const concreteMarkup = getConcreteConstructionPrice();
       cartExtras.push({
         name: "Concrete Construction",
         price: concreteMarkup,
@@ -1365,7 +1376,7 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                       <div className="flex items-center space-x-1">
                         <Shield size={16} className="text-coral" />
                         <span className="text-sm">
-                          Make it on Concrete
+                          Make it on Concrete (+${getConcreteConstructionPrice().toLocaleString()})
                         </span>
                       </div>
                     </label>
@@ -1889,9 +1900,9 @@ const PoolProductCard = ({ pool, onViewDetails, onRequestQuote, isAdmin = false,
                       });
                     }
 
-                    // Add concrete construction if selected
+                    // Add concrete construction if selected (flat charge from the shared config)
                     if (extras.concreteConstruction) {
-                      const concreteMarkup = Math.round(getPoolPrice(pool) * 0.2);
+                      const concreteMarkup = getConcreteConstructionPrice();
                       extrasBreakdown.push({
                         name: "Concrete Construction",
                         price: concreteMarkup,
