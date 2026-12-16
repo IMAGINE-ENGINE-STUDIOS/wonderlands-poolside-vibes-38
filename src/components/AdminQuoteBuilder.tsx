@@ -385,20 +385,47 @@ const AdminQuoteBuilder = () => {
   /* ---------------- PDF — the studio's own html2pdf call, on this document ---------------- */
   const downloadPdf = async () => {
     const quoteElement = document.querySelector("[data-quote-content]") as HTMLElement | null;
-    if (!quoteElement || downloadingPdf) return;
+    if (!quoteElement) {
+      // Never fail silently: a click with no visible result reads as a
+      // dead button (defect #2 cure, 2026-12-15 — ported here from
+      // SurveyQuoteTool.handleDownloadPDF, where it was first applied).
+      toast({ title: "PDF failed", description: "The quote document is not on screen yet. Open the quote and try again.", variant: "destructive" });
+      return;
+    }
+    if (downloadingPdf) return;
     setDownloadingPdf(true);
     try {
       const html2pdf = (await import("html2pdf.js")).default;
       const rawName = (finalProductName || "Quote").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-");
+      // Bound the raster exactly as the quote tool's cured handler does:
+      // a flat scale of 2 over the whole quote document overflows the
+      // canvas limits of mobile Safari (8192px per side, ~16.7M px total
+      // area) on any tall quote, and generation dies there with nothing
+      // to show for the click. Shrink the scale just enough for the
+      // canvas to fit; ordinary quotes keep scale 2.
+      const docW = quoteElement.scrollWidth || quoteElement.offsetWidth || 0;
+      const docH = quoteElement.scrollHeight || quoteElement.offsetHeight || 0;
+      const scale = Math.max(0.5, Math.min(2,
+        8192 / Math.max(docH, 1),
+        Math.sqrt(16777216 / Math.max(docW * docH, 1))));
       const opt = {
         margin: 0,
         filename: `Wonderlands-Quote-${rawName}.pdf`,
         image: { type: "jpeg" as const, quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+        html2canvas: { scale, useCORS: true, backgroundColor: "#ffffff" },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" as const },
         pagebreak: { mode: ["css", "legacy"] },
       };
-      await html2pdf().set(opt).from(quoteElement).save();
+      // A stalled image load can leave html2canvas waiting forever, which
+      // latches this button's spinner for the rest of the session. Race
+      // it: on a genuine stall the button frees up with the failure
+      // toast below instead of dying in place.
+      await Promise.race([
+        html2pdf().set(opt).from(quoteElement).save(),
+        new Promise<never>((_, reject) => {
+          window.setTimeout(() => reject(new Error("PDF generation timed out")), 90000);
+        }),
+      ]);
       toast({ title: "PDF downloaded", description: "The quote was saved as a PDF file, exactly as shown." });
     } catch (error) {
       console.error("PDF download failed:", error);
