@@ -9,6 +9,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import designerShot from "@/assets/tools/designer-3d-ui.webp";
 import studioShot from "@/assets/tools/studio-ui.webp";
+import liveShot from "@/assets/tools/live-meeting-ui.webp";
+import crmShot from "@/assets/tools/crm-ui.webp";
+import documentsShot from "@/assets/tools/documents-ui.webp";
+import websiteBuilderShot from "@/assets/tools/website-builder-ui.webp";
+import landscapingBanner from "@/assets/banners/landscaping-banner.webp";
 import saunaBanner from "@/assets/banners/sauna-banner.webp";
 import socialiteWordmark from "@/assets/socialite/socialite-wordmark.webp.asset.json";
 
@@ -16,16 +21,18 @@ import socialiteWordmark from "@/assets/socialite/socialite-wordmark.webp.asset.
  * Memberships — /memberships
  * The two ways a company works with Wonderlands World, in public, with
  * prices: the procurement bidding membership on its own, and the full
- * platform license per person. Rebuilt 2026-12-20 in typical license page
- * style: plan cards side by side with big prices, the Christmas saving as
- * its own big moment, the full package illustrated with the site's own
- * imagery, and a build your own plan section with live totals. Copy follows
- * the founder's standing rules: plain warm sentences, short lines, one
- * obvious action per section, and no dash characters anywhere in the copy.
- * No product prices appear here; the license prices are the subject.
- * Imagery is only the site's own: the tool captures the live Tools gallery
- * publishes, the homepage sauna banner, and the Socialite wordmark. Tools
- * with no real image on the site are listed in words only.
+ * platform license per person. Page order, top to bottom: the Christmas
+ * offer first, the two plans side by side in matching cards, the full
+ * package with an image for every tool, the build your own plan section,
+ * and a closing action. The license card leads with the Christmas price,
+ * 449.50 dollars per license per month for the entire first year; the
+ * regular price, 899 dollars per license per month after the first year,
+ * is shown clearly beside it and is never the headline. Copy follows the
+ * founder's standing rules: plain warm sentences, short lines, one
+ * obvious action per section, and no dash characters anywhere in the
+ * copy. No product prices appear here; the license prices are the
+ * subject. Imagery is only the site's own: real screenshots of the tools
+ * themselves, the homepage category banners, and the Socialite wordmark.
  */
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
@@ -49,42 +56,30 @@ const money = (n: number) =>
     maximumFractionDigits: 2,
   });
 
-const IMAGE_CARDS: { name: string; line: string; src: string; alt: string; wordmark?: boolean }[] = [
+const PACKAGE_CARDS: { name: string; lines: string[]; src: string; alt: string; wordmark?: boolean }[] = [
   {
     name: "Design Studio",
-    line: "Design projects in 2D and 3D.",
+    lines: ["Design projects in 2D and 3D."],
     src: designerShot,
     alt: "The Design Studio, showing a pool designed in 3D",
   },
   {
     name: "Product configuration",
-    line: "Configure every product with your customer, piece by piece, exactly as it will be built.",
+    lines: ["Configure every product with your customer, piece by piece, exactly as it will be built."],
     src: studioShot,
     alt: "The Wonderlands Studio, where you configure products with your customer",
   },
   {
-    name: "Socialite",
-    line: "The marketing and content suite. It plans and publishes your content.",
-    src: socialiteWordmark.url,
-    alt: "Socialite",
-    wordmark: true,
-  },
-  {
-    name: "Dealer status",
-    line: "Buy our pools, spas, saunas, and outdoor kitchens at dealer prices. Wonderlands distributes them to you, ready to sell and install.",
-    src: saunaBanner,
-    alt: "A sauna, one of the products our dealers sell",
-  },
-];
-
-const LIST_FEATURES: { name: string; lines: string[] }[] = [
-  {
     name: "Live video tool",
     lines: ["Meet clients face to face and present designs on the call."],
+    src: liveShot,
+    alt: "Wonderlands Live, where you start and set up video meetings",
   },
   {
     name: "CRM",
     lines: ["Every client, payment, and job in one place."],
+    src: crmShot,
+    alt: "The CRM deals pipeline in the company workspace",
   },
   {
     name: "Quotes, invoices, and contracts",
@@ -93,14 +88,35 @@ const LIST_FEATURES: { name: string; lines: string[] }[] = [
       "Contracts come with digital signature. Your customer receives a link to sign.",
       "The signed document is stored, and your company keeps it.",
     ],
+    src: documentsShot,
+    alt: "Quotes and invoices in the company workspace",
   },
   {
     name: "Website builder",
     lines: ["Build unlimited websites and pages with any of our technologies."],
+    src: websiteBuilderShot,
+    alt: "The website builder, editing a company website",
+  },
+  {
+    name: "Socialite",
+    lines: ["The marketing and content suite. It plans and publishes your content."],
+    src: socialiteWordmark.url,
+    alt: "Socialite",
+    wordmark: true,
   },
   {
     name: "Procurement platform",
     lines: ["Post your own projects and bid on projects other companies publish."],
+    src: landscapingBanner,
+    alt: "A finished landscaping project with palms and green lawns",
+  },
+  {
+    name: "Dealer status",
+    lines: [
+      "Buy our pools, spas, saunas, and outdoor kitchens at dealer prices. Wonderlands distributes them to you, ready to sell and install.",
+    ],
+    src: saunaBanner,
+    alt: "A sauna, one of the products our dealers sell",
   },
 ];
 
@@ -221,8 +237,13 @@ const PlanBuilder = () => {
                 the first year.
               </p>
             )}
+            {licenses > 0 && (
+              <p className="text-muted-foreground">
+                After the first year, you pay 899 dollars for each license.
+              </p>
+            )}
             <p className="text-muted-foreground">
-              After the first year, you pay {money(totalAfterYear)} dollars a month.
+              Your total after the first year is {money(totalAfterYear)} dollars a month.
             </p>
           </div>
         )}
@@ -265,15 +286,45 @@ const Memberships = () => {
           </p>
         </section>
 
+        {/* Christmas offer */}
+        <section className="bg-primary text-primary-foreground">
+          <div className="mx-auto max-w-[1200px] px-6 py-16 md:px-12 md:py-20">
+            <p className="text-[10px] uppercase tracking-[0.42em] text-primary-foreground/70">
+              Christmas offer
+            </p>
+            <p className="mt-6">
+              <span className="font-serif text-7xl leading-none md:text-8xl">5,394</span>{" "}
+              <span className="text-2xl md:text-3xl">dollars saved</span>
+            </p>
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed">
+              You save 5,394 dollars on every license in the first year.
+            </p>
+            <p className="mt-2 max-w-3xl text-base leading-relaxed text-primary-foreground/85">
+              You pay half price for the entire first year: 449.50 dollars per license per month.
+              The full price is 899 dollars per license per month after the first year. This offer
+              is for registered companies.
+            </p>
+            <div className="mt-8">
+              <Button asChild size="lg" variant="secondary">
+                <a href="#plans">See the plans</a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
         {/* Plan cards */}
-        <section className="mx-auto max-w-[1200px] px-6 pb-16 md:px-12">
-          <div className="grid gap-8 lg:grid-cols-2">
+        <section id="plans" className="mx-auto max-w-[1200px] px-6 py-16 md:px-12 md:py-20">
+          <Eyebrow>Two plans</Eyebrow>
+          <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-4xl">
+            Pick the plan that fits your company
+          </h2>
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
             <Card className="flex flex-col">
               <CardContent className="flex flex-1 flex-col p-8 md:p-10">
                 <Eyebrow>For contractors and trades</Eyebrow>
-                <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight">
+                <h3 className="mt-4 font-serif text-3xl leading-tight tracking-tight">
                   Procurement Bidding Membership
-                </h2>
+                </h3>
                 <p className="mt-6">
                   <span className="font-serif text-6xl leading-none md:text-7xl">150</span>{" "}
                   <span className="text-xl text-muted-foreground">dollars a month</span>
@@ -301,14 +352,21 @@ const Memberships = () => {
             <Card className="flex flex-col">
               <CardContent className="flex flex-1 flex-col p-8 md:p-10">
                 <Eyebrow>For growing companies</Eyebrow>
-                <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight">
+                <h3 className="mt-4 font-serif text-3xl leading-tight tracking-tight">
                   The Full Platform License
-                </h2>
+                </h3>
                 <p className="mt-6">
-                  <span className="font-serif text-6xl leading-none md:text-7xl">899</span>{" "}
+                  <span className="font-serif text-6xl leading-none md:text-7xl">449.50</span>{" "}
                   <span className="text-xl text-muted-foreground">
                     dollars per license per month
                   </span>
+                </p>
+                <p className="mt-4 text-base leading-relaxed">
+                  Christmas offer price. You pay half price for the entire first year.
+                </p>
+                <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+                  Regular price: 899 dollars per license per month after the first year. You save
+                  5,394 dollars on each license in the first year.
                 </p>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                   One license covers one person on your team. Start with one license. Add more as
@@ -326,10 +384,6 @@ const Memberships = () => {
                     ]}
                   />
                 </div>
-                <p className="mt-6 text-base leading-relaxed">
-                  With the Christmas offer, you pay 449.50 dollars per license per month for the
-                  entire first year.
-                </p>
                 <div className="mt-auto pt-10">
                   <Button asChild size="lg" className="w-full sm:w-auto">
                     <Link to="/contractor-registration">Register your company</Link>
@@ -340,34 +394,8 @@ const Memberships = () => {
           </div>
         </section>
 
-        {/* Christmas offer band */}
-        <section className="bg-primary text-primary-foreground">
-          <div className="mx-auto max-w-[1200px] px-6 py-16 md:px-12 md:py-20">
-            <p className="text-[10px] uppercase tracking-[0.42em] text-primary-foreground/70">
-              Christmas offer
-            </p>
-            <p className="mt-6">
-              <span className="font-serif text-7xl leading-none md:text-8xl">5,394</span>{" "}
-              <span className="text-2xl md:text-3xl">dollars saved</span>
-            </p>
-            <p className="mt-4 max-w-3xl text-lg leading-relaxed">
-              You save 5,394 dollars on every license in the first year.
-            </p>
-            <p className="mt-2 max-w-3xl text-base leading-relaxed text-primary-foreground/85">
-              You pay half price for the entire first year: 449.50 dollars per license per month.
-              The full price is 899 dollars per license per month after the first year. This offer
-              is for registered companies.
-            </p>
-            <div className="mt-8">
-              <Button asChild size="lg" variant="secondary">
-                <a href="#build-your-plan">Build your own plan</a>
-              </Button>
-            </div>
-          </div>
-        </section>
-
         {/* The full package */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 md:px-12 md:py-20">
+        <section className="mx-auto max-w-[1200px] px-6 pb-16 md:px-12 md:pb-20">
           <Eyebrow>The full package</Eyebrow>
           <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-4xl">
             Everything in the full platform license
@@ -376,9 +404,9 @@ const Memberships = () => {
             Every license includes all of the tools below.
           </p>
 
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            {IMAGE_CARDS.map((card) => (
-              <Card key={card.name} className="overflow-hidden">
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {PACKAGE_CARDS.map((card) => (
+              <Card key={card.name} className="flex flex-col overflow-hidden">
                 {card.wordmark ? (
                   <div className="flex items-center bg-[#0f0f10] px-6 py-8">
                     <img
@@ -396,32 +424,16 @@ const Memberships = () => {
                     loading="lazy"
                   />
                 )}
-                <CardContent className="p-6 md:p-8">
+                <CardContent className="flex flex-1 flex-col p-6 md:p-8">
                   <h3 className="font-serif text-2xl leading-tight tracking-tight">{card.name}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-                    {card.line}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          <div className="mt-12">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
-              Also in every license
-            </p>
-            <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              {LIST_FEATURES.map((item) => (
-                <div key={item.name}>
-                  <p className="font-medium">{item.name}</p>
-                  {item.lines.map((line) => (
-                    <p key={line} className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {card.lines.map((line) => (
+                    <p key={line} className="mt-2 text-base leading-relaxed text-muted-foreground">
                       {line}
                     </p>
                   ))}
-                </div>
-              ))}
-            </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </section>
 
@@ -441,10 +453,18 @@ const Memberships = () => {
 
         {/* Closing */}
         <section className="mx-auto max-w-[1200px] px-6 pb-24 md:px-12">
-          <p className="max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          <h2 className="font-serif text-3xl leading-tight tracking-tight md:text-4xl">
+            Ready when you are
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
             Not sure which plan fits? Start with bidding. You can add the full platform license at
-            any time. We are happy to help you choose.
+            any time. We are happy to help you choose, and we wish your company well.
           </p>
+          <div className="mt-8">
+            <Button asChild size="lg">
+              <Link to="/contractor-registration">Register your company</Link>
+            </Button>
+          </div>
         </section>
       </main>
 
