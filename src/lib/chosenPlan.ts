@@ -6,15 +6,18 @@
  * forwards valid parameters to /auth, and AuthPage reads them here, shows
  * the visitor the plan they chose, and records it with the signup.
  *
- * The figures are the Memberships page's own (src/pages/Memberships.tsx):
- * 899 per license per month, 449.50 in the Christmas first year, a saving
- * of 5,394 per license over the first year, bidding at 150 a month. The
- * builder's range is 0 to 50 licenses. Keep the two in step.
+ * The figures live here and only here. The Memberships page, the signup
+ * panel and the Command Center display all import them from this file, so
+ * the surfaces can never drift apart. Founder ruling 2026-12-20: the top
+ * license is 499 dollars per seat for December only, then 899 dollars per
+ * seat per month from January, until anything is changed. The December
+ * saving against 899 is 400 dollars per seat, December only. Bidding is
+ * 150 dollars a month on its own. The builder's range is 0 to 50 seats.
  */
 
 export const PLAN_LICENSE_PRICE = 899;
-export const PLAN_CHRISTMAS_PRICE = 449.5;
-export const PLAN_SAVING_PER_LICENSE = 5394;
+export const PLAN_DECEMBER_PRICE = 499;
+export const PLAN_DECEMBER_SAVING_PER_SEAT = 400;
 export const PLAN_BIDDING_PRICE = 150;
 export const PLAN_MAX_LICENSES = 50;
 
@@ -23,7 +26,7 @@ export interface ChosenPlan {
   bidding: boolean;
 }
 
-/** Same money format as the Memberships page: whole numbers carry no decimals. */
+/** The money format every plan surface uses: whole numbers carry no decimals. */
 export const planMoney = (n: number) =>
   n.toLocaleString("en-US", {
     minimumFractionDigits: Number.isInteger(n) ? 0 : 2,

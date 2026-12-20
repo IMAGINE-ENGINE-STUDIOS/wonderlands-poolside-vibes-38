@@ -13,9 +13,9 @@ import PasswordResetModal from '@/components/PasswordResetModal';
 import {
   parseChosenPlan,
   planMoney,
-  PLAN_CHRISTMAS_PRICE,
+  PLAN_DECEMBER_PRICE,
   PLAN_LICENSE_PRICE,
-  PLAN_SAVING_PER_LICENSE,
+  PLAN_DECEMBER_SAVING_PER_SEAT,
   PLAN_BIDDING_PRICE
 } from '@/lib/chosenPlan';
 
@@ -357,9 +357,9 @@ const AuthPage = () => {
                   {chosenPlan.licenses > 0 &&
                 <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                       <span>
-                        {chosenPlan.licenses} {chosenPlan.licenses === 1 ? 'license' : 'licenses'} in the first year, at {planMoney(PLAN_CHRISTMAS_PRICE)} dollars for each license
+                        {chosenPlan.licenses} {chosenPlan.licenses === 1 ? 'seat' : 'seats'} for December, at {planMoney(PLAN_DECEMBER_PRICE)} dollars for each seat
                       </span>
-                      <span className="font-medium">{planMoney(chosenPlan.licenses * PLAN_CHRISTMAS_PRICE)} dollars a month</span>
+                      <span className="font-medium">{planMoney(chosenPlan.licenses * PLAN_DECEMBER_PRICE)} dollars</span>
                     </div>
                 }
                   {chosenPlan.bidding &&
@@ -369,18 +369,18 @@ const AuthPage = () => {
                     </div>
                 }
                   <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-3 text-sm">
-                    <span className="font-medium">Total in the first year</span>
+                    <span className="font-medium">Total for December</span>
                     <span className="font-medium">
-                      {planMoney(chosenPlan.licenses * PLAN_CHRISTMAS_PRICE + (chosenPlan.bidding ? PLAN_BIDDING_PRICE : 0))} dollars a month
+                      {planMoney(chosenPlan.licenses * PLAN_DECEMBER_PRICE + (chosenPlan.bidding ? PLAN_BIDDING_PRICE : 0))} dollars
                     </span>
                   </div>
                   {chosenPlan.licenses > 0 &&
                 <>
                       <p className="text-sm leading-relaxed">
-                        You save {planMoney(chosenPlan.licenses * PLAN_SAVING_PER_LICENSE)} dollars in the first year.
+                        You save {planMoney(chosenPlan.licenses * PLAN_DECEMBER_SAVING_PER_SEAT)} dollars in December only.
                       </p>
                       <p className="text-sm leading-relaxed text-muted-foreground">
-                        After the first year, each license costs {planMoney(PLAN_LICENSE_PRICE)} dollars a month.
+                        From January, each seat costs {planMoney(PLAN_LICENSE_PRICE)} dollars a month. Your total from January is {planMoney(chosenPlan.licenses * PLAN_LICENSE_PRICE + (chosenPlan.bidding ? PLAN_BIDDING_PRICE : 0))} dollars a month.
                       </p>
                     </>
                 }
