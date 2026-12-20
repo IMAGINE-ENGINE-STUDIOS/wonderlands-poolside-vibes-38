@@ -31,6 +31,7 @@ import { PerformanceMonitoring } from '@/components/admin/PerformanceMonitoring'
 import AdminContractorManagement from '@/components/admin/AdminContractorManagement';
 import SubcontractorContactsPanel from '@/components/admin/SubcontractorContactsPanel';
 import AccountActivityPanel from '@/components/admin/AccountActivityPanel';
+import ChosenPlansPanel from '@/components/admin/ChosenPlansPanel';
 import ContractorWorkspace, { type Section as WorkspaceSection } from '@/components/contractor/ContractorWorkspace';
 import AdminCommandSearch from '@/components/admin/AdminCommandSearch';
 import SalesRepManager from '@/components/admin/SalesRepManager';
@@ -97,6 +98,7 @@ const CHAPTER_NOTES: Record<string, string> = {
   companies: 'Every licensed company using the platform.', contractors: 'Trade partners, approvals and licenses.',
   subcontractors: 'Every subcontractor we contact, by project, trade and location.',
   'account-activity': 'What each account visits, clicks and does on the platform, and how long they stay.',
+  'chosen-plans': 'The plan each company picked on the memberships page when they signed up.',
   projects: 'Builds in progress, phases and milestones.', procurement: 'Jobs, bids and trade partners.',
 };
 const ChapterBanner = ({ label, section }: { label: string; section: string }) => (
@@ -213,7 +215,7 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
       'unified-products': 'Products', catalog: 'Catalog', quotes: 'Quotes', invoices: 'Invoices',
       'invoice-tool': 'Invoice Tool', orders: 'Orders', users: 'Users', promotions: 'Promotions',
       'sales-reps': 'Sales Reps', 'sales-categories': 'Sales Categories', 'head-of-sales': 'Head of Sales',
-      clients: 'Clients', 'customer-cache': 'Customer DB', contractors: 'Contractors', subcontractors: 'Subcontractors', 'account-activity': 'Account Activity', projects: 'Projects', 'my-projects': 'My Projects', compliance: 'Compliance', payouts: 'Payouts & Work Orders', messages: 'Messages',
+      clients: 'Clients', 'customer-cache': 'Customer DB', contractors: 'Contractors', subcontractors: 'Subcontractors', 'account-activity': 'Account Activity', 'chosen-plans': 'Chosen Plans', projects: 'Projects', 'my-projects': 'My Projects', compliance: 'Compliance', payouts: 'Payouts & Work Orders', messages: 'Messages',
       applications: 'Applications', 'job-board': 'Job Board', referrals: 'Referrals',
       'api-manager': 'API Management', 'delivery-logistics': 'Delivery', 'content-editor': 'Content Editor',
       procurement: 'Procurement', analytics: 'Analytics', setup: 'Setup',      performance: 'Performance', 'automation-templates': 'Message Templates',
@@ -306,6 +308,7 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
                 <NavItem icon={Building2} label="Contractors" active={activeSection === "contractors"} onClick={() => { setActiveSection("contractors"); setMobileNavOpen(false); }} />
                 <NavItem icon={MapPin} label="Subcontractors" active={activeSection === "subcontractors"} onClick={() => { setActiveSection("subcontractors"); setMobileNavOpen(false); }} />
                 <NavItem icon={Activity} label="Account Activity" active={activeSection === "account-activity"} onClick={() => { setActiveSection("account-activity"); setMobileNavOpen(false); }} />
+                <NavItem icon={ClipboardList} label="Chosen Plans" active={activeSection === "chosen-plans"} onClick={() => { setActiveSection("chosen-plans"); setMobileNavOpen(false); }} />
                 <NavItem icon={HardHat} label="Projects" active={activeSection === "projects"} onClick={() => { setActiveSection("projects"); setMobileNavOpen(false); }} />
                 <NavItem icon={ClipboardList} label="Applications" active={activeSection === "applications"} onClick={() => { setActiveSection("applications"); setMobileNavOpen(false); }} />
                 <NavItem icon={Briefcase} label="Job Board" active={activeSection === "job-board"} onClick={() => { setActiveSection("job-board"); setMobileNavOpen(false); }} />
@@ -609,6 +612,11 @@ const AdminDashboard = ({ previewMode = false }: { previewMode?: boolean }) => {
           {/* Account Activity Tab */}
           {isMainAdmin && activeSection === "account-activity" && <div className="space-y-6 animate-fade-in">
             <AccountActivityPanel />
+          </div>}
+
+          {/* Chosen Plans Tab */}
+          {isMainAdmin && activeSection === "chosen-plans" && <div className="space-y-6 animate-fade-in">
+            <ChosenPlansPanel />
           </div>}
 
           {/* Projects Tab */}
