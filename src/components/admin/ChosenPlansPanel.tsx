@@ -17,12 +17,24 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
-  PLAN_CHRISTMAS_PRICE,
   PLAN_LICENSE_PRICE,
-  PLAN_SAVING_PER_LICENSE,
   PLAN_BIDDING_PRICE,
   planMoney,
 } from '@/lib/chosenPlan';
+
+/**
+ * The offer as the founder ruled it on 2026-12-20 (16:13 ET, clarified
+ * 16:43 ET): the top license is 499 per seat for December only, then
+ * 899 per seat per month from January, until anything is changed.
+ * Everything per seat. The December saving against 899 is 400 per
+ * seat, December only. This supersedes the same day 449.50 first year
+ * offer everywhere; those figures must not appear here.
+ * (src/lib/chosenPlan.ts still carries the superseded offer for the
+ * registration surfaces until the correction job lands there; the
+ * 899 regular price and the 150 bidding price above are unchanged.)
+ */
+const DECEMBER_SEAT_PRICE = 499;
+const DECEMBER_SAVING_PER_SEAT = 400;
 
 type CompanyRow = {
   id: string;
@@ -79,33 +91,35 @@ const ChosenPlansPanel: React.FC = () => {
   }, [companies]);
 
   const renderPlan = (c: CompanyRow) => {
-    const licenses = c.chosen_plan_licenses ?? 0;
+    const seats = c.chosen_plan_licenses ?? 0;
     const bidding = c.chosen_plan_bidding ?? false;
-    const monthlyLicenses = licenses * PLAN_CHRISTMAS_PRICE;
-    const totalFirstYear = monthlyLicenses + (bidding ? PLAN_BIDDING_PRICE : 0);
-    const saving = licenses * PLAN_SAVING_PER_LICENSE;
+    const decemberSeats = seats * DECEMBER_SEAT_PRICE;
+    const januarySeats = seats * PLAN_LICENSE_PRICE;
+    const decemberSaving = seats * DECEMBER_SAVING_PER_SEAT;
+    const totalDecember = decemberSeats + (bidding ? PLAN_BIDDING_PRICE : 0);
+    const totalJanuary = januarySeats + (bidding ? PLAN_BIDDING_PRICE : 0);
     const planDate = c.chosen_plan_recorded_at ?? c.created_at;
     return (
       <div className="mt-2 space-y-1 text-sm text-neutral-700">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-semibold text-black">
-            {licenses > 0
-              ? `${licenses} license${licenses === 1 ? '' : 's'}${bidding ? ' plus bidding' : ''}`
+            {seats > 0
+              ? `${seats} seat${seats === 1 ? '' : 's'}${bidding ? ' plus bidding' : ''}`
               : 'Bidding only'}
           </span>
           <Badge variant="secondary" className="text-[10px]">Plan chosen {fmtDate(planDate)}</Badge>
         </div>
-        {licenses > 0 && (
+        {seats > 0 && (
           <>
-            <p>{planMoney(PLAN_CHRISTMAS_PRICE)} dollars for each license a month in the first year, {planMoney(monthlyLicenses)} dollars a month in total.</p>
-            <p>You save {planMoney(saving)} dollars in the first year.</p>
-            <p>After the first year, each license costs {planMoney(PLAN_LICENSE_PRICE)} dollars a month.</p>
+            <p>{planMoney(DECEMBER_SEAT_PRICE)} dollars for each seat for December, {planMoney(decemberSeats)} dollars in total.</p>
+            <p>Saving: {planMoney(DECEMBER_SAVING_PER_SEAT)} dollars for each seat in December only, {planMoney(decemberSaving)} dollars in total.</p>
+            <p>From January, each seat costs {planMoney(PLAN_LICENSE_PRICE)} dollars a month.</p>
           </>
         )}
         <p>{bidding
           ? `Bidding is included at ${planMoney(PLAN_BIDDING_PRICE)} dollars a month.`
           : 'Bidding is not included.'}</p>
-        <p className="font-medium text-black">Total in the first year: {planMoney(totalFirstYear)} dollars a month.</p>
+        <p className="font-medium text-black">Total for December: {planMoney(totalDecember)} dollars. From January: {planMoney(totalJanuary)} dollars a month.</p>
       </div>
     );
   };
