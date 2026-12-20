@@ -64,6 +64,9 @@ const Footer = () => {
               <Link to="/about" className="hover:text-foreground transition-colors">
                 About Wonderlands — One Platform
               </Link>
+              <Link to="/memberships" className="hover:text-foreground transition-colors">
+                Memberships
+              </Link>
               <Link to="/referral" className="hover:text-foreground transition-colors">
                 Refer to Earn — 5% Commission
               </Link>
