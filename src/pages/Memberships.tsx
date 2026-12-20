@@ -16,18 +16,28 @@ import websiteBuilderShot from "@/assets/tools/website-builder-ui.webp";
 import landscapingBanner from "@/assets/banners/landscaping-banner.webp";
 import saunaBanner from "@/assets/banners/sauna-banner.webp";
 import socialiteWordmark from "@/assets/socialite/socialite-wordmark.webp.asset.json";
+import {
+  PLAN_BIDDING_PRICE,
+  PLAN_DECEMBER_PRICE,
+  PLAN_DECEMBER_SAVING_PER_SEAT,
+  PLAN_LICENSE_PRICE,
+  PLAN_MAX_LICENSES,
+  planMoney,
+} from "@/lib/chosenPlan";
 
 /**
  * Memberships — /memberships
  * The two ways a company works with Wonderlands World, in public, with
  * prices: the procurement bidding membership on its own, and the full
- * platform license per person. Page order, top to bottom: the Christmas
+ * platform license per seat. Page order, top to bottom: the December
  * offer first, the two plans side by side in matching cards, the full
  * package with an image for every tool, the build your own plan section,
- * and a closing action. The license card leads with the Christmas price,
- * 449.50 dollars per license per month for the entire first year; the
- * regular price, 899 dollars per license per month after the first year,
- * is shown clearly beside it and is never the headline. Copy follows the
+ * and a closing action. Founder ruling 2026-12-20: the license card leads
+ * with 499 dollars per seat for December only; the regular price, 899
+ * dollars per seat per month from January, is shown clearly beside it and
+ * is never the headline. The December saving is 400 dollars per seat,
+ * December only. Every figure comes from src/lib/chosenPlan.ts, the one
+ * source the signup panel reads too. Copy follows the
  * founder's standing rules: plain warm sentences, short lines, one
  * obvious action per section, and no dash characters anywhere in the
  * copy. No product prices appear here; the license prices are the
@@ -50,11 +60,7 @@ const FeatureList = ({ items }: { items: string[] }) => (
   </ul>
 );
 
-const money = (n: number) =>
-  n.toLocaleString("en-US", {
-    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
-    maximumFractionDigits: 2,
-  });
+const money = planMoney;
 
 const PACKAGE_CARDS: { name: string; lines: string[]; src: string; alt: string; wordmark?: boolean }[] = [
   {
@@ -120,21 +126,21 @@ const PACKAGE_CARDS: { name: string; lines: string[]; src: string; alt: string; 
   },
 ];
 
-const LICENSE_PRICE = 899;
-const CHRISTMAS_PRICE = 449.5;
-const SAVING_PER_LICENSE = 5394;
-const BIDDING_PRICE = 150;
-const MAX_LICENSES = 50;
+const LICENSE_PRICE = PLAN_LICENSE_PRICE;
+const DECEMBER_PRICE = PLAN_DECEMBER_PRICE;
+const DECEMBER_SAVING_PER_SEAT = PLAN_DECEMBER_SAVING_PER_SEAT;
+const BIDDING_PRICE = PLAN_BIDDING_PRICE;
+const MAX_LICENSES = PLAN_MAX_LICENSES;
 
 const PlanBuilder = () => {
   const [licenses, setLicenses] = useState(1);
   const [bidding, setBidding] = useState(false);
 
-  const licenseFirstYear = licenses * CHRISTMAS_PRICE;
-  const licenseAfterYear = licenses * LICENSE_PRICE;
-  const saving = licenses * SAVING_PER_LICENSE;
-  const totalFirstYear = licenseFirstYear + (bidding ? BIDDING_PRICE : 0);
-  const totalAfterYear = licenseAfterYear + (bidding ? BIDDING_PRICE : 0);
+  const seatsDecember = licenses * DECEMBER_PRICE;
+  const seatsJanuary = licenses * LICENSE_PRICE;
+  const saving = licenses * DECEMBER_SAVING_PER_SEAT;
+  const totalDecember = seatsDecember + (bidding ? BIDDING_PRICE : 0);
+  const totalJanuary = seatsJanuary + (bidding ? BIDDING_PRICE : 0);
   const empty = licenses === 0 && !bidding;
 
   return (
@@ -145,10 +151,10 @@ const PlanBuilder = () => {
             Step 1
           </p>
           <h3 className="mt-3 font-serif text-2xl leading-tight tracking-tight">
-            How many people on your team need a license?
+            How many seats does your team need?
           </h3>
           <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-            One license is for one person. You can add more later.
+            One seat is for one person. You can add more later.
           </p>
           <div className="mt-5 flex items-center gap-5">
             <Button
@@ -156,7 +162,7 @@ const PlanBuilder = () => {
               variant="outline"
               size="icon"
               className="h-12 w-12"
-              aria-label="One license less"
+              aria-label="One seat less"
               onClick={() => setLicenses((n) => Math.max(0, n - 1))}
             >
               <Minus className="h-5 w-5" />
@@ -167,13 +173,13 @@ const PlanBuilder = () => {
               variant="outline"
               size="icon"
               className="h-12 w-12"
-              aria-label="One license more"
+              aria-label="One seat more"
               onClick={() => setLicenses((n) => Math.min(MAX_LICENSES, n + 1))}
             >
               <Plus className="h-5 w-5" />
             </Button>
             <span className="text-base text-muted-foreground">
-              {licenses === 1 ? "license" : "licenses"}
+              {licenses === 1 ? "seat" : "seats"}
             </span>
           </div>
         </div>
@@ -208,17 +214,17 @@ const PlanBuilder = () => {
 
         {empty ? (
           <p className="mt-6 text-base leading-relaxed">
-            Choose at least one license, or add bidding.
+            Choose at least one seat, or add bidding.
           </p>
         ) : (
           <div className="mt-6 space-y-4 text-base leading-relaxed">
             {licenses > 0 && (
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span>
-                  {licenses} {licenses === 1 ? "license" : "licenses"} in the first year, at
-                  449.50 dollars for each license
+                  {licenses} {licenses === 1 ? "seat" : "seats"} for December, at 499 dollars
+                  for each seat
                 </span>
-                <span className="font-medium">{money(licenseFirstYear)} dollars a month</span>
+                <span className="font-medium">{money(seatsDecember)} dollars</span>
               </div>
             )}
             {bidding && (
@@ -228,22 +234,22 @@ const PlanBuilder = () => {
               </div>
             )}
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-4">
-              <span className="font-medium">Total in the first year</span>
-              <span className="font-serif text-3xl">{money(totalFirstYear)} dollars a month</span>
+              <span className="font-medium">Total for December</span>
+              <span className="font-serif text-3xl">{money(totalDecember)} dollars</span>
             </div>
             {licenses > 0 && (
               <p className="text-lg leading-relaxed">
                 You save <span className="font-serif text-2xl">{money(saving)} dollars</span> in
-                the first year.
+                December only.
               </p>
             )}
             {licenses > 0 && (
               <p className="text-muted-foreground">
-                After the first year, you pay 899 dollars for each license.
+                From January, you pay 899 dollars for each seat.
               </p>
             )}
             <p className="text-muted-foreground">
-              Your total after the first year is {money(totalAfterYear)} dollars a month.
+              Your total from January is {money(totalJanuary)} dollars a month.
             </p>
           </div>
         )}
@@ -267,7 +273,7 @@ const Memberships = () => {
         <title>Memberships · Wonderlands World</title>
         <meta
           name="description"
-          content="Two simple ways to work with Wonderlands World. Bid on projects for 150 dollars a month, or license the full platform for your team and save 5,394 dollars per license in the first year."
+          content="Two simple ways to work with Wonderlands World. Bid on projects for 150 dollars a month, or license the full platform for your team at 499 dollars per seat for December, then 899 dollars per seat per month from January."
         />
       </Helmet>
 
@@ -286,23 +292,22 @@ const Memberships = () => {
           </p>
         </section>
 
-        {/* Christmas offer */}
+        {/* December offer */}
         <section className="bg-primary text-primary-foreground">
           <div className="mx-auto max-w-[1200px] px-6 py-16 md:px-12 md:py-20">
             <p className="text-[10px] uppercase tracking-[0.42em] text-primary-foreground/70">
-              Christmas offer
+              December offer
             </p>
             <p className="mt-6">
-              <span className="font-serif text-7xl leading-none md:text-8xl">5,394</span>{" "}
-              <span className="text-2xl md:text-3xl">dollars saved</span>
+              <span className="font-serif text-7xl leading-none md:text-8xl">499</span>{" "}
+              <span className="text-2xl md:text-3xl">dollars per seat for December</span>
             </p>
             <p className="mt-4 max-w-3xl text-lg leading-relaxed">
-              You save 5,394 dollars on every license in the first year.
+              You save 400 dollars on every seat in December only.
             </p>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-primary-foreground/85">
-              You pay half price for the entire first year: 449.50 dollars per license per month.
-              The full price is 899 dollars per license per month after the first year. This offer
-              is for registered companies.
+              Each seat is 499 dollars for December. From January, each seat is 899 dollars a
+              month. This offer is for registered companies.
             </p>
             <div className="mt-8">
               <Button asChild size="lg" variant="secondary">
@@ -356,21 +361,21 @@ const Memberships = () => {
                   The Full Platform License
                 </h3>
                 <p className="mt-6">
-                  <span className="font-serif text-6xl leading-none md:text-7xl">449.50</span>{" "}
+                  <span className="font-serif text-6xl leading-none md:text-7xl">499</span>{" "}
                   <span className="text-xl text-muted-foreground">
-                    dollars per license per month
+                    dollars per seat for December
                   </span>
                 </p>
                 <p className="mt-4 text-base leading-relaxed">
-                  Christmas offer price. You pay half price for the entire first year.
+                  December offer price. Each seat is 499 dollars for December only.
                 </p>
                 <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-                  Regular price: 899 dollars per license per month after the first year. You save
-                  5,394 dollars on each license in the first year.
+                  Regular price: 899 dollars per seat per month from January. You save 400 dollars
+                  on each seat in December only.
                 </p>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                  One license covers one person on your team. Start with one license. Add more as
-                  your company grows.
+                  One seat covers one person on your team. Start with one seat. Add more as your
+                  company grows.
                 </p>
                 <div className="mt-8">
                   <FeatureList
@@ -401,7 +406,7 @@ const Memberships = () => {
             Everything in the full platform license
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            Every license includes all of the tools below.
+            Every seat includes all of the tools below.
           </p>
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
