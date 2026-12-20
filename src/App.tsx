@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { parseChosenPlan } from "@/lib/chosenPlan";
 import ScrollRestoration from "./components/ScrollRestoration";
 import AccountActivityTracker from "./components/AccountActivityTracker";
 import { LiveBridgeMount } from "@/lib/live/liveBridge";
@@ -132,6 +133,21 @@ const LoadingFallback = () => (
   </div>
 );
 
+/**
+ * /contractor-registration forwards to the one sign-in, as it always has.
+ * A plan built on /memberships rides in as ?licenses=N&bidding=0|1: valid
+ * parameters are forwarded so /auth can show and record the chosen plan,
+ * anything malformed or absent forwards exactly as before.
+ */
+const ContractorRegistrationRedirect = () => {
+  const { search } = useLocation();
+  const plan = parseChosenPlan(search);
+  const target = plan
+    ? `/auth?mode=signup&type=business&licenses=${plan.licenses}&bidding=${plan.bidding ? 1 : 0}`
+    : "/auth?mode=signup&type=business";
+  return <Navigate to={target} replace />;
+};
+
 const App = () => {
   if (typeof window !== 'undefined' && !isOwnHost(window.location.hostname)) return <Suspense fallback={null}><TenantDomainSite /></Suspense>;
 
@@ -228,7 +244,7 @@ const App = () => {
               } 
             />
             {/* One sign-in for everyone: old contractor links forward to /auth (business sign-up creates the company). */}
-            <Route path="/contractor-registration" element={<Navigate to="/auth?mode=signup&type=business" replace />} />
+            <Route path="/contractor-registration" element={<ContractorRegistrationRedirect />} />
             <Route path="/contractor-profile/:id" element={<ProtectedRoute requireAuth={true}><ContractorProfile /></ProtectedRoute>} />
             <Route path="/contractor-login" element={<Navigate to="/auth" replace />} />
             <Route path="/design-studio" element={<DesignStudio />} />
