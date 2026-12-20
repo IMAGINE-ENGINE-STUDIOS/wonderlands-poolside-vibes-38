@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import ScrollRestoration from "./components/ScrollRestoration";
+import AccountActivityTracker from "./components/AccountActivityTracker";
 import { LiveBridgeMount } from "@/lib/live/liveBridge";
 import { LoginModalHost } from "@/components/auth/LoginModal";
 
@@ -137,6 +138,7 @@ const App = () => {
     <AuthProvider>
       <ProjectTypeProvider>
         <ScrollRestoration />
+        <AccountActivityTracker />
         <LiveBridgeMount />
         <LoginModalHost />
         <RightNavigation />
