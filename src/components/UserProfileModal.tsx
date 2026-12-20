@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { trackAction } from '@/lib/accountTracking';
 import { toast } from 'sonner';
 import MessagingSystem from '@/components/procurement/MessagingSystem';
 import JoinVideoChat from '@/components/JoinVideoChat';
@@ -118,6 +119,11 @@ const UserProfileModal = ({ isOpen, onClose, userId, isOwnProfile = false }: Use
         company_logo_url: editForm.company_logo_url
       });
 
+      // Only the account's own profile save counts — an admin viewing
+      // another profile must not record the action on the admin.
+      if (user?.id && profile?.id === user.id) {
+        trackAction('profile_completed', { label: 'Profile saved', metadata: { source: 'user_profile' } });
+      }
       setIsEditing(false);
       toast.success('Profile updated successfully');
     } catch (error) {

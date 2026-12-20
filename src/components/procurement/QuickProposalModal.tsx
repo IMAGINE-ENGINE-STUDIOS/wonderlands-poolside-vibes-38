@@ -24,6 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { trackAction } from '@/lib/accountTracking';
 
 interface JobPosting {
   id: string;
@@ -193,6 +194,10 @@ const QuickProposalModal = ({ job, isOpen, onClose, onSubmit }: QuickProposalMod
           .insert(attachments);
       }
       
+      trackAction('bid_proposal_sent', {
+        label: job?.title ?? 'Job proposal',
+        metadata: { source: 'job_proposals', job_id: job?.id ?? null },
+      });
       onSubmit({
         ...formData,
         jobId: job?.id || '',

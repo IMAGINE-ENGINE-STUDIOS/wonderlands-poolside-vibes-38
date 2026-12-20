@@ -6,6 +6,7 @@
  */
 import React, { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { trackAction, flushActivity } from '@/lib/accountTracking';
 import { Button } from '@/components/ui/button';
 import { Panel } from '@/components/shell/EditorialShell';
 import { useToast } from '@/hooks/use-toast';
@@ -25,6 +26,7 @@ const SubcontractorPaywall: React.FC<{ membership: SubcontractorMembership | nul
   const lapsed = !!membership && membership.status !== 'inactive';
 
   const join = async () => {
+    trackAction('bidding_setup_started', { label: 'Subcontractor Network setup' });
     setBusy(true);
     const { data, error } = await supabase.functions.invoke('subcontractor-billing', {
       body: { action: 'checkout', return_url: `${window.location.origin}/workspace` },
@@ -34,6 +36,11 @@ const SubcontractorPaywall: React.FC<{ membership: SubcontractorMembership | nul
       toast({ title: 'Could not start checkout', description: 'Please try again in a moment.' });
       return;
     }
+    trackAction('checkout_opened', {
+      label: 'Subcontractor Network membership checkout',
+      metadata: { flow: 'subcontractor_billing' },
+    });
+    await flushActivity(true);
     window.location.assign(data.url as string);
   };
 

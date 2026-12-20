@@ -21,6 +21,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { trackAction } from '@/lib/accountTracking';
 import { toast } from 'sonner';
 import EnhancedJobPostingForm from '@/components/procurement/EnhancedJobPostingForm';
 import ProjectDetailModal, { formatDateColumn } from '@/components/procurement/ProjectDetailModal';
@@ -153,11 +154,23 @@ const ProcurementSystem = () => {
     if (user && (bidderView || view === 'postings' || view === 'bids')) void loadMine();
   }, [user, view, loadMine, bidderView]);
 
+  const openProject = (p: PublicProject) => {
+    trackAction('project_opened', {
+      label: p.project_name,
+      metadata: { project_id: p.project_id, area: 'project_detail' },
+    });
+    setSelectedProject(p);
+  };
+
   const toggleJobProposals = async (job: ProcJob) => {
     if (openJobId === job.id) {
       setOpenJobId('');
       return;
     }
+    trackAction('project_opened', {
+      label: job.title,
+      metadata: { job_id: job.id, area: 'bid_proposals' },
+    });
     setOpenJobId(job.id);
     setOpenProposals(await fetchJobProposals(job.id).catch(() => []));
   };
@@ -504,7 +517,7 @@ const ProcurementSystem = () => {
                       return (
                         <div key={p.project_id} className="overflow-hidden rounded-2xl border border-border bg-card">
                           {p.cover_image_url && (
-                            <button onClick={() => setSelectedProject(p)} className="block w-full" aria-label={listing?.title || p.project_name}>
+                            <button onClick={() => openProject(p)} className="block w-full" aria-label={listing?.title || p.project_name}>
                               <img src={p.cover_image_url} alt={listing?.title || p.project_name} className="h-52 w-full object-cover" loading="lazy" />
                             </button>
                           )}
@@ -530,7 +543,7 @@ const ProcurementSystem = () => {
                             )}
                             <div className="mt-4">
                               <button
-                                onClick={() => setSelectedProject(p)}
+                                onClick={() => openProject(p)}
                                 className="rounded-full bg-neutral-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-neutral-700"
                               >
                                 View project and bid

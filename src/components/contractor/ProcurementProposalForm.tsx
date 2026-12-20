@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { trackAction } from '@/lib/accountTracking';
 import { DollarSign, Send, Upload, FileText, Check } from 'lucide-react';
 
 interface Service {
@@ -115,6 +116,10 @@ const ProcurementProposalForm: React.FC<ProcurementProposalFormProps> = ({
         related_entity_id: listing.id,
       } as any);
 
+      trackAction('bid_proposal_sent', {
+        label: listing.title,
+        metadata: { source: 'procurement_proposals', listing_id: listing.id },
+      });
       toast({ title: 'Proposal Submitted', description: 'Your bid has been sent.' });
       onSubmitted();
     } catch (e: any) {

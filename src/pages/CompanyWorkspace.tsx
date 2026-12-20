@@ -9,6 +9,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { trackAction } from '@/lib/accountTracking';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -140,7 +141,7 @@ const CompanyWorkspace: React.FC<{ previewCompanyId?: string; actAsAdmin?: boole
     if (!company) return;
     const { error } = await supabase.from('companies').update({ name: form.name, phone: form.phone, city: form.city, state: form.state, license_number: form.license_number }).eq('id', company.id);
     if (error) toast({ title: 'Not saved', description: error.message });
-    else { setCompany({ ...company, ...form } as Company); toast({ title: 'Company saved' }); }
+    else { trackAction('profile_completed', { label: 'Company profile saved', metadata: { source: 'company_workspace' } }); setCompany({ ...company, ...form } as Company); toast({ title: 'Company saved' }); }
   };
 
   if (company === undefined) return <div className="min-h-screen bg-background p-8"><Skeleton h="h-40" /></div>;

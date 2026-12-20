@@ -13,6 +13,7 @@ import {
   sendListingMessage,
   type ListingMessage,
 } from "@/lib/procurement/procurementService";
+import { trackAction } from "@/lib/accountTracking";
 
 interface ListingMessageThreadProps {
   listingId: string;
@@ -61,6 +62,10 @@ export function ListingMessageThread({
     setDraft("");
     const ok = await sendListingMessage(listingId, projectId, bidderId, currentUserId, body);
     if (ok) {
+      trackAction('message_sent', {
+        label: 'Listing message',
+        metadata: { thread: 'listing', listing_id: listingId, project_id: projectId },
+      });
       setMessages((prev) => [
         ...prev,
         {

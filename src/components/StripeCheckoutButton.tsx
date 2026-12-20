@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { CreditCard, Calculator } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { trackAction } from '@/lib/accountTracking';
 import SurveyQuoteTool from './SurveyQuoteTool';
 interface StripeCheckoutButtonProps {
   productId: string;
@@ -46,6 +47,10 @@ const StripeCheckoutButton: React.FC<StripeCheckoutButtonProps> = ({
       });
       if (error) throw error;
       if (data?.url) {
+        trackAction('checkout_opened', {
+          label: productName,
+          metadata: { product_id: productId, flow: 'stripe_checkout' },
+        });
         // Open Stripe checkout in new tab
         window.open(data.url, '_blank');
       }

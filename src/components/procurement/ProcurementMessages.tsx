@@ -16,6 +16,7 @@ import {
   type JobMessage,
   type ProcJob,
 } from "@/lib/procurement/procurementService";
+import { trackAction } from "@/lib/accountTracking";
 
 interface Thread {
   key: string;
@@ -108,6 +109,10 @@ export function ProcurementMessages() {
     setDraft("");
     const ok = await sendThreadMessage(active.job.id, active.supplierId, user.id, body);
     if (ok) {
+      trackAction('message_sent', {
+        label: active.job.title ?? 'Job message',
+        metadata: { thread: 'procurement', job_id: active.job.id },
+      });
       setMessages((prev) => [
         ...prev,
         { id: `local-${Date.now()}`, job_id: active.job.id, supplier_id: active.supplierId, sender_id: user.id, body, created_at: new Date().toISOString() },
