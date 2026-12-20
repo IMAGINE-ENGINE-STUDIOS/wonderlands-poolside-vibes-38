@@ -10,6 +10,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import PasswordResetModal from '@/components/PasswordResetModal';
+import {
+  parseChosenPlan,
+  planMoney,
+  PLAN_CHRISTMAS_PRICE,
+  PLAN_LICENSE_PRICE,
+  PLAN_SAVING_PER_LICENSE,
+  PLAN_BIDDING_PRICE
+} from '@/lib/chosenPlan';
 
 /** Sign-in portals shown on /auth. All share one login; the account's role picks the real destination. */
 type PortalId = 'company' | 'customer' | 'admin' | 'sales';
@@ -63,6 +71,10 @@ const AuthPage = () => {
   // Campaign destination carried in the URL (?next=…), strictly validated.
   // Router state (ProtectedRoute) keeps precedence; next is the fallback.
   const next: string | undefined = validateNext(new URLSearchParams(location.search).get('next'));
+  // The plan a visitor built on /memberships (?licenses=N&bidding=0|1),
+  // forwarded by the /contractor-registration redirect. Null for direct
+  // arrivals and for anything malformed: the page then behaves as always.
+  const chosenPlan = parseChosenPlan(location.search);
 
   const [portal, setPortal] = useState<PortalId>(() => {
     const t = new URLSearchParams(window.location.search).get('portal') as PortalId | null;
@@ -155,7 +167,15 @@ const AuthPage = () => {
         last_name: signUpData.lastName.trim(),
         role: signUpData.role,
         // Business sign-ups get their own private company workspace (created server-side).
-        ...((signUpData.role === 'supplier' || signUpData.role === 'installer') && { account_type: 'business', company_name: signUpData.companyName.trim() })
+        ...((signUpData.role === 'supplier' || signUpData.role === 'installer') && { account_type: 'business', company_name: signUpData.companyName.trim() }),
+        // The plan chosen in the /memberships builder rides with the signup
+        // in the same auth metadata as every other sign-up field, so the
+        // account is created holding the plan the visitor picked. This
+        // records the choice only; it creates no billing and no charge.
+        ...(chosenPlan && {
+          chosen_plan_licenses: chosenPlan.licenses,
+          chosen_plan_bidding: chosenPlan.bidding
+        })
       };
 
       const { error } = await signUp(email, signUpData.password, userData);
@@ -328,6 +348,44 @@ const AuthPage = () => {
             </TabsContent>
             
             <TabsContent value="signup" className="space-y-4">
+              {chosenPlan &&
+              <div className="space-y-3 rounded-md border border-border bg-muted/40 px-4 py-4">
+                  <p className="text-base font-medium">Your plan</p>
+                  <p className="text-sm leading-relaxed">
+                    You built this plan on the Memberships page. It is saved with your account when you sign up.
+                  </p>
+                  {chosenPlan.licenses > 0 &&
+                <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                      <span>
+                        {chosenPlan.licenses} {chosenPlan.licenses === 1 ? 'license' : 'licenses'} in the first year, at {planMoney(PLAN_CHRISTMAS_PRICE)} dollars for each license
+                      </span>
+                      <span className="font-medium">{planMoney(chosenPlan.licenses * PLAN_CHRISTMAS_PRICE)} dollars a month</span>
+                    </div>
+                }
+                  {chosenPlan.bidding &&
+                <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                      <span>Bidding</span>
+                      <span className="font-medium">{planMoney(PLAN_BIDDING_PRICE)} dollars a month</span>
+                    </div>
+                }
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-3 text-sm">
+                    <span className="font-medium">Total in the first year</span>
+                    <span className="font-medium">
+                      {planMoney(chosenPlan.licenses * PLAN_CHRISTMAS_PRICE + (chosenPlan.bidding ? PLAN_BIDDING_PRICE : 0))} dollars a month
+                    </span>
+                  </div>
+                  {chosenPlan.licenses > 0 &&
+                <>
+                      <p className="text-sm leading-relaxed">
+                        You save {planMoney(chosenPlan.licenses * PLAN_SAVING_PER_LICENSE)} dollars in the first year.
+                      </p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        After the first year, each license costs {planMoney(PLAN_LICENSE_PRICE)} dollars a month.
+                      </p>
+                    </>
+                }
+                </div>
+              }
               <form onSubmit={handleSignUp} noValidate className="space-y-4">
                 {signUpError && <div role="alert" className="rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground">{signUpError}</div>}
                 <div className="grid grid-cols-2 gap-2">
